@@ -1,0 +1,22 @@
+{
+  "name": "Mi Plan de Lectura Bíblica Cronológica — 365 Días",
+  "short_name": "Plan Bíblico 365",
+  "description": "Plan completo de lectura bíblica cronológica en 365 días (66 libros, 1.189 capítulos, Reina-Valera 1960).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FDF6E3",
+  "theme_color": "#0F2744",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+====================================================================
+MI PLAN DE LECTURA BÍBLICA CRONOLÓGICA — 365 DÍAS (APP MÓVIL PWA)
+====================================================================
+
+CÓMO INSTALARLA EN TU CELULAR COMO APLICACIÓN NATIVA:
+
+1. OPCIÓN RÁPIDA (Gratis en 30 segundos con Netlify Drop o GitHub Pages):
+   - Descomprime esta carpeta en tu computadora.
+   - Entra a https://app.netlify.com/drop y arrastra la carpeta descomprimida.
+   - Abre el enlace generado desde Chrome (Android) o Safari (iPhone).
+   - En Android (Chrome): toca los 3 puntos (⋮) -> "Agregar a pantalla principal" o "Instalar aplicación".
+   - En iPhone (Safari): toca el botón Compartir (□↑) -> "Agregar a inicio".
+   - ¡Listo! Aparecerá con su ícono dorado y cruz en tu teléfono, funcionará a pantalla completa y sin conexión a internet.
+
+2. OPCIÓN ARCHIVO LOCAL EN EL TELÉFONO:
+   - Copia el archivo 'index.html' a tu teléfono y ábrelo con Chrome o Samsung Internet. Todas las imágenes y los 365 días están integrados dentro de ese único archivo.
