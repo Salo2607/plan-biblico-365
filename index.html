@@ -153,6 +153,10 @@
     color: var(--navy-dark);
     margin: 0 0 4px;
     line-height: 1.25;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: rgba(201, 151, 44, 0.65);
+    text-underline-offset: 3px;
   }
   .next-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
   .lamp-img {
@@ -162,24 +166,48 @@
     border: 2px solid var(--gold);
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
   }
+  .next-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
   .btn-primary {
     width: 100%;
     background: linear-gradient(135deg, #2E7D32, #1E5E22);
     color: var(--white);
     border: 1.5px solid #A9DFBF;
     border-radius: 12px;
-    padding: 12px 14px;
-    font-size: 14px;
+    padding: 11px 14px;
+    font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.28);
+    gap: 7px;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
     transition: transform 0.12s ease;
   }
   .btn-primary:active { transform: scale(0.98); }
+  .btn-read {
+    width: 100%;
+    background: linear-gradient(135deg, #16365C, #0F2744);
+    color: var(--gold-light);
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: 0 4px 12px rgba(15, 39, 68, 0.22);
+    text-decoration: none;
+    transition: transform 0.12s ease;
+  }
+  .btn-read:active { transform: scale(0.98); }
   .btn-gold {
     background: linear-gradient(135deg, #D4A135, #B5831E);
     color: var(--navy-dark);
@@ -187,6 +215,22 @@
     border-radius: 10px;
     padding: 9px 12px;
     font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-outline {
+    background: var(--white);
+    color: var(--navy);
+    border: 1.5px solid var(--gold);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -232,7 +276,7 @@
     box-shadow: var(--shadow);
   }
   .shepherd-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
-  /* Notes textarea */
+  /* Inputs */
   textarea.mobile-input, input.mobile-input, select.mobile-input {
     width: 100%;
     border: 1.5px solid rgba(201,151,44,0.6);
@@ -276,6 +320,20 @@
   .day-item.prog { border-left: 5px solid #D4AC0D; background: #FEFDF5; }
   .day-item.pend { border-left: 5px solid var(--blue-accent); }
   .day-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .day-reading {
+    font-family: Georgia, serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: underline;
+    text-decoration-color: rgba(201, 151, 44, 0.55);
+    text-underline-offset: 2px;
+  }
+  .day-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
   .day-num {
     background: var(--navy);
     color: var(--gold-light);
@@ -285,30 +343,40 @@
     border-radius: 8px;
     white-space: nowrap;
   }
-  .day-reading { font-family: Georgia, serif; font-size: 15px; font-weight: 700; color: var(--navy-dark); }
-  .day-sub { font-size: 11.5px; color: var(--text-muted); }
-  .day-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .day-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
   .st-btn {
     flex: 1;
     border: 1px solid #D5D8DC;
     border-radius: 9px;
-    padding: 7px 6px;
-    font-size: 11.5px;
+    padding: 7px 5px;
+    font-size: 11px;
     font-weight: 700;
     background: #F8F9F9;
     color: var(--text-muted);
     cursor: pointer;
     text-align: center;
+    white-space: nowrap;
   }
   .st-btn.sel-pend { background: var(--blue-bg); color: var(--blue-txt); border-color: #85C1E9; }
   .st-btn.sel-prog { background: var(--yellow-bg); color: var(--yellow-txt); border-color: #F7DC6F; }
   .st-btn.sel-done { background: var(--green-bg); color: var(--green-txt); border-color: #82E0AA; }
+  .read-chip-btn {
+    background: var(--navy);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    border-radius: 9px;
+    padding: 7px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
   .refl-link-btn {
     background: var(--cream);
     border: 1px solid var(--gold);
     color: var(--navy);
     border-radius: 9px;
-    padding: 7px 10px;
+    padding: 7px 9px;
     font-size: 11.5px;
     font-weight: 700;
     cursor: pointer;
@@ -346,7 +414,7 @@
   .nav-btn.active { color: var(--gold-light); }
   .toast {
     position: fixed;
-    top: 66px;
+    top: 68px;
     left: 50%;
     transform: translateX(-50%);
     background: var(--navy-dark);
@@ -356,19 +424,255 @@
     border-radius: 999px;
     font-size: 12.5px;
     font-weight: 700;
-    z-index: 100;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    z-index: 300;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.28);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease;
+    max-width: 90%;
+    text-align: center;
   }
   .toast.show { opacity: 1; }
+
+  /* ============ INTEGRATED BIBLE READER OVERLAY ============ */
+  .reader-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 20, 35, 0.72);
+    z-index: 200;
+    display: none;
+    justify-content: center;
+  }
+  .reader-overlay.open { display: flex; }
+  .reader-panel {
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--cream);
+    color: #2C2214;
+    box-shadow: 0 0 40px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+  .app-shell.wide-mode ~ .reader-overlay .reader-panel { max-width: 960px; }
+  .reader-panel.theme-light { background: #FFFFFF; color: #1C2833; }
+  .reader-panel.theme-dark { background: #141A24; color: #EAECEE; }
+  .reader-header {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    color: var(--white);
+    padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .reader-top-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .reader-back-btn {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(247,227,175,0.45);
+    color: var(--gold-light);
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .reader-title-wrap { flex: 1; min-width: 0; }
+  .reader-day-lbl { font-size: 10.5px; color: var(--gold-light); font-weight: 700; text-transform: uppercase; }
+  .reader-passage-lbl {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .reader-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .reader-ctrl-group { display: flex; gap: 5px; align-items: center; }
+  .rctrl-btn {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .reader-version-badge {
+    font-size: 10.5px;
+    color: var(--gold-light);
+    background: rgba(201,151,44,0.22);
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 2px 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 165px;
+  }
+  .reader-chap-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 12px;
+    background: rgba(22, 54, 92, 0.08);
+    border-bottom: 1px solid rgba(201, 151, 44, 0.35);
+    flex-shrink: 0;
+  }
+  .reader-panel.theme-dark .reader-chap-pills { background: rgba(255,255,255,0.05); }
+  .rc-pill {
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: inherit;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .rc-pill.active {
+    background: var(--navy);
+    color: var(--gold-light);
+    border-color: var(--navy);
+  }
+  .reader-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 16px 28px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chapter-heading {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 18px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid var(--gold);
+  }
+  .chapter-heading:first-child { margin-top: 2px; }
+  .reader-panel.theme-dark .chapter-heading { color: var(--gold-light); }
+  .verse-line {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.72;
+    margin: 0 0 8px;
+    padding: 4px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .verse-line:active { background: rgba(201, 151, 44, 0.22); }
+  .verse-line.selected {
+    background: rgba(201, 151, 44, 0.28);
+    outline: 1px solid var(--gold);
+  }
+  .verse-num {
+    font-family: sans-serif;
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--gold);
+    margin-right: 5px;
+    vertical-align: super;
+  }
+  .reader-verse-actions {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--navy);
+    border-top: 1.5px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 12px;
+  }
+  .reader-verse-actions.show { display: flex; }
+  .reader-footer {
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--navy-dark);
+    border-top: 2px solid var(--gold);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 7px;
+    align-items: center;
+  }
+  .reader-foot-btn {
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .reader-foot-read {
+    background: linear-gradient(135deg, #2E7D32, #1E5E22);
+    color: var(--white);
+    border-color: #A9DFBF;
+  }
+  .reader-foot-sec {
+    background: rgba(255,255,255,0.12);
+    color: var(--gold-light);
+  }
+  .reader-setup-card {
+    background: rgba(255,255,255,0.88);
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+    color: var(--text-dark);
+  }
+  .reader-panel.theme-dark .reader-setup-card {
+    background: #1E2736;
+    color: #EAECEE;
+  }
+  .reader-setup-card h3 {
+    margin: 0 0 6px;
+    font-family: Georgia, serif;
+    font-size: 15.5px;
+    color: var(--navy);
+  }
+  .reader-panel.theme-dark .reader-setup-card h3 { color: var(--gold-light); }
+  .reader-setup-card p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.48;
+  }
+  .bible-status-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .bible-status-ok { background: var(--green-bg); color: var(--green-txt); }
+  .bible-status-none { background: var(--yellow-bg); color: var(--yellow-txt); }
+  .inline-code {
+    background: rgba(15, 39, 68, 0.1);
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 12px;
+  }
 </style>
 </head>
 <body>
 <div class="app-shell" id="appShell">
   <header class="top-bar">
-    <h1>✝ Mi Plan Bíblico <span class="badge-rvr">365 DÍAS · RVR60</span></h1>
+    <h1>✝ Mi Plan Bíblico <span class="badge-rvr">365 DÍAS</span></h1>
     <button class="icon-btn" id="toggleWidthBtn" title="Cambiar ancho">📱 Móvil</button>
   </header>
 
@@ -386,9 +690,12 @@
       <div class="next-card">
         <div>
           <span class="next-day-pill" id="nextDayLabel">Día 1 de 365</span>
-          <h2 class="next-passage" id="nextPassage">Génesis 1–3</h2>
+          <h2 class="next-passage" id="nextPassage" title="Toca para leer">Génesis 1–3</h2>
           <div class="next-meta" id="nextMeta">3 capítulos · Creación y primeros acontecimientos</div>
-          <button class="btn-primary" id="completeNextBtn">✔ Marcar como Leído</button>
+          <div class="next-btns">
+            <button class="btn-read" id="readNextBtn">📖 Leer ahora</button>
+            <button class="btn-primary" id="completeNextBtn">✔ Marcar como Leído</button>
+          </div>
         </div>
         <img src="data:image/jpeg;base64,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" alt="Lámpara de aceite y pergamino" class="lamp-img" />
       </div>
@@ -512,7 +819,10 @@
       </div>
       <label style="font-size:12px; font-weight:700; color:var(--navy); display:block; margin-bottom:4px;">Selecciona el día de lectura:</label>
       <select id="reflDaySelect" class="mobile-input" style="margin-bottom:10px;"></select>
-      <div id="reflPassageBanner" style="background:var(--navy); color:var(--gold-light); padding:10px 12px; border-radius:11px; font-family:Georgia,serif; font-size:14px; font-weight:700; margin-bottom:12px;"></div>
+      <button type="button" id="reflPassageBanner" style="width:100%; text-align:left; border:1px solid var(--gold); background:var(--navy); color:var(--gold-light); padding:10px 12px; border-radius:11px; font-family:Georgia,serif; font-size:14px; font-weight:700; margin-bottom:12px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+        <span id="reflPassageText"></span>
+        <span style="font-family:sans-serif; font-size:11.5px; background:rgba(201,151,44,0.22); border:1px solid var(--gold); padding:2px 8px; border-radius:999px;">📖 Leer</span>
+      </button>
 
       <label style="font-size:12px; font-weight:700; color:var(--navy); display:block; margin-bottom:4px;">1. ¿Qué aprendí de Dios?</label>
       <textarea id="reflGod" class="mobile-input" rows="3" style="margin-bottom:10px;" placeholder="Atributos, promesas o enseñanzas de Dios en este pasaje..."></textarea>
@@ -532,8 +842,20 @@
     </section>
   </main>
 
-  <!-- TAB 4: CRONOLOGÍA Y RESPALDO -->
+  <!-- TAB 4: CRONOLOGÍA Y BIBLIA OFFLINE -->
   <main class="content" id="tab-chrono" style="display:none;">
+    <section class="card card-cream">
+      <div class="section-title"><span>📚 Lector Bíblico Integrado</span></div>
+      <div id="chronoBibleStatus"></div>
+      <p style="font-size:12.5px; line-height:1.48; margin:0 0 10px; color:var(--text-dark);">
+        Para leer la Biblia <strong>100 % dentro de la app y sin internet</strong>, carga una sola vez un archivo <span class="inline-code">biblia.json</span> de dominio público (por ejemplo, Reina-Valera 1909) desde tu celular o súbelo a la raíz de tu repositorio en GitHub.
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-read" id="chronoLoadBibleBtn" style="flex:1;">📂 Cargar biblia.json</button>
+        <button class="btn-outline" id="chronoClearBibleBtn" style="display:none;">🗑️ Quitar</button>
+      </div>
+    </section>
+
     <section class="card">
       <div class="section-title"><span>⏳ Avance por Período Histórico</span></div>
       <div id="erasContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
@@ -566,25 +888,461 @@
   </nav>
 </div>
 
+<!-- HIDDEN FILE INPUT FOR OFFLINE BIBLE JSON -->
+<input type="file" id="bibleFileInput" accept=".json,application/json" style="display:none;" />
+
+<!-- INTEGRATED BIBLE READER OVERLAY -->
+<div class="reader-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-label="Lector Bíblico">
+  <div class="reader-panel" id="readerPanel">
+    <div class="reader-header">
+      <div class="reader-top-row">
+        <button class="reader-back-btn" id="readerCloseBtn">← Volver</button>
+        <div class="reader-title-wrap">
+          <div class="reader-day-lbl" id="readerDayLbl">Día 1 · Antiguo Testamento</div>
+          <div class="reader-passage-lbl" id="readerPassageLbl">Génesis 1–3</div>
+        </div>
+      </div>
+      <div class="reader-controls">
+        <div class="reader-ctrl-group">
+          <button class="rctrl-btn" id="fontDecBtn" title="Reducir letra">A−</button>
+          <button class="rctrl-btn" id="fontIncBtn" title="Aumentar letra">A+</button>
+          <button class="rctrl-btn" id="themeCycleBtn" title="Cambiar fondo">Sepia</button>
+        </div>
+        <span class="reader-version-badge" id="readerVersionBadge">En línea / Offline</span>
+      </div>
+    </div>
+
+    <div class="reader-chap-pills" id="readerChapPills" style="display:none;"></div>
+
+    <div class="reader-body" id="readerBody"></div>
+
+    <div class="reader-verse-actions" id="readerVerseActions">
+      <span id="selectedVerseRef" style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></span>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button class="rctrl-btn" id="copyVerseBtn">📋 Copiar</button>
+        <button class="rctrl-btn" id="favVerseBtn" style="background:#C9972C; color:#0F2744; border-color:#F7E3AF;">✍️ Guardar cita</button>
+      </div>
+    </div>
+
+    <div class="reader-footer">
+      <button class="reader-foot-btn reader-foot-sec" id="readerReflBtn">✍️ Reflexión</button>
+      <button class="reader-foot-btn reader-foot-read" id="readerCompleteBtn">✔ Marcar Leído</button>
+      <button class="reader-foot-btn reader-foot-sec" id="readerNextDayBtn">Sig. día →</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const ERAS = ["1. Creación y primeros acontecimientos", "2. Patriarcas", "3. Éxodo y conquista de Canaán", "4. Jueces", "5. Reino unido", "6. Reino dividido", "7. Profetas (Reino dividido)", "8. Exilio y restauración", "9. Vida y ministerio de Jesús", "10. Iglesia primitiva", "11. Cartas apostólicas", "12. Apocalipsis"];
 const PLAN_DATA = [[1,"Génesis 1–3",0,3,0,""],[2,"Génesis 4–7",0,4,0,""],[3,"Génesis 8–10",0,3,0,""],[4,"Génesis 11; Job 1–2",0,3,0,"Cronología aproximada: Job suele situarse en la época patriarcal."],[5,"Job 3–5",0,3,1,"Cronología aproximada: Job suele situarse en la época patriarcal."],[6,"Job 6–9",0,4,1,"Cronología aproximada: Job suele situarse en la época patriarcal."],[7,"Job 10–12",0,3,1,"Cronología aproximada: Job suele situarse en la época patriarcal."],[8,"Job 13–15",0,3,1,"Cronología aproximada: Job suele situarse en la época patriarcal."],[9,"Job 16–18",0,3,1,"Cronología aproximada: Job suele situarse en la época patriarcal."],[10,"Job 19–22",0,4,1,"Cronología aproximada: Job suele situarse en la época patriarcal."],[11,"Job 23–25",0,3,1,"Cronología aproximada: Job suele situarse en la época patriarcal."],[12,"Job 26–28",0,3,1,"Cronología aproximada: Job suele situarse en la época patriarcal."],[13,"Job 29–31",0,3,1,"Cronología aproximada: Job suele situarse en la época patriarcal."],[14,"Job 32–35",0,4,1,"Cronología aproximada: Job suele situarse en la época patriarcal."],[15,"Job 36–38",0,3,1,"Cronología aproximada: Job suele situarse en la época patriarcal."],[16,"Job 39–41",0,3,1,"Cronología aproximada: Job suele situarse en la época patriarcal."],[17,"Job 42; Génesis 12–13",0,3,1,"Cronología aproximada: Job suele situarse en la época patriarcal."],[18,"Génesis 14–17",0,4,1,""],[19,"Génesis 18–20",0,3,1,""],[20,"Génesis 21–23",0,3,1,""],[21,"Génesis 24–26",0,3,1,""],[22,"Génesis 27–30",0,4,1,""],[23,"Génesis 31–33",0,3,1,""],[24,"Génesis 34–36",0,3,1,""],[25,"Génesis 37–39",0,3,1,""],[26,"Génesis 40–43",0,4,1,""],[27,"Génesis 44–46",0,3,1,""],[28,"Génesis 47–49",0,3,1,""],[29,"Génesis 50; Éxodo 1–3",0,4,1,""],[30,"Éxodo 4–6",0,3,2,""],[31,"Éxodo 7–9",0,3,2,""],[32,"Éxodo 10–12",0,3,2,""],[33,"Éxodo 13–16",0,4,2,""],[34,"Éxodo 17–19",0,3,2,""],[35,"Éxodo 20–22",0,3,2,""],[36,"Éxodo 23–25",0,3,2,""],[37,"Éxodo 26–29",0,4,2,""],[38,"Éxodo 30–32",0,3,2,""],[39,"Éxodo 33–35",0,3,2,""],[40,"Éxodo 36–38",0,3,2,""],[41,"Éxodo 39–40; Levítico 1–2",0,4,2,""],[42,"Levítico 3–5",0,3,2,""],[43,"Levítico 6–8",0,3,2,""],[44,"Levítico 9–11",0,3,2,""],[45,"Levítico 12–15",0,4,2,""],[46,"Levítico 16–18",0,3,2,""],[47,"Levítico 19–21",0,3,2,""],[48,"Levítico 22–24",0,3,2,""],[49,"Levítico 25–27; Números 1",0,4,2,""],[50,"Números 2–4",0,3,2,""],[51,"Números 5–7",0,3,2,""],[52,"Números 8–11",0,4,2,""],[53,"Números 12–14",0,3,2,""],[54,"Números 15–17",0,3,2,""],[55,"Números 18–20",0,3,2,""],[56,"Números 21–24",0,4,2,""],[57,"Números 25–27",0,3,2,""],[58,"Números 28–30",0,3,2,""],[59,"Números 31–33",0,3,2,""],[60,"Números 34–36; Salmos 90",0,4,2,"Salmo 90: oración de Moisés en el desierto."],[61,"Deuteronomio 1–3",0,3,2,""],[62,"Deuteronomio 4–6",0,3,2,""],[63,"Deuteronomio 7–9",0,3,2,""],[64,"Deuteronomio 10–13",0,4,2,""],[65,"Deuteronomio 14–16",0,3,2,""],[66,"Deuteronomio 17–19",0,3,2,""],[67,"Deuteronomio 20–22",0,3,2,""],[68,"Deuteronomio 23–26",0,4,2,""],[69,"Deuteronomio 27–29",0,3,2,""],[70,"Deuteronomio 30–32",0,3,2,""],[71,"Deuteronomio 33–34; Josué 1",0,3,2,""],[72,"Josué 2–5",0,4,2,""],[73,"Josué 6–8",0,3,2,""],[74,"Josué 9–11",0,3,2,""],[75,"Josué 12–14",0,3,2,""],[76,"Josué 15–18",0,4,2,""],[77,"Josué 19–21",0,3,2,""],[78,"Josué 22–24",0,3,2,""],[79,"Jueces 1–4",0,4,3,""],[80,"Jueces 5–7",0,3,3,""],[81,"Jueces 8–10",0,3,3,""],[82,"Jueces 11–13",0,3,3,""],[83,"Jueces 14–17",0,4,3,""],[84,"Jueces 18–20",0,3,3,""],[85,"Jueces 21; Rut 1–2",0,3,3,"Acontecimientos ocurridos en los días de los jueces."],[86,"Rut 3–4; 1 Samuel 1",0,3,3,"Acontecimientos ocurridos en los días de los jueces."],[87,"1 Samuel 2–5",0,4,4,""],[88,"1 Samuel 6–8",0,3,4,""],[89,"1 Samuel 9–11",0,3,4,""],[90,"1 Samuel 12–14",0,3,4,""],[91,"1 Samuel 15–18",0,4,4,""],[92,"1 Samuel 19–21",0,3,4,""],[93,"1 Samuel 22–24",0,3,4,""],[94,"1 Samuel 25–27",0,3,4,""],[95,"1 Samuel 28–31",0,4,4,""],[96,"1 Crónicas 1–3",0,3,4,"Genealogías y reinado de David (paralelo a Samuel)."],[97,"1 Crónicas 4–6",0,3,4,"Genealogías y reinado de David (paralelo a Samuel)."],[98,"1 Crónicas 7–9",0,3,4,"Genealogías y reinado de David (paralelo a Samuel)."],[99,"1 Crónicas 10–13",0,4,4,"Genealogías y reinado de David (paralelo a Samuel)."],[100,"1 Crónicas 14–16",0,3,4,"Genealogías y reinado de David (paralelo a Samuel)."],[101,"1 Crónicas 17–19",0,3,4,"Genealogías y reinado de David (paralelo a Samuel)."],[102,"1 Crónicas 20–22",0,3,4,"Genealogías y reinado de David (paralelo a Samuel)."],[103,"1 Crónicas 23–26",0,4,4,"Genealogías y reinado de David (paralelo a Samuel)."],[104,"1 Crónicas 27–29",0,3,4,"Genealogías y reinado de David (paralelo a Samuel)."],[105,"2 Samuel 1–3",0,3,4,""],[106,"2 Samuel 4–7",0,4,4,""],[107,"2 Samuel 8–10",0,3,4,""],[108,"2 Samuel 11–13",0,3,4,""],[109,"2 Samuel 14–16",0,3,4,""],[110,"2 Samuel 17–20",0,4,4,""],[111,"2 Samuel 21–23",0,3,4,""],[112,"2 Samuel 24; Salmos 1–2",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[113,"Salmos 3–5",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[114,"Salmos 6–9",0,4,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[115,"Salmos 10–12",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[116,"Salmos 13–15",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[117,"Salmos 16–18",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[118,"Salmos 19–22",0,4,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[119,"Salmos 23–25",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[120,"Salmos 26–28",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[121,"Salmos 29–31",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[122,"Salmos 32–35",0,4,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[123,"Salmos 36–38",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[124,"Salmos 39–41",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[125,"Salmos 42–44",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[126,"Salmos 45–48",0,4,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[127,"Salmos 49–51",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[128,"Salmos 52–54",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[129,"Salmos 55–57",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[130,"Salmos 58–61",0,4,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[131,"Salmos 62–64",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[132,"Salmos 65–67",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[133,"Salmos 68–71",0,4,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[134,"Salmos 72–74",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[135,"Salmos 75–77",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[136,"Salmos 78–80",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[137,"Salmos 81–84",0,4,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[138,"Salmos 85–87",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[139,"Salmos 88–89; Salmos 91",0,3,4,"Salmos de David, Asaf y el culto del reino (cronología aproximada)."],[140,"Salmos 92–94",0,3,4,"Salmos de alabanza y cánticos graduales (cronología aproximada)."],[141,"Salmos 95–98",0,4,4,"Salmos de alabanza y cánticos graduales (cronología aproximada)."],[142,"Salmos 99–101",0,3,4,"Salmos de alabanza y cánticos graduales (cronología aproximada)."],[143,"Salmos 102–104",0,3,4,"Salmos de alabanza y cánticos graduales (cronología aproximada)."],[144,"Salmos 105–107",0,3,4,"Salmos de alabanza y cánticos graduales (cronología aproximada)."],[145,"Salmos 108–111",0,4,4,"Salmos de alabanza y cánticos graduales (cronología aproximada)."],[146,"Salmos 112–114",0,3,4,"Salmos de alabanza y cánticos graduales (cronología aproximada)."],[147,"Salmos 115–117",0,3,4,"Salmos de alabanza y cánticos graduales (cronología aproximada)."],[148,"Salmos 118–120",0,3,4,"Salmos de alabanza y cánticos graduales (cronología aproximada)."],[149,"Salmos 121–124",0,4,4,"Salmos de alabanza y cánticos graduales (cronología aproximada)."],[150,"Salmos 125; Salmos 128–129",0,3,4,"Salmos de alabanza y cánticos graduales (cronología aproximada)."],[151,"Salmos 130–132",0,3,4,"Salmos litúrgicos del templo."],[152,"Salmos 133–135",0,3,4,"Salmos litúrgicos del templo."],[153,"Salmos 136; Salmos 138–140",0,4,4,"Salmos litúrgicos del templo."],[154,"Salmos 141–143",0,3,4,"Salmos de David y alabanza final."],[155,"Salmos 144–146",0,3,4,"Salmos de David y alabanza final."],[156,"Salmos 147–150",0,4,4,"Salmos de David y alabanza final."],[157,"1 Reyes 1–3",0,3,4,""],[158,"1 Reyes 4–6",0,3,4,""],[159,"1 Reyes 7–9",0,3,4,""],[160,"1 Reyes 10–11; 2 Crónicas 1–2",0,4,4,"Reinado de Salomón (paralelo a 1 Reyes 1–11)."],[161,"2 Crónicas 3–5",0,3,4,"Reinado de Salomón (paralelo a 1 Reyes 1–11)."],[162,"2 Crónicas 6–8",0,3,4,"Reinado de Salomón (paralelo a 1 Reyes 1–11)."],[163,"2 Crónicas 9; Salmos 127; Cantares 1",0,3,4,"Reinado de Salomón (paralelo a 1 Reyes 1–11)."],[164,"Cantares 2–5",0,4,4,"Escrito atribuido a la juventud de Salomón."],[165,"Cantares 6–8",0,3,4,"Escrito atribuido a la juventud de Salomón."],[166,"Proverbios 1–3",0,3,4,"Sabiduría recopilada principalmente bajo Salomón."],[167,"Proverbios 4–6",0,3,4,"Sabiduría recopilada principalmente bajo Salomón."],[168,"Proverbios 7–10",0,4,4,"Sabiduría recopilada principalmente bajo Salomón."],[169,"Proverbios 11–13",0,3,4,"Sabiduría recopilada principalmente bajo Salomón."],[170,"Proverbios 14–16",0,3,4,"Sabiduría recopilada principalmente bajo Salomón."],[171,"Proverbios 17–19",0,3,4,"Sabiduría recopilada principalmente bajo Salomón."],[172,"Proverbios 20–23",0,4,4,"Sabiduría recopilada principalmente bajo Salomón."],[173,"Proverbios 24–26",0,3,4,"Sabiduría recopilada principalmente bajo Salomón."],[174,"Proverbios 27–29",0,3,4,"Sabiduría recopilada principalmente bajo Salomón."],[175,"Proverbios 30–31; Eclesiastés 1",0,3,4,"Sabiduría recopilada principalmente bajo Salomón."],[176,"Eclesiastés 2–5",0,4,4,"Reflexión atribuida a Salomón al final de su vida."],[177,"Eclesiastés 6–8",0,3,4,"Reflexión atribuida a Salomón al final de su vida."],[178,"Eclesiastés 9–11",0,3,4,"Reflexión atribuida a Salomón al final de su vida."],[179,"Eclesiastés 12; 1 Reyes 12–13",0,3,4,"Reflexión atribuida a Salomón al final de su vida."],[180,"1 Reyes 14–17",0,4,5,""],[181,"1 Reyes 18–20",0,3,5,""],[182,"1 Reyes 21–22; 2 Crónicas 10",0,3,5,"Reyes de Judá (paralelo a 1 Reyes 12–22)."],[183,"2 Crónicas 11–14",0,4,5,"Reyes de Judá (paralelo a 1 Reyes 12–22)."],[184,"2 Crónicas 15–17",0,3,5,"Reyes de Judá (paralelo a 1 Reyes 12–22)."],[185,"2 Crónicas 18–20",0,3,5,"Reyes de Judá (paralelo a 1 Reyes 12–22)."],[186,"Abdías 1; Joel 1–2",0,3,6,"Cronología aproximada: profecía contra Edom (s. IX o VI a.C.)."],[187,"Joel 3; 2 Reyes 1–3",0,4,6,"Cronología aproximada: fecha debatida entre s. IX y V a.C."],[188,"2 Reyes 4–6",0,3,5,""],[189,"2 Reyes 7–9",0,3,5,""],[190,"2 Reyes 10–12",0,3,5,""],[191,"2 Reyes 13–14; 2 Crónicas 21–22",0,4,5,""],[192,"2 Crónicas 23–25",0,3,5,""],[193,"2 Crónicas 26; Jonás 1–2",0,3,5,"Ministerio hacia Nínive (~780–760 a.C.)."],[194,"Jonás 3–4; Amós 1",0,3,6,"Ministerio hacia Nínive (~780–760 a.C.)."],[195,"Amós 2–5",0,4,6,"Profeta en Israel bajo Jeroboam II (~760 a.C.)."],[196,"Amós 6–8",0,3,6,"Profeta en Israel bajo Jeroboam II (~760 a.C.)."],[197,"Amós 9; Oseas 1–2",0,3,6,"Profeta en Israel bajo Jeroboam II (~760 a.C.)."],[198,"Oseas 3–5",0,3,6,"Profeta en Israel antes de la caída de Samaria (~755–722 a.C.)."],[199,"Oseas 6–9",0,4,6,"Profeta en Israel antes de la caída de Samaria (~755–722 a.C.)."],[200,"Oseas 10–12",0,3,6,"Profeta en Israel antes de la caída de Samaria (~755–722 a.C.)."],[201,"Oseas 13–14; 2 Reyes 15",0,3,6,"Profeta en Israel antes de la caída de Samaria (~755–722 a.C.)."],[202,"2 Reyes 16–17; Isaías 1",0,3,5,"Caída del reino del norte (Israel, 722 a.C.)."],[203,"Isaías 2–5",0,4,6,"Ministerio en Judá (~740–680 a.C.)."],[204,"Isaías 6–8",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[205,"Isaías 9–11",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[206,"Isaías 12–14",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[207,"Isaías 15–18",0,4,6,"Ministerio en Judá (~740–680 a.C.)."],[208,"Isaías 19–21",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[209,"Isaías 22–24",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[210,"Isaías 25–28",0,4,6,"Ministerio en Judá (~740–680 a.C.)."],[211,"Isaías 29–31",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[212,"Isaías 32–34",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[213,"Isaías 35–37",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[214,"Isaías 38–41",0,4,6,"Ministerio en Judá (~740–680 a.C.)."],[215,"Isaías 42–44",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[216,"Isaías 45–47",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[217,"Isaías 48–50",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[218,"Isaías 51–54",0,4,6,"Ministerio en Judá (~740–680 a.C.)."],[219,"Isaías 55–57",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[220,"Isaías 58–60",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[221,"Isaías 61–63",0,3,6,"Ministerio en Judá (~740–680 a.C.)."],[222,"Isaías 64–66; Miqueas 1",0,4,6,"Ministerio en Judá (~740–680 a.C.)."],[223,"Miqueas 2–4",0,3,6,"Contemporáneo de Isaías en Judá."],[224,"Miqueas 5–7",0,3,6,"Contemporáneo de Isaías en Judá."],[225,"2 Reyes 18–20",0,3,5,""],[226,"2 Crónicas 27–30",0,4,5,""],[227,"2 Crónicas 31–32; Nahúm 1",0,3,5,"Profecía sobre la caída de Nínive (~663–612 a.C.)."],[228,"Nahúm 2–3; 2 Reyes 21",0,3,6,"Profecía sobre la caída de Nínive (~663–612 a.C.)."],[229,"2 Reyes 22–23; 2 Crónicas 33",0,3,5,""],[230,"2 Crónicas 34–35; Sofonías 1–2",0,4,5,"Ministerio durante el reinado de Josías (~630 a.C.)."],[231,"Sofonías 3; Habacuc 1–2",0,3,6,"Ministerio durante el reinado de Josías (~630 a.C.)."],[232,"Habacuc 3; Jeremías 1–2",0,3,6,"Profecía ante el ascenso de Babilonia (~608–605 a.C.)."],[233,"Jeremías 3–5",0,3,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[234,"Jeremías 6–9",0,4,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[235,"Jeremías 10–12",0,3,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[236,"Jeremías 13–15",0,3,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[237,"Jeremías 16–19",0,4,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[238,"Jeremías 20–22",0,3,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[239,"Jeremías 23–25",0,3,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[240,"Jeremías 26–28",0,3,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[241,"Jeremías 29–32",0,4,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[242,"Jeremías 33–35",0,3,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[243,"Jeremías 36–38",0,3,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[244,"Jeremías 39–41",0,3,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[245,"Jeremías 42–45",0,4,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[246,"Jeremías 46–48",0,3,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[247,"Jeremías 49–51",0,3,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[248,"Jeremías 52; 2 Reyes 24–25",0,3,6,"Profeta en los últimos años de Judá y caída de Jerusalén."],[249,"2 Crónicas 36; Lamentaciones 1–3",0,4,5,"Lamento por la destrucción de Jerusalén (586 a.C.)."],[250,"Lamentaciones 4–5; Salmos 137",0,3,6,"Lamento por la destrucción de Jerusalén (586 a.C.)."],[251,"Ezequiel 1–3",0,3,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[252,"Ezequiel 4–6",0,3,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[253,"Ezequiel 7–10",0,4,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[254,"Ezequiel 11–13",0,3,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[255,"Ezequiel 14–16",0,3,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[256,"Ezequiel 17–19",0,3,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[257,"Ezequiel 20–23",0,4,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[258,"Ezequiel 24–26",0,3,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[259,"Ezequiel 27–29",0,3,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[260,"Ezequiel 30–33",0,4,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[261,"Ezequiel 34–36",0,3,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[262,"Ezequiel 37–39",0,3,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[263,"Ezequiel 40–42",0,3,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[264,"Ezequiel 43–46",0,4,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[265,"Ezequiel 47–48; Daniel 1",0,3,7,"Profeta entre los exiliados en Babilonia (~593–571 a.C.)."],[266,"Daniel 2–4",0,3,7,"Ministerio en Babilonia y Persia (~605–536 a.C.)."],[267,"Daniel 5–7",0,3,7,"Ministerio en Babilonia y Persia (~605–536 a.C.)."],[268,"Daniel 8–11",0,4,7,"Ministerio en Babilonia y Persia (~605–536 a.C.)."],[269,"Daniel 12; Esdras 1–2",0,3,7,"Ministerio en Babilonia y Persia (~605–536 a.C.)."],[270,"Esdras 3–5",0,3,7,"Primer retorno del exilio y reconstrucción del templo."],[271,"Esdras 6; Salmos 126; Hageo 1",0,3,7,"Primer retorno del exilio y reconstrucción del templo."],[272,"Hageo 2; Zacarías 1–3",0,4,7,"Exhortación a reconstruir el templo (520 a.C.)."],[273,"Zacarías 4–6",0,3,7,"Contemporáneo de Hageo en la restauración (520–518 a.C.)."],[274,"Zacarías 7–9",0,3,7,"Contemporáneo de Hageo en la restauración (520–518 a.C.)."],[275,"Zacarías 10–12",0,3,7,"Contemporáneo de Hageo en la restauración (520–518 a.C.)."],[276,"Zacarías 13–14; Ester 1–2",0,4,7,"Contemporáneo de Hageo en la restauración (520–518 a.C.)."],[277,"Ester 3–5",0,3,7,"Acontecimientos en Persia bajo Asuero (~483–473 a.C.)."],[278,"Ester 6–8",0,3,7,"Acontecimientos en Persia bajo Asuero (~483–473 a.C.)."],[279,"Ester 9–10; Esdras 7",0,3,7,"Acontecimientos en Persia bajo Asuero (~483–473 a.C.)."],[280,"Esdras 8–10; Nehemías 1",0,4,7,"Regreso de Esdras a Jerusalén (~458 a.C.)."],[281,"Nehemías 2–4",0,3,7,"Reconstrucción de los muros de Jerusalén (~445 a.C.)."],[282,"Nehemías 5–7",0,3,7,"Reconstrucción de los muros de Jerusalén (~445 a.C.)."],[283,"Nehemías 8–10",0,3,7,"Reconstrucción de los muros de Jerusalén (~445 a.C.)."],[284,"Nehemías 11–13; Malaquías 1",0,4,7,"Reconstrucción de los muros de Jerusalén (~445 a.C.)."],[285,"Malaquías 2–4",0,3,7,"Último profeta del Antiguo Testamento (~430 a.C.)."],[286,"Lucas 1–3",1,3,8,"Anunciación, nacimiento y preparación (armonía por bloques)."],[287,"Mateo 1–3",1,3,8,"Genealogía, nacimiento, bautismo y tentación."],[288,"Mateo 4; Juan 1–3",1,4,8,"Genealogía, nacimiento, bautismo y tentación."],[289,"Juan 4; Marcos 1–2",1,3,8,"Prólogo, primeros discípulos y ministerio temprano."],[290,"Marcos 3–5",1,3,8,"Ministerio en Galilea."],[291,"Marcos 6; Mateo 5–7",1,4,8,"Ministerio en Galilea."],[292,"Mateo 8–10",1,3,8,"Sermón del Monte, milagros y parábolas del Reino."],[293,"Mateo 11–13",1,3,8,"Sermón del Monte, milagros y parábolas del Reino."],[294,"Lucas 4–6",1,3,8,"Ministerio en Galilea y transfiguración."],[295,"Lucas 7–9",1,3,8,"Ministerio en Galilea y transfiguración."],[296,"Juan 5–8",1,4,8,"Señales y discursos en Jerusalén y Galilea."],[297,"Juan 9–10; Mateo 14",1,3,8,"Señales y discursos en Jerusalén y Galilea."],[298,"Mateo 15–17",1,3,8,"Ministerio tardío y camino a Jerusalén."],[299,"Mateo 18–20; Marcos 7",1,4,8,"Ministerio tardío y camino a Jerusalén."],[300,"Marcos 8–10",1,3,8,"Enseñanzas camino a Jerusalén."],[301,"Lucas 10–12",1,3,8,"Viaje a Jerusalén y parábolas."],[302,"Lucas 13–15",1,3,8,"Viaje a Jerusalén y parábolas."],[303,"Lucas 16–18",1,3,8,"Viaje a Jerusalén y parábolas."],[304,"Juan 11–12; Mateo 21–22",1,4,8,"Resurrección de Lázaro y entrada triunfal."],[305,"Mateo 23–25",1,3,8,"Semana de la Pasión, crucifixión y resurrección."],[306,"Mateo 26–28",1,3,8,"Semana de la Pasión, crucifixión y resurrección."],[307,"Marcos 11–14",1,4,8,"Semana de la Pasión y resurrección."],[308,"Marcos 15–16; Lucas 19",1,3,8,"Semana de la Pasión y resurrección."],[309,"Lucas 20–22",1,3,8,"Semana de la Pasión, resurrección y ascensión."],[310,"Lucas 23–24; Juan 13",1,3,8,"Semana de la Pasión, resurrección y ascensión."],[311,"Juan 14–16",1,3,8,"Discurso de despedida, pasión y resurrección."],[312,"Juan 17–20",1,4,8,"Discurso de despedida, pasión y resurrección."],[313,"Juan 21; Hechos 1–2",1,3,8,"Discurso de despedida, pasión y resurrección."],[314,"Hechos 3–5",1,3,9,"Nacimiento de la iglesia y primer viaje misionero."],[315,"Hechos 6–9",1,4,9,"Nacimiento de la iglesia y primer viaje misionero."],[316,"Hechos 10–12",1,3,9,"Nacimiento de la iglesia y primer viaje misionero."],[317,"Hechos 13–14; Santiago 1",1,3,9,"Nacimiento de la iglesia y primer viaje misionero."],[318,"Santiago 2–4",1,3,10,"Cronología aproximada: una de las primeras cartas (~45–48 d.C.)."],[319,"Santiago 5; Gálatas 1–2",1,3,10,"Cronología aproximada: una de las primeras cartas (~45–48 d.C.)."],[320,"Gálatas 3–6",1,4,10,"Cronología aproximada: escrita tras el 1.er viaje (~48–49 d.C.)."],[321,"Hechos 15–17",1,3,9,"Concilio de Jerusalén y segundo viaje misionero."],[322,"Hechos 18; 1 Tesalonicenses 1–2",1,3,9,"Concilio de Jerusalén y segundo viaje misionero."],[323,"1 Tesalonicenses 3–5; 2 Tesalonicenses 1",1,4,10,"Escrita desde Corinto (~50–51 d.C.)."],[324,"2 Tesalonicenses 2–3; Hechos 19",1,3,10,"Escrita poco después de 1 Tesalonicenses (~51 d.C.)."],[325,"1 Corintios 1–3",1,3,10,"Escrita desde Éfeso (~55 d.C.)."],[326,"1 Corintios 4–6",1,3,10,"Escrita desde Éfeso (~55 d.C.)."],[327,"1 Corintios 7–9",1,3,10,"Escrita desde Éfeso (~55 d.C.)."],[328,"1 Corintios 10–13",1,4,10,"Escrita desde Éfeso (~55 d.C.)."],[329,"1 Corintios 14–16",1,3,10,"Escrita desde Éfeso (~55 d.C.)."],[330,"2 Corintios 1–3",1,3,10,"Escrita desde Macedonia (~55–56 d.C.)."],[331,"2 Corintios 4–7",1,4,10,"Escrita desde Macedonia (~55–56 d.C.)."],[332,"2 Corintios 8–10",1,3,10,"Escrita desde Macedonia (~55–56 d.C.)."],[333,"2 Corintios 11–13",1,3,10,"Escrita desde Macedonia (~55–56 d.C.)."],[334,"Romanos 1–3",1,3,10,"Escrita desde Corinto (~57 d.C.)."],[335,"Romanos 4–6",1,3,10,"Escrita desde Corinto (~57 d.C.)."],[336,"Romanos 7–10",1,4,10,"Escrita desde Corinto (~57 d.C.)."],[337,"Romanos 11–13",1,3,10,"Escrita desde Corinto (~57 d.C.)."],[338,"Romanos 14–16",1,3,10,"Escrita desde Corinto (~57 d.C.)."],[339,"Hechos 20–23",1,4,9,"Regreso a Jerusalén, arresto y viaje a Roma."],[340,"Hechos 24–26",1,3,9,"Regreso a Jerusalén, arresto y viaje a Roma."],[341,"Hechos 27–28; Efesios 1",1,3,9,"Regreso a Jerusalén, arresto y viaje a Roma."],[342,"Efesios 2–4",1,3,10,"Carta de la prisión en Roma (~60–62 d.C.)."],[343,"Efesios 5–6; Filipenses 1",1,3,10,"Carta de la prisión en Roma (~60–62 d.C.)."],[344,"Filipenses 2–4; Colosenses 1",1,4,10,"Carta de la prisión en Roma (~60–62 d.C.)."],[345,"Colosenses 2–4",1,3,10,"Carta de la prisión en Roma (~60–62 d.C.)."],[346,"Filemón 1; 1 Timoteo 1–2",1,3,10,"Carta de la prisión en Roma (~60–62 d.C.)."],[347,"1 Timoteo 3–6",1,4,10,"Carta pastoral (~62–64 d.C.)."],[348,"Tito 1–3",1,3,10,"Carta pastoral (~62–64 d.C.)."],[349,"1 Pedro 1–3",1,3,10,"Cronología aproximada (~62–64 d.C.)."],[350,"1 Pedro 4–5; 2 Pedro 1",1,3,10,"Cronología aproximada (~62–64 d.C.)."],[351,"2 Pedro 2–3; 2 Timoteo 1",1,3,10,"Cronología aproximada (~64–67 d.C.)."],[352,"2 Timoteo 2–4; Hebreos 1",1,4,10,"Última carta de Pablo desde Roma (~66–67 d.C.)."],[353,"Hebreos 2–4",1,3,10,"Cronología aproximada: escrita antes del año 70 d.C."],[354,"Hebreos 5–7",1,3,10,"Cronología aproximada: escrita antes del año 70 d.C."],[355,"Hebreos 8–11",1,4,10,"Cronología aproximada: escrita antes del año 70 d.C."],[356,"Hebreos 12–13; Judas 1",1,3,10,"Cronología aproximada: escrita antes del año 70 d.C."],[357,"1 Juan 1–3",1,3,10,"Escrita por el apóstol Juan (~85–95 d.C.)."],[358,"1 Juan 4–5; 2 Juan 1",1,3,10,"Escrita por el apóstol Juan (~85–95 d.C.)."],[359,"3 Juan 1; Apocalipsis 1–2",1,3,10,"Escrita por el apóstol Juan (~85–95 d.C.)."],[360,"Apocalipsis 3–6",1,4,11,"Revelación recibida por Juan en Patmos (~95 d.C.)."],[361,"Apocalipsis 7–9",1,3,11,"Revelación recibida por Juan en Patmos (~95 d.C.)."],[362,"Apocalipsis 10–12",1,3,11,"Revelación recibida por Juan en Patmos (~95 d.C.)."],[363,"Apocalipsis 13–16",1,4,11,"Revelación recibida por Juan en Patmos (~95 d.C.)."],[364,"Apocalipsis 17–19",1,3,11,"Revelación recibida por Juan en Patmos (~95 d.C.)."],[365,"Apocalipsis 20–22",1,3,11,"Revelación recibida por Juan en Patmos (~95 d.C.)."]];
 
+const BOOKS_ES = [
+  "Génesis","Éxodo","Levítico","Números","Deuteronomio","Josué","Jueces","Rut",
+  "1 Samuel","2 Samuel","1 Reyes","2 Reyes","1 Crónicas","2 Crónicas","Esdras","Nehemías",
+  "Ester","Job","Salmos","Proverbios","Eclesiastés","Cantares","Isaías","Jeremías",
+  "Lamentaciones","Ezequiel","Daniel","Oseas","Joel","Amós","Abdías","Jonás",
+  "Miqueas","Nahúm","Habacuc","Sofonías","Hageo","Zacarías","Malaquías",
+  "Mateo","Marcos","Lucas","Juan","Hechos","Romanos","1 Corintios","2 Corintios",
+  "Gálatas","Efesios","Filipenses","Colosenses","1 Tesalonicenses","2 Tesalonicenses",
+  "1 Timoteo","2 Timoteo","Tito","Filemón","Hebreos","Santiago","1 Pedro","2 Pedro",
+  "1 Juan","2 Juan","3 Juan","Judas","Apocalipsis"
+];
+
+const SHORT_BOOKS_ES = [
+  "Gén","Éx","Lev","Núm","Deut","Jos","Jue","Rut",
+  "1 Sam","2 Sam","1 Re","2 Re","1 Cró","2 Cró","Esd","Neh",
+  "Est","Job","Sal","Prov","Ecl","Cant","Is","Jer",
+  "Lam","Ez","Dan","Os","Jl","Am","Abd","Jon",
+  "Miq","Nah","Hab","Sof","Hag","Zac","Mal",
+  "Mt","Mc","Lc","Jn","Hch","Rom","1 Co","2 Co",
+  "Gál","Ef","Flp","Col","1 Ts","2 Ts",
+  "1 Ti","2 Ti","Tit","Flm","Heb","Stg","1 Pe","2 Pe",
+  "1 Jn","2 Jn","3 Jn","Jud","Ap"
+];
+
+const BOOK_ALIASES = {
+  "gn":0,"gen":0,"genesis":0,"ge":0,
+  "ex":1,"exo":1,"exodo":1,"exod":1,
+  "lv":2,"lev":2,"levitico":2,"le":2,
+  "nm":3,"num":3,"numeros":3,"nu":3,
+  "dt":4,"deu":4,"deut":4,"deuteronomio":4,
+  "jos":5,"josue":5,"js":5,
+  "jue":6,"jueces":6,"jz":6,"jg":6,
+  "rt":7,"rut":7,"ruth":7,
+  "1s":8,"1sm":8,"1sa":8,"1sam":8,"1samuel":8,"1rasamuel":8,"is":22,
+  "2s":9,"2sm":9,"2sa":9,"2sam":9,"2samuel":9,"2dasamuel":9,
+  "1r":10,"1re":10,"1rey":10,"1reyes":10,"1rareyes":10,"1ki":10,
+  "2r":11,"2re":11,"2rey":11,"2reyes":11,"2dareyes":11,"2ki":11,
+  "1cr":12,"1cro":12,"1cronicas":12,"1ch":12,"1chr":12,
+  "2cr":13,"2cro":13,"2cronicas":13,"2ch":13,"2chr":13,
+  "esd":14,"esdras":14,"ezr":14,
+  "neh":15,"nehemias":15,"ne":15,
+  "est":16,"ester":16,"esther":16,
+  "job":17,"jb":17,
+  "sal":18,"salmo":18,"salmos":18,"ps":18,"psa":18,"psalms":18,
+  "pr":19,"prv":19,"prov":19,"pro":19,"proverbios":19,
+  "ec":20,"ecl":20,"eclesiastes":20,"ecc":20,
+  "ct":21,"cnt":21,"cant":21,"cantares":21,"cantardeloscantares":21,"song":21,
+  "isa":22,"isaias":22,
+  "jr":23,"jer":23,"jeremias":23,
+  "lm":24,"lam":24,"lamentaciones":24,
+  "ez":25,"eze":25,"ezq":25,"ezequiel":25,
+  "dn":26,"dan":26,"daniel":26,
+  "os":27,"ose":27,"oseas":27,"ho":27,"hos":27,
+  "jl":28,"joe":28,"joel":28,
+  "am":29,"amo":29,"amos":29,
+  "ob":30,"abd":30,"abdias":30,"oba":30,
+  "jon":31,"jonas":31,
+  "mi":32,"miq":32,"miqueas":32,"mic":32,
+  "na":33,"nah":33,"nahum":33,
+  "hab":34,"habacuc":34,
+  "sof":35,"sofonias":35,"zep":35,
+  "hg":36,"hag":36,"hageo":36,
+  "zac":37,"zacarias":37,"zec":37,
+  "ml":38,"mal":38,"malaquias":38,
+  "mt":39,"mat":39,"mateo":39,
+  "mc":40,"mr":40,"mk":40,"mar":40,"marcos":40,
+  "lc":41,"lk":41,"luc":41,"lucas":41,
+  "jn":42,"jh":42,"jo":42,"jua":42,"juan":42,
+  "hch":43,"hech":43,"hechos":43,"act":43,"acts":43,
+  "rm":44,"ro":44,"rom":44,"romanos":44,
+  "1co":45,"1cor":45,"1corintios":45,
+  "2co":46,"2cor":46,"2corintios":46,
+  "ga":47,"gl":47,"gal":47,"galatas":47,
+  "ef":48,"efe":48,"efesios":48,"eph":48,
+  "flp":49,"fil":49,"filipenses":49,"php":49,
+  "col":50,"colosenses":50,
+  "1ts":51,"1te":51,"1tes":51,"1tesalonicenses":51,"1th":51,
+  "2ts":52,"2te":52,"2tes":52,"2tesalonicenses":52,"2th":52,
+  "1ti":53,"1tm":53,"1tim":53,"1timoteo":53,
+  "2ti":54,"2tm":54,"2tim":54,"2timoteo":54,
+  "tit":55,"tito":55,"ti":55,
+  "flm":56,"filemon":56,"phm":56,
+  "heb":57,"hebreos":57,"he":57,
+  "stg":58,"snt":58,"st":58,"santiago":58,"jas":58,
+  "1p":59,"1pe":59,"1ped":59,"1pedro":59,
+  "2p":60,"2pe":60,"2ped":60,"2pedro":60,
+  "1j":61,"1jn":61,"1jua":61,"1juan":61,
+  "2j":62,"2jn":62,"2jua":62,"2juan":62,
+  "3j":63,"3jn":63,"3jua":63,"3juan":63,
+  "jud":64,"judas":64,"jd":64,
+  "ap":65,"apc":65,"apo":65,"apocalipsis":65,"revelacion":65,"rev":65
+};
+
+function normKey(s) {
+  return String(s || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function resolveBookIndex(nameOrNum) {
+  if (typeof nameOrNum === "number" && nameOrNum >= 1 && nameOrNum <= 66) return nameOrNum - 1;
+  const nk = normKey(nameOrNum);
+  if (nk in BOOK_ALIASES) return BOOK_ALIASES[nk];
+  for (let i = 0; i < BOOKS_ES.length; i++) {
+    if (normKey(BOOKS_ES[i]) === nk) return i;
+  }
+  return -1;
+}
+
+function parseReadingSegments(readingStr) {
+  const segments = String(readingStr || "").split(";").map(s => s.trim()).filter(Boolean);
+  const out = [];
+  segments.forEach(seg => {
+    const m = seg.match(/^(.+?)\s+(\d+)(?:\s*[–-]\s*(\d+))?$/);
+    if (!m) return;
+    const bIdx = resolveBookIndex(m[1].trim());
+    const startCh = parseInt(m[2], 10);
+    const endCh = m[3] ? parseInt(m[3], 10) : startCh;
+    if (bIdx >= 0) {
+      for (let ch = startCh; ch <= endCh; ch++) {
+        out.push({ bookIdx: bIdx, bookName: BOOKS_ES[bIdx], shortName: SHORT_BOOKS_ES[bIdx], chapter: ch });
+      }
+    }
+  });
+  return out;
+}
+
+// ---------- INDEXEDDB STORAGE FOR OFFLINE BIBLE ----------
+const BIBLE_DB_NAME = "plan_biblico_biblia_db";
+const BIBLE_STORE = "bibles";
+let loadedBible = null; // { versionName, books: Array(66) of Array(chapters) of Array(verses), countBooks, countChapters, countVerses, source }
+
+function openBibleDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error("Sin IndexedDB"));
+    const req = indexedDB.open(BIBLE_DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(BIBLE_STORE)) db.createObjectStore(BIBLE_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveBibleToDB(bibleObj) {
+  const db = await openBibleDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(BIBLE_STORE, "readwrite");
+    tx.objectStore(BIBLE_STORE).put(bibleObj, "current");
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function loadBibleFromDB() {
+  const db = await openBibleDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(BIBLE_STORE, "readonly");
+    const req = tx.objectStore(BIBLE_STORE).get("current");
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function clearBibleFromDB() {
+  const db = await openBibleDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(BIBLE_STORE, "readwrite");
+    tx.objectStore(BIBLE_STORE).delete("current");
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+// Convert any common Spanish Bible JSON format into normalized 66-book structure
+function chapterEntryToVerses(chData) {
+  if (Array.isArray(chData)) {
+    return chData.map((v, idx) => {
+      if (typeof v === "string") return { v: idx + 1, t: v };
+      if (v && typeof v === "object") {
+        const num = Number(v.verse || v.versiculo || v.v || v.num || (idx + 1));
+        const txt = String(v.text || v.texto || v.t || "");
+        return { v: num, t: txt };
+      }
+      return { v: idx + 1, t: String(v || "") };
+    }).filter(x => x.t.trim().length > 0);
+  }
+  if (chData && typeof chData === "object") {
+    return Object.keys(chData)
+      .sort((a, b) => Number(a) - Number(b))
+      .map(k => ({ v: Number(k), t: String(chData[k] || "") }))
+      .filter(x => x.t.trim().length > 0);
+  }
+  return [];
+}
+
+function normalizeBibleJSON(rawInput, fallbackName) {
+  let raw = rawInput;
+  if (typeof raw === "string") {
+    raw = JSON.parse(raw.replace(/^\uFEFF/, ""));
+  }
+  let versionName = fallbackName || "Biblia Offline";
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    if (raw.version || raw.translation || raw.title || raw.name) {
+      versionName = String(raw.version || raw.translation || raw.title || raw.name);
+    }
+    if (raw.books || raw.libros || raw.data) {
+      raw = raw.books || raw.libros || raw.data;
+    }
+  }
+
+  const books = new Array(66).fill(null).map(() => ({}));
+
+  if (Array.isArray(raw)) {
+    // Check Format D: flat list of verses
+    const sample = raw[0];
+    if (sample && typeof sample === "object" && !sample.chapters && !sample.capitulos &&
+        (sample.verse !== undefined || sample.versiculo !== undefined || sample.v !== undefined) &&
+        (sample.text !== undefined || sample.texto !== undefined || sample.t !== undefined)) {
+      raw.forEach(row => {
+        const bi = resolveBookIndex(row.book !== undefined ? row.book : (row.libro !== undefined ? row.libro : row.b));
+        const ch = Number(row.chapter !== undefined ? row.chapter : (row.capitulo !== undefined ? row.capitulo : row.c));
+        const vs = Number(row.verse !== undefined ? row.verse : (row.versiculo !== undefined ? row.versiculo : row.v));
+        const tx = String(row.text !== undefined ? row.text : (row.texto !== undefined ? row.texto : row.t || ""));
+        if (bi >= 0 && ch > 0 && tx.trim()) {
+          if (!books[bi][ch]) books[bi][ch] = [];
+          books[bi][ch].push({ v: vs || (books[bi][ch].length + 1), t: tx });
+        }
+      });
+    } else {
+      // Format A: array of 66 book objects
+      raw.forEach((bObj, arrIdx) => {
+        if (!bObj || typeof bObj !== "object") return;
+        let bi = resolveBookIndex(bObj.name || bObj.libro || bObj.book || bObj.abbrev || bObj.abrev || "");
+        if (bi < 0 && raw.length === 66) bi = arrIdx;
+        if (bi < 0) return;
+        const chaps = bObj.chapters || bObj.capitulos;
+        if (Array.isArray(chaps)) {
+          if (chaps.length > 0 && typeof chaps[0] === "string") {
+            const verses = chapterEntryToVerses(chaps);
+            if (verses.length) books[bi][1] = verses;
+          } else {
+            chaps.forEach((cData, ci) => {
+              const verses = chapterEntryToVerses(cData);
+              if (verses.length) books[bi][ci + 1] = verses;
+            });
+          }
+        } else if (chaps && typeof chaps === "object") {
+          Object.keys(chaps).forEach(ck => {
+            const verses = chapterEntryToVerses(chaps[ck]);
+            if (verses.length) books[bi][Number(ck)] = verses;
+          });
+        }
+      });
+    }
+  } else if (raw && typeof raw === "object") {
+    // Format C: dictionary keyed by book name
+    Object.keys(raw).forEach(bookKey => {
+      const bi = resolveBookIndex(bookKey);
+      if (bi < 0) return;
+      const val = raw[bookKey];
+      if (Array.isArray(val)) {
+        if (val.length > 0 && typeof val[0] === "string") {
+          const verses = chapterEntryToVerses(val);
+          if (verses.length) books[bi][1] = verses;
+        } else {
+          val.forEach((cData, ci) => {
+            const verses = chapterEntryToVerses(cData);
+            if (verses.length) books[bi][ci + 1] = verses;
+          });
+        }
+      } else if (val && typeof val === "object") {
+        Object.keys(val).forEach(ck => {
+          const verses = chapterEntryToVerses(val[ck]);
+          if (verses.length) books[bi][Number(ck)] = verses;
+        });
+      }
+    });
+  }
+
+  let countBooks = 0, countChapters = 0, countVerses = 0;
+  books.forEach(bMap => {
+    const chKeys = Object.keys(bMap);
+    if (chKeys.length > 0) {
+      countBooks++;
+      countChapters += chKeys.length;
+      chKeys.forEach(ck => { countVerses += bMap[ck].length; });
+    }
+  });
+
+  if (countBooks === 0 || countChapters === 0) {
+    throw new Error("No se reconocieron libros ni capítulos válidos en el archivo JSON.");
+  }
+
+  return {
+    versionName,
+    books,
+    countBooks,
+    countChapters,
+    countVerses,
+    savedAt: new Date().toISOString()
+  };
+}
+
+async function initBible() {
+  try {
+    const fromDB = await loadBibleFromDB();
+    if (fromDB && fromDB.books && fromDB.countBooks > 0) {
+      loadedBible = fromDB;
+      loadedBible.source = "guardada en este teléfono";
+      renderBibleStatus();
+      return;
+    }
+  } catch (e) {}
+
+  // Try loading ./biblia.json from the same folder/GitHub Pages repo (only over http/https)
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    try {
+      const res = await fetch("./biblia.json", { cache: "no-store" });
+      if (res.ok) {
+        const text = await res.text();
+        loadedBible = normalizeBibleJSON(text, "Biblia Offline (biblia.json)");
+        loadedBible.source = "repositorio web (biblia.json)";
+      }
+    } catch (e) {}
+  }
+  renderBibleStatus();
+}
+
+function renderBibleStatus() {
+  const box = document.getElementById("chronoBibleStatus");
+  const clearBtn = document.getElementById("chronoClearBibleBtn");
+  const loadBtn = document.getElementById("chronoLoadBibleBtn");
+  if (!box) return;
+  if (loadedBible) {
+    box.innerHTML = `<span class="bible-status-pill bible-status-ok">✅ ${escapeHtml(loadedBible.versionName)} · ${loadedBible.countBooks} libros, ${loadedBible.countChapters.toLocaleString("es-CL")} cap. (${escapeHtml(loadedBible.source || "offline")})</span>`;
+    loadBtn.textContent = "🔄 Cambiar biblia.json";
+    clearBtn.style.display = loadedBible.source === "guardada en este teléfono" ? "inline-flex" : "none";
+  } else {
+    box.innerHTML = `<span class="bible-status-pill bible-status-none">Sin biblia.json cargada aún (usando enlace rápido en línea)</span>`;
+    loadBtn.textContent = "📂 Cargar biblia.json";
+    clearBtn.style.display = "none";
+  }
+}
+
+async function handleBibleFileUpload(file) {
+  if (!file) return;
+  try {
+    showToast("Leyendo archivo bíblico...");
+    const text = await file.text();
+    const cleanName = file.name.replace(/\.json$/i, "").replace(/[_-]+/g, " ").trim();
+    const normalized = normalizeBibleJSON(text, cleanName || "Biblia Offline");
+    await saveBibleToDB(normalized);
+    loadedBible = normalized;
+    loadedBible.source = "guardada en este teléfono";
+    renderBibleStatus();
+    showToast(`✅ Cargada: ${normalized.countBooks} libros (${normalized.countChapters} cap.)`);
+    if (readerState.isOpen) renderReaderContent();
+  } catch (err) {
+    showToast("⚠️ Error: " + (err.message || "JSON no válido"));
+  }
+}
+
+// ---------- APP STATE (UNCHANGED KEY TO PRESERVE USER PROGRESS!) ----------
 const STORAGE_KEY = "plan_biblico_cronologico_365_v1";
+const PREFS_KEY = "plan_biblico_reader_prefs_v1";
+
 let state = {
-  progress: {},     // day -> { status: "Pendiente"|"En progreso"|"Leído", date: "YYYY-MM-DD" }
-  reflections: {},  // day -> { god: "", apply: "", verse: "" }
+  progress: {},
+  reflections: {},
   notes: ""
+};
+
+let readerPrefs = {
+  fontSize: 17,
+  theme: "sepia", // sepia | light | dark
+  onlineVersion: "RVR1960"
 };
 
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
   if (saved) state = Object.assign(state, saved);
-} catch(e) {}
+} catch (e) {}
+
+try {
+  const savedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY));
+  if (savedPrefs) readerPrefs = Object.assign(readerPrefs, savedPrefs);
+} catch (e) {}
 
 function saveState(msg) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   if (msg) showToast(msg);
+}
+
+function savePrefs() {
+  localStorage.setItem(PREFS_KEY, JSON.stringify(readerPrefs));
 }
 
 function showToast(txt) {
@@ -592,7 +1350,7 @@ function showToast(txt) {
   t.textContent = txt;
   t.classList.add("show");
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
 }
 
 function getStatus(day) {
@@ -607,9 +1365,225 @@ function setStatus(day, status) {
   };
   saveState(`Día ${day}: ${status}`);
   renderAll();
+  if (readerState.isOpen && readerState.day === day) updateReaderFooter();
 }
 
-// Populate Era filter & Reflection Day selector
+// ---------- INTEGRATED READER CONTROLLER ----------
+let readerState = {
+  isOpen: false,
+  day: 1,
+  activeChapFilter: "ALL", // "ALL" or index in parsed segments
+  selectedVerse: null      // { ref, text }
+};
+
+function buildOnlineBibleUrl(readingStr, versionCode) {
+  // BibleGateway expects comma-separated passages with hyphen ranges (e.g. "Génesis 11, Job 1-2")
+  const query = String(readingStr || "")
+    .replace(/;/g, ",")
+    .replace(/–/g, "-")
+    .replace(/\s+/g, " ")
+    .trim();
+  const ver = versionCode || readerPrefs.onlineVersion || "RVR1960";
+  return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(query)}&version=${encodeURIComponent(ver)}`;
+}
+
+function applyReaderThemeAndFont() {
+  const panel = document.getElementById("readerPanel");
+  panel.classList.remove("theme-light", "theme-dark");
+  const btn = document.getElementById("themeCycleBtn");
+  if (readerPrefs.theme === "light") {
+    panel.classList.add("theme-light");
+    btn.textContent = "Claro";
+  } else if (readerPrefs.theme === "dark") {
+    panel.classList.add("theme-dark");
+    btn.textContent = "Noche";
+  } else {
+    btn.textContent = "Sepia";
+  }
+  document.getElementById("readerBody").style.fontSize = readerPrefs.fontSize + "px";
+}
+
+function updateReaderFooter() {
+  const d = readerState.day;
+  const st = getStatus(d);
+  const compBtn = document.getElementById("readerCompleteBtn");
+  if (st === "Leído") {
+    compBtn.textContent = `✔ Día ${d} Leído`;
+    compBtn.style.opacity = "0.92";
+  } else {
+    compBtn.textContent = `✔ Marcar Día ${d} Leído`;
+    compBtn.style.opacity = "1";
+  }
+  const nextBtn = document.getElementById("readerNextDayBtn");
+  nextBtn.style.visibility = d < 365 ? "visible" : "hidden";
+}
+
+let currentReaderVerses = [];
+
+function clearVerseSelection() {
+  readerState.selectedVerse = null;
+  document.getElementById("readerVerseActions").classList.remove("show");
+  document.querySelectorAll(".verse-line.selected").forEach(el => el.classList.remove("selected"));
+}
+
+window.selectVerseIdx = function(el, vIdx) {
+  const entry = currentReaderVerses[vIdx];
+  if (!entry) return;
+  if (el.classList.contains("selected")) {
+    clearVerseSelection();
+    return;
+  }
+  document.querySelectorAll(".verse-line.selected").forEach(n => n.classList.remove("selected"));
+  el.classList.add("selected");
+  readerState.selectedVerse = entry;
+  document.getElementById("selectedVerseRef").textContent = entry.ref;
+  document.getElementById("readerVerseActions").classList.add("show");
+};
+
+function renderReaderContent() {
+  const d = readerState.day;
+  const item = PLAN_DATA[d - 1];
+  const [day, lect, test, caps, eraIdx, obs] = item;
+  const segments = parseReadingSegments(lect);
+
+  document.getElementById("readerDayLbl").textContent = `Día ${day} · ${test === 0 ? "Antiguo Testamento" : "Nuevo Testamento"}`;
+  document.getElementById("readerPassageLbl").textContent = lect;
+  document.getElementById("readerVersionBadge").textContent = loadedBible ? loadedBible.versionName : readerPrefs.onlineVersion;
+
+  clearVerseSelection();
+  updateReaderFooter();
+
+  const pillsEl = document.getElementById("readerChapPills");
+  const bodyEl = document.getElementById("readerBody");
+
+  // Show chapter selector pills if offline Bible is loaded and there is >1 chapter
+  if (loadedBible && segments.length > 1) {
+    pillsEl.style.display = "flex";
+    const pills = [`<button class="rc-pill ${readerState.activeChapFilter === "ALL" ? "active" : ""}" onclick="setReaderChap('ALL')">Todos (${segments.length})</button>`];
+    segments.forEach((seg, idx) => {
+      pills.push(`<button class="rc-pill ${readerState.activeChapFilter === idx ? "active" : ""}" onclick="setReaderChap(${idx})">${seg.shortName} ${seg.chapter}</button>`);
+    });
+    pillsEl.innerHTML = pills.join("");
+  } else {
+    pillsEl.style.display = "none";
+  }
+
+  const onlineUrl = buildOnlineBibleUrl(lect, readerPrefs.onlineVersion);
+
+  if (loadedBible) {
+    const toRender = readerState.activeChapFilter === "ALL" ? segments : [segments[readerState.activeChapFilter]];
+    let htmlParts = [];
+    let missingAny = false;
+
+    if (obs) {
+      htmlParts.push(`<div class="reader-setup-card" style="padding:9px 12px; font-size:12.5px;">ℹ️ ${escapeHtml(obs)}</div>`);
+    }
+
+    currentReaderVerses = [];
+    toRender.forEach(seg => {
+      const bookData = loadedBible.books[seg.bookIdx];
+      const verses = bookData && bookData[seg.chapter];
+      htmlParts.push(`<h2 class="chapter-heading">${escapeHtml(seg.bookName)} ${seg.chapter}</h2>`);
+      if (verses && verses.length > 0) {
+        verses.forEach(vv => {
+          const refStr = `${seg.bookName} ${seg.chapter}:${vv.v}`;
+          const vIdx = currentReaderVerses.length;
+          currentReaderVerses.push({ ref: refStr, text: vv.t });
+          htmlParts.push(`<p class="verse-line" onclick="selectVerseIdx(this, ${vIdx})"><span class="verse-num">${vv.v}</span>${escapeHtml(vv.t)}</p>`);
+        });
+      } else {
+        missingAny = true;
+        htmlParts.push(`<p style="font-size:13.5px; opacity:0.8;">No se encontró ${escapeHtml(seg.bookName)} ${seg.chapter} en el archivo cargado.</p>`);
+      }
+    });
+
+    htmlParts.push(`
+      <div style="margin-top:20px; padding-top:12px; border-top:1px dashed rgba(201,151,44,0.5); text-align:center;">
+        <div style="font-size:11.5px; opacity:0.8; margin-bottom:8px;">Toca cualquier versículo para copiarlo o guardarlo como versículo favorito.</div>
+        <a href="${onlineUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold" style="font-size:12px; padding:7px 12px;">🌐 Comparar en ${escapeHtml(readerPrefs.onlineVersion)} (BibleGateway)</a>
+      </div>
+    `);
+    bodyEl.innerHTML = htmlParts.join("");
+  } else {
+    // Clean Reader setup & immediate online passage opener
+    bodyEl.innerHTML = `
+      <div class="reader-setup-card">
+        <h3>📖 Lectura del Día ${day}: ${escapeHtml(lect)}</h3>
+        <p>${caps} capítulos · ${escapeHtml(ERAS[eraIdx])}${obs ? `<br><span style="color:#7D6608;">ℹ️ ${escapeHtml(obs)}</span>` : ""}</p>
+        <label style="font-size:12px; font-weight:700; display:block; margin-bottom:4px;">Elige la versión para leer ahora en línea:</label>
+        <select id="onlineVersionSelect" class="mobile-input" style="margin-bottom:10px;">
+          <option value="RVR1960" ${readerPrefs.onlineVersion === "RVR1960" ? "selected" : ""}>Reina-Valera 1960 (RVR1960)</option>
+          <option value="RVR1995" ${readerPrefs.onlineVersion === "RVR1995" ? "selected" : ""}>Reina-Valera 1995 (RVR1995)</option>
+          <option value="RVA" ${readerPrefs.onlineVersion === "RVA" ? "selected" : ""}>Reina-Valera Antigua (RVA)</option>
+          <option value="NVI" ${readerPrefs.onlineVersion === "NVI" ? "selected" : ""}>Nueva Versión Internacional (NVI)</option>
+          <option value="NTV" ${readerPrefs.onlineVersion === "NTV" ? "selected" : ""}>Nueva Traducción Viviente (NTV)</option>
+          <option value="LBLA" ${readerPrefs.onlineVersion === "LBLA" ? "selected" : ""}>La Biblia de las Américas (LBLA)</option>
+        </select>
+        <a id="openOnlinePassageLink" href="${onlineUrl}" target="_blank" rel="noopener noreferrer" class="btn-read" style="margin-bottom:6px;">
+          📖 Abrir «${escapeHtml(lect)}» en ${escapeHtml(readerPrefs.onlineVersion)}
+        </a>
+        <div style="font-size:11px; opacity:0.75; text-align:center;">
+          Se abre el pasaje exacto en BibleGateway sobre la app; al volver, toca «Marcar Día ${day} Leído».
+        </div>
+      </div>
+
+      <div class="reader-setup-card">
+        <h3>📥 Leer 100 % dentro de la app (Sin internet)</h3>
+        <p>
+          Por derechos de autor, el texto completo de la <strong>Reina-Valera 1960</strong> no viene incrustado en este archivo.
+          Si tienes una Biblia de dominio público en formato JSON (por ejemplo, <strong>Reina-Valera 1909</strong>), puedes cargarla aquí una sola vez: quedará guardada en tu teléfono para leer todos los capítulos directamente en esta pantalla.
+        </p>
+        <button type="button" class="btn-gold" id="readerUploadBibleBtn" style="width:100%;">📂 Cargar archivo biblia.json desde mi celular</button>
+        <details style="margin-top:10px; font-size:12px;">
+          <summary style="cursor:pointer; font-weight:700; color:var(--navy);">Ver cómo dejarla fija en GitHub y formatos compatibles</summary>
+          <p style="margin-top:6px;">
+            1. Sube el archivo con el nombre exacto <span class="inline-code">biblia.json</span> a tu repositorio <span class="inline-code">plan-bíblico-365</span> en GitHub y la app lo detectará automáticamente.<br>
+            2. Formatos JSON reconocidos automáticamente: arreglo de 66 libros (<span class="inline-code">[{abbrev, chapters: [[versos...]]}]</span>), diccionario por libro (<span class="inline-code">{"Génesis":{"1":["..."]}}</span>) o lista plana (<span class="inline-code">[{book, chapter, verse, text}]</span>).
+          </p>
+        </details>
+      </div>
+    `;
+
+    const sel = document.getElementById("onlineVersionSelect");
+    const link = document.getElementById("openOnlinePassageLink");
+    sel.addEventListener("change", () => {
+      readerPrefs.onlineVersion = sel.value;
+      savePrefs();
+      link.href = buildOnlineBibleUrl(lect, sel.value);
+      link.textContent = `📖 Abrir «${lect}» en ${sel.value}`;
+      document.getElementById("readerVersionBadge").textContent = sel.value;
+    });
+
+    document.getElementById("readerUploadBibleBtn").addEventListener("click", () => {
+      document.getElementById("bibleFileInput").click();
+    });
+  }
+
+  bodyEl.scrollTop = 0;
+}
+
+window.setReaderChap = function(val) {
+  readerState.activeChapFilter = val;
+  renderReaderContent();
+};
+
+window.openReaderForDay = function(day) {
+  readerState.day = day;
+  readerState.activeChapFilter = "ALL";
+  readerState.isOpen = true;
+  applyReaderThemeAndFont();
+  renderReaderContent();
+  document.getElementById("readerOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+};
+
+function closeReader() {
+  readerState.isOpen = false;
+  document.getElementById("readerOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+// ---------- POPULATE FILTERS & RENDER TABS ----------
 const eraFilter = document.getElementById("eraFilter");
 ERAS.forEach((e, idx) => {
   const opt = document.createElement("option");
@@ -631,7 +1605,7 @@ function renderDashboard() {
   let nextItem = null;
 
   PLAN_DATA.forEach(item => {
-    const [day, lect, test, caps, eraIdx, obs] = item;
+    const [day, lect, test, caps] = item;
     const st = getStatus(day);
     if (st === "Leído") {
       readCh += caps;
@@ -661,20 +1635,28 @@ function renderDashboard() {
   document.getElementById("ntText").textContent = `${ntRead} / 260 (${ntPct.toFixed(1)}%)`;
   document.getElementById("ntBar").style.width = ntPct + "%";
 
-  const btn = document.getElementById("completeNextBtn");
+  const compBtn = document.getElementById("completeNextBtn");
+  const readBtn = document.getElementById("readNextBtn");
+  const passageEl = document.getElementById("nextPassage");
+
   if (nextItem) {
     const [day, lect, test, caps, eraIdx] = nextItem;
     document.getElementById("nextDayLabel").textContent = `Día ${day} de 365`;
-    document.getElementById("nextPassage").textContent = lect;
+    passageEl.textContent = lect;
+    passageEl.onclick = () => openReaderForDay(day);
     document.getElementById("nextTestamentBadge").textContent = test === 0 ? "Antiguo Testamento" : "Nuevo Testamento";
     document.getElementById("nextMeta").textContent = `${caps} capítulos · ${ERAS[eraIdx]}`;
-    btn.style.display = "flex";
-    btn.onclick = () => setStatus(day, "Leído");
+    readBtn.style.display = "flex";
+    readBtn.onclick = () => openReaderForDay(day);
+    compBtn.style.display = "flex";
+    compBtn.onclick = () => setStatus(day, "Leído");
   } else {
     document.getElementById("nextDayLabel").textContent = "365 / 365 Completados";
-    document.getElementById("nextPassage").textContent = "🎉 ¡Biblia Completada!";
+    passageEl.textContent = "🎉 ¡Biblia Completada!";
+    passageEl.onclick = () => openReaderForDay(365);
     document.getElementById("nextMeta").textContent = "Has leído los 66 libros y 1.189 capítulos.";
-    btn.style.display = "none";
+    readBtn.style.display = "none";
+    compBtn.style.display = "none";
   }
 
   document.getElementById("personalNotes").value = state.notes || "";
@@ -707,17 +1689,18 @@ function renderPlanList() {
       <div class="day-item ${cls}">
         <div class="day-top">
           <div>
-            <div class="day-reading">${lect}</div>
-            <div class="day-sub">${test === 0 ? "Antiguo Testamento" : "Nuevo Testamento"} · ${caps} cap. · ${ERAS[eraIdx]}${dt}</div>
-            ${obs ? `<div style="font-size:11px; color:#7D6608; margin-top:3px;">ℹ️ ${obs}</div>` : ""}
+            <div class="day-reading" onclick="openReaderForDay(${day})">${escapeHtml(lect)}</div>
+            <div class="day-sub">${test === 0 ? "Antiguo Testamento" : "Nuevo Testamento"} · ${caps} cap. · ${escapeHtml(ERAS[eraIdx])}${dt}</div>
+            ${obs ? `<div style="font-size:11px; color:#7D6608; margin-top:3px;">ℹ️ ${escapeHtml(obs)}</div>` : ""}
           </div>
           <span class="day-num">Día ${day}</span>
         </div>
         <div class="day-actions">
+          <button class="read-chip-btn" onclick="openReaderForDay(${day})">📖 Leer</button>
           <button class="st-btn ${st === "Pendiente" ? "sel-pend" : ""}" onclick="setStatus(${day}, 'Pendiente')">Pendiente</button>
-          <button class="st-btn ${st === "En progreso" ? "sel-prog" : ""}" onclick="setStatus(${day}, 'En progreso')">En progreso</button>
+          <button class="st-btn ${st === "En progreso" ? "sel-prog" : ""}" onclick="setStatus(${day}, 'En progreso')">En prog.</button>
           <button class="st-btn ${st === "Leído" ? "sel-done" : ""}" onclick="setStatus(${day}, 'Leído')">✔ Leído</button>
-          <button class="refl-link-btn" onclick="openReflectionForDay(${day})">✍️</button>
+          <button class="refl-link-btn" onclick="openReflectionForDay(${day})" title="Reflexión">✍️</button>
         </div>
       </div>
     `;
@@ -726,7 +1709,7 @@ function renderPlanList() {
 
 function loadReflectionForm(day) {
   const item = PLAN_DATA[day - 1];
-  document.getElementById("reflPassageBanner").textContent = `Día ${day}: ${item[1]} (${item[3]} cap.)`;
+  document.getElementById("reflPassageText").textContent = `Día ${day}: ${item[1]} (${item[3]} cap.)`;
   const r = state.reflections[day] || { god: "", apply: "", verse: "" };
   document.getElementById("reflGod").value = r.god || "";
   document.getElementById("reflApply").value = r.apply || "";
@@ -749,12 +1732,12 @@ function renderSavedReflections() {
     return `
       <div style="background:var(--cream); border:1px solid var(--gold); border-radius:12px; padding:10px;">
         <div style="display:flex; justify-content:space-between; font-weight:700; color:var(--navy); margin-bottom:4px;">
-          <span>Día ${d} — ${item[1]}</span>
+          <span>Día ${d} — ${escapeHtml(item[1])}</span>
           <button onclick="openReflectionForDay(${d})" style="background:none; border:none; color:var(--blue-accent); font-weight:700; cursor:pointer;">Editar</button>
         </div>
-        ${r.verse ? `<div style="font-style:italic; color:#4A3510; margin-bottom:4px;">“${r.verse}”</div>` : ""}
-        ${r.god ? `<div><strong>Aprendí:</strong> ${r.god}</div>` : ""}
-        ${r.apply ? `<div><strong>Aplicación:</strong> ${r.apply}</div>` : ""}
+        ${r.verse ? `<div style="font-style:italic; color:#4A3510; margin-bottom:4px;">“${escapeHtml(r.verse)}”</div>` : ""}
+        ${r.god ? `<div><strong>Aprendí:</strong> ${escapeHtml(r.god)}</div>` : ""}
+        ${r.apply ? `<div><strong>Aplicación:</strong> ${escapeHtml(r.apply)}</div>` : ""}
       </div>
     `;
   }).join("");
@@ -770,7 +1753,7 @@ function renderChrono() {
     return `
       <div style="background:var(--cream); border:1px solid rgba(201,151,44,0.5); border-radius:12px; padding:10px;">
         <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; color:var(--navy); margin-bottom:4px;">
-          <span>${era}</span>
+          <span>${escapeHtml(era)}</span>
           <span>${readCh}/${totCh} (${pct.toFixed(0)}%)</span>
         </div>
         <div class="bar-track"><div class="bar-fill-ot" style="width:${pct}%"></div></div>
@@ -802,7 +1785,7 @@ function renderAll() {
   renderChrono();
 }
 
-// Event listeners
+// ---------- EVENT LISTENERS ----------
 document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 document.querySelectorAll("#statusChips .chip").forEach(ch => {
   ch.addEventListener("click", () => {
@@ -822,6 +1805,9 @@ document.getElementById("personalNotes").addEventListener("input", (e) => {
 });
 
 reflDaySelect.addEventListener("change", (e) => loadReflectionForm(Number(e.target.value)));
+document.getElementById("reflPassageBanner").addEventListener("click", () => {
+  openReaderForDay(Number(reflDaySelect.value));
+});
 document.getElementById("saveReflBtn").addEventListener("click", () => {
   const d = Number(reflDaySelect.value);
   state.reflections[d] = {
@@ -839,6 +1825,83 @@ document.getElementById("toggleWidthBtn").addEventListener("click", (e) => {
   e.target.textContent = shell.classList.contains("wide-mode") ? "🖥️ Amplio" : "📱 Móvil";
 });
 
+// Reader overlay controls
+document.getElementById("readerCloseBtn").addEventListener("click", closeReader);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && readerState.isOpen) closeReader(); });
+document.getElementById("fontDecBtn").addEventListener("click", () => {
+  readerPrefs.fontSize = Math.max(13, readerPrefs.fontSize - 1.5);
+  savePrefs();
+  applyReaderThemeAndFont();
+});
+document.getElementById("fontIncBtn").addEventListener("click", () => {
+  readerPrefs.fontSize = Math.min(27, readerPrefs.fontSize + 1.5);
+  savePrefs();
+  applyReaderThemeAndFont();
+});
+document.getElementById("themeCycleBtn").addEventListener("click", () => {
+  const order = ["sepia", "light", "dark"];
+  readerPrefs.theme = order[(order.indexOf(readerPrefs.theme) + 1) % order.length];
+  savePrefs();
+  applyReaderThemeAndFont();
+});
+document.getElementById("readerReflBtn").addEventListener("click", () => {
+  const d = readerState.day;
+  closeReader();
+  openReflectionForDay(d);
+});
+document.getElementById("readerCompleteBtn").addEventListener("click", () => {
+  setStatus(readerState.day, "Leído");
+});
+document.getElementById("readerNextDayBtn").addEventListener("click", () => {
+  if (readerState.day < 365) {
+    readerState.day += 1;
+    readerState.activeChapFilter = "ALL";
+    renderReaderContent();
+  }
+});
+
+// Copy & save favorite verse
+document.getElementById("copyVerseBtn").addEventListener("click", async () => {
+  if (!readerState.selectedVerse) return;
+  const full = `“${readerState.selectedVerse.text}” — ${readerState.selectedVerse.ref}`;
+  try {
+    await navigator.clipboard.writeText(full);
+    showToast("📋 Versículo copiado");
+  } catch (e) {
+    showToast("Selecciona el texto para copiar");
+  }
+});
+document.getElementById("favVerseBtn").addEventListener("click", () => {
+  if (!readerState.selectedVerse) return;
+  const d = readerState.day;
+  const existing = state.reflections[d] || { god: "", apply: "", verse: "" };
+  existing.verse = `${readerState.selectedVerse.ref} — ${readerState.selectedVerse.text}`;
+  state.reflections[d] = existing;
+  saveState(`Cita guardada en Reflexión Día ${d}`);
+  if (Number(reflDaySelect.value) === d) loadReflectionForm(d);
+  renderSavedReflections();
+  clearVerseSelection();
+});
+
+// Offline Bible file import
+document.getElementById("bibleFileInput").addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (file) handleBibleFileUpload(file);
+  e.target.value = "";
+});
+document.getElementById("chronoLoadBibleBtn").addEventListener("click", () => {
+  document.getElementById("bibleFileInput").click();
+});
+document.getElementById("chronoClearBibleBtn").addEventListener("click", async () => {
+  try {
+    await clearBibleFromDB();
+    loadedBible = null;
+    await initBible();
+    showToast("Biblia local eliminada del dispositivo");
+  } catch (e) {}
+});
+
+// Exports
 document.getElementById("exportCsvBtn").addEventListener("click", () => {
   const rows = [["Dia","Lectura","Testamento","Capitulos","Estado","Fecha","Periodo"]];
   PLAN_DATA.forEach(item => {
@@ -866,6 +1929,7 @@ if ("serviceWorker" in navigator) {
 
 loadReflectionForm(1);
 renderAll();
+initBible();
 </script>
 </body>
 </html>
