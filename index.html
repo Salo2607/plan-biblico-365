@@ -738,6 +738,370 @@
     font-family: monospace;
     font-size: 12px;
   }
+
+  /* ============ ETAPA 2: HOME, STREAK, CALENDAR, MOTIVO & READER POLISH ============ */
+  .next-pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .next-day-pill { margin-bottom: 0; }
+  .mini-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 151, 44, 0.55);
+    background: var(--white);
+    color: var(--navy);
+  }
+  .mini-pill-streak {
+    background: #FEF5E7;
+    border-color: #E59866;
+    color: #935116;
+  }
+  .mini-pill-pct {
+    background: var(--green-bg);
+    border-color: #82E0AA;
+    color: var(--green-txt);
+  }
+  .home-mini-bar {
+    height: 6px;
+    background: rgba(15, 39, 68, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: -2px 0 9px;
+  }
+  .home-mini-bar > div {
+    height: 100%;
+    background: linear-gradient(90deg, #2E7D32, #C9972C);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .resume-chip {
+    width: 100%;
+    background: #FFFFFF;
+    color: var(--navy);
+    border: 1px dashed var(--gold);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+  }
+  .resume-chip:active { background: var(--gold-soft); }
+
+  /* Streak & Calendar */
+  .streak-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+  .streak-box {
+    background: var(--cream);
+    border: 1px solid rgba(201, 151, 44, 0.45);
+    border-radius: 11px;
+    padding: 7px 6px;
+    text-align: center;
+  }
+  .streak-box .s-val {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    line-height: 1.1;
+  }
+  .streak-box .s-lbl {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .streak-msg {
+    font-size: 12px;
+    color: var(--navy);
+    background: rgba(201, 151, 44, 0.14);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .cal-month-lbl {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: capitalize;
+  }
+  .cal-nav-btn {
+    background: var(--cream);
+    border: 1px solid var(--gold);
+    color: var(--navy);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cal-weekdays, .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-weekdays div {
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding-bottom: 2px;
+  }
+  .cal-cell {
+    aspect-ratio: 1 / 1;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-family: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #F4F5F6;
+    color: var(--text-dark);
+    border: 1.5px solid transparent;
+    position: relative;
+    cursor: default;
+    padding: 0;
+  }
+  .cal-cell:disabled { opacity: 1; color: var(--text-dark); }
+  .cal-cell.empty {
+    background: transparent;
+    border-color: transparent;
+  }
+  .cal-cell.read {
+    background: var(--green-bg);
+    color: var(--green-txt);
+    font-weight: 800;
+    border-color: #82E0AA;
+    cursor: pointer;
+  }
+  .cal-cell.today {
+    border-color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--gold);
+  }
+  .cal-cell.selected {
+    outline: 2px solid var(--navy);
+    outline-offset: 0;
+  }
+  .cal-dot {
+    font-size: 8px;
+    line-height: 1;
+    color: var(--green);
+    margin-top: 1px;
+  }
+  .cal-detail {
+    display: none;
+    margin-top: 9px;
+    background: var(--cream);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--text-dark);
+  }
+  .cal-detail.show { display: block; }
+  .cal-detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    border-top: 1px dashed rgba(201, 151, 44, 0.35);
+  }
+  .cal-detail-item:first-child { border-top: none; padding-top: 0; }
+  .cal-open-btn {
+    background: var(--navy);
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Motivational card */
+  .motivo-card {
+    background: linear-gradient(135deg, #FEFBF0, #F7EBD0);
+    border: 1.5px solid var(--gold);
+    border-left: 5px solid var(--navy);
+  }
+  .motivo-text {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--navy-dark);
+    margin: 0 0 5px;
+  }
+  .motivo-ref {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #8A6112;
+  }
+  .motivo-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 5px;
+  }
+
+  /* Offline Bible slots list */
+  .slot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 8px 0 10px;
+  }
+  .slot-item {
+    background: var(--white);
+    border: 1px solid rgba(201, 151, 44, 0.55);
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .slot-item.active {
+    background: var(--green-bg);
+    border-color: #2E7D32;
+  }
+  .slot-info { min-width: 0; flex: 1; }
+  .slot-name { font-weight: 700; color: var(--navy-dark); }
+  .slot-meta { font-size: 10.5px; color: var(--text-muted); }
+  .slot-actions { display: flex; gap: 5px; flex-shrink: 0; }
+  .slot-btn {
+    border: 1px solid var(--gold);
+    background: var(--cream);
+    color: var(--navy);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .slot-btn-del {
+    border-color: #E6B0AA;
+    background: #FDEDEC;
+    color: #922B21;
+  }
+
+  /* Reader Stage 2 polish */
+  .reader-progress-track {
+    height: 3px;
+    background: rgba(201, 151, 44, 0.22);
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .reader-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #C9972C, #F7E3AF);
+    transition: width 0.1s linear;
+  }
+  .reader-version-select {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-light);
+    background: rgba(201, 151, 44, 0.22);
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 3px 8px;
+    max-width: 175px;
+    cursor: pointer;
+  }
+  .reader-version-select option {
+    background: var(--navy-dark);
+    color: var(--white);
+  }
+  .reader-step-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .reader-step-btn {
+    background: rgba(22, 54, 92, 0.08);
+    border: 1px solid var(--gold);
+    color: inherit;
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .reader-step-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .reader-panel.theme-dark { background: #121821; color: #E8EAED; }
+  .reader-panel.theme-dark .chapter-heading { color: #F7E3AF; border-bottom-color: rgba(201, 151, 44, 0.55); }
+  .reader-panel.theme-dark .verse-num { color: #F2D78B; }
+  .reader-panel.theme-dark .rc-pill { border-color: rgba(247, 227, 175, 0.45); color: #EAECEE; }
+  .reader-panel.theme-dark .rc-pill.active { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+  .reader-panel.theme-dark .reader-step-btn { background: rgba(255,255,255,0.06); color: #F7E3AF; }
+  .reader-panel.theme-dark .reader-setup-card summary { color: #F7E3AF !important; }
+  .reader-panel.theme-dark .mobile-input {
+    background: #141A24;
+    color: #EAECEE;
+    border-color: rgba(247, 227, 175, 0.45);
+  }
+  .reader-compare-box {
+    margin-top: 14px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: 1px dashed rgba(201, 151, 44, 0.55);
+    font-size: 12px;
+  }
+  .reader-compare-box summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .reader-panel.theme-dark .reader-compare-box summary { color: #F7E3AF; }
+
+  /* Responsive tablet adjustment (non-destructive) */
+  @media (min-width: 760px) {
+    .app-shell { max-width: 720px; }
+    .bottom-nav { max-width: 720px; }
+    .reader-panel { max-width: 720px; }
+    .app-shell.wide-mode,
+    .app-shell.wide-mode .bottom-nav,
+    .app-shell.wide-mode ~ .reader-overlay .reader-panel { max-width: 960px; }
+    .content { padding: 18px 20px; }
+    .next-card { grid-template-columns: 1fr 112px; }
+    .lamp-img { width: 112px; height: 112px; }
+  }
 </style>
 </head>
 <body>
@@ -760,11 +1124,17 @@
       </div>
       <div class="next-card">
         <div>
-          <span class="next-day-pill" id="nextDayLabel">Día 1 de 365</span>
+          <div class="next-pills-row">
+            <span class="next-day-pill" id="nextDayLabel">Día 1 de 365</span>
+            <span class="mini-pill mini-pill-pct" id="nextPctPill">0.0%</span>
+            <span class="mini-pill mini-pill-streak" id="nextStreakPill">🔥 0 días</span>
+          </div>
           <h2 class="next-passage" id="nextPassage" title="Toca para leer">Génesis 1–3</h2>
           <div class="next-meta" id="nextMeta">3 capítulos · Creación y primeros acontecimientos</div>
+          <div class="home-mini-bar" aria-hidden="true"><div id="nextMiniBarFill" style="width:0%"></div></div>
           <div class="next-btns">
-            <button class="btn-read" id="readNextBtn">📖 Leer ahora</button>
+            <button class="btn-read" id="readNextBtn">📖 Continuar leyendo</button>
+            <button type="button" class="resume-chip" id="resumeReadingBtn" style="display:none;"></button>
             <button class="btn-primary" id="completeNextBtn">✔ Marcar como Leído</button>
             <div id="homeBibleHint" style="font-size:10.5px; color:var(--text-muted); text-align:center; line-height:1.25;"></div>
           </div>
@@ -816,6 +1186,38 @@
       </div>
     </section>
 
+    <section class="card" id="streakCalendarCard">
+      <div class="section-title">
+        <span>🔥 Racha y Calendario</span>
+        <span style="font-size:11px; color:var(--text-muted); font-family:sans-serif;">A tu ritmo</span>
+      </div>
+      <div class="streak-grid">
+        <div class="streak-box">
+          <div class="s-val" id="streakCurrent">0</div>
+          <div class="s-lbl">Racha actual</div>
+        </div>
+        <div class="streak-box">
+          <div class="s-val" id="streakBest">0</div>
+          <div class="s-lbl">Mejor racha</div>
+        </div>
+        <div class="streak-box">
+          <div class="s-val" id="streakMonth">0</div>
+          <div class="s-lbl">Días del mes</div>
+        </div>
+      </div>
+      <div class="streak-msg" id="streakMsg">Cada día es un buen comienzo. Retoma tu lectura donde quedaste.</div>
+      <div class="cal-header">
+        <button type="button" class="cal-nav-btn" id="calPrevBtn" title="Mes anterior">‹</button>
+        <span class="cal-month-lbl" id="calMonthLbl"></span>
+        <button type="button" class="cal-nav-btn" id="calNextBtn" title="Mes siguiente">›</button>
+      </div>
+      <div class="cal-weekdays">
+        <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-detail" id="calDetail"></div>
+    </section>
+
     <section class="card card-cream">
       <div class="section-title"><span>📜 Resumen por Testamento</span></div>
       <div class="bar-group">
@@ -852,6 +1254,16 @@
       <div id="dailyVerseHint" style="display:none; margin-top:7px; font-size:10.5px; color:var(--gold-light); opacity:0.8;">
         Carga biblia.json para activar un versículo diferente cada día
       </div>
+    </section>
+
+    <section class="card motivo-card" id="motivoCard">
+      <div class="section-title" style="margin-bottom:6px;">
+        <span>🕊 Mensaje Motivador</span>
+        <span style="font-size:10.5px; color:#8A6112; font-family:sans-serif;" id="motivoTag">Para hoy</span>
+      </div>
+      <p class="motivo-text" id="motivoText"></p>
+      <div class="motivo-ref" id="motivoRef"></div>
+      <div class="motivo-note" id="motivoNote"></div>
     </section>
 
     <div class="shepherd-card">
@@ -932,9 +1344,10 @@
     <section class="card card-cream">
       <div class="section-title"><span>📚 Lector Bíblico Integrado</span></div>
       <div id="chronoBibleStatus"></div>
-      <p style="font-size:12.5px; line-height:1.48; margin:0 0 10px; color:var(--text-dark);">
-        Carga una sola vez tu archivo <span class="inline-code">biblia.json</span> para leer todos los capítulos <strong>dentro de esta misma app y sin internet</strong> (se guarda solo en tu teléfono).
+      <p style="font-size:12.5px; line-height:1.48; margin:0 0 8px; color:var(--text-dark);">
+        <strong>Reina-Valera 1960</strong> (<span class="inline-code">biblia.json</span>) funciona <strong>100 % sin internet</strong> dentro de esta app. También puedes agregar otras traducciones en formato <span class="inline-code">.json</span> sin sobrescribir la actual, o consultar <strong>NVI</strong> y <strong>TLA</strong> en línea.
       </p>
+      <div id="offlineSlotsList" class="slot-list"></div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn-read" id="chronoLoadBibleBtn" style="flex:1;">📂 Cargar biblia.json</button>
         <button class="btn-outline" id="chronoClearBibleBtn" style="display:none;">🗑️ Quitar</button>
@@ -995,9 +1408,12 @@
           <button class="rctrl-btn" id="fontIncBtn" title="Aumentar letra">A+</button>
           <button class="rctrl-btn" id="themeCycleBtn" title="Cambiar fondo">Sepia</button>
         </div>
+        <select id="readerVersionSelect" class="reader-version-select" style="display:none;" aria-label="Versión bíblica sin conexión"></select>
         <span class="reader-version-badge" id="readerVersionBadge">En línea / Offline</span>
       </div>
     </div>
+
+    <div class="reader-progress-track" aria-hidden="true"><div class="reader-progress-fill" id="readerScrollProgress"></div></div>
 
     <div class="reader-chap-pills" id="readerChapPills" style="display:none;"></div>
 
@@ -1311,29 +1727,12 @@ function openBibleDB() {
   });
 }
 
-async function saveBibleToDB(bibleObj) {
-  const db = await openBibleDB();
-  return new Promise((resolve, reject) => {
-    let settled = false;
-    const finish = (err) => {
-      if (settled) return;
-      settled = true;
-      try { db.close(); } catch (e) {}
-      if (err) reject(err); else resolve();
-    };
-    try {
-      const tx = db.transaction(BIBLE_STORE, "readwrite");
-      tx.objectStore(BIBLE_STORE).put(bibleObj, "current");
-      tx.oncomplete = () => finish(null);
-      tx.onerror = () => finish(tx.error || new Error("Error guardando Biblia local"));
-      tx.onabort = () => finish(tx.error || new Error("Guardado local cancelado"));
-    } catch (e) {
-      finish(e);
-    }
-  });
-}
+const BIBLE_SLOTS_META_KEY = "_slots_meta";
+let offlineBibleSlots = [];
+let activeBibleSlotId = null;
+let repoBibleAvailable = null;
 
-async function loadBibleFromDB() {
+async function idbGet(key) {
   const db = await openBibleDB();
   return new Promise((resolve, reject) => {
     let result = null;
@@ -1346,7 +1745,7 @@ async function loadBibleFromDB() {
     };
     try {
       const tx = db.transaction(BIBLE_STORE, "readonly");
-      const req = tx.objectStore(BIBLE_STORE).get("current");
+      const req = tx.objectStore(BIBLE_STORE).get(key);
       req.onsuccess = () => { result = req.result || null; };
       req.onerror = () => finish(req.error || new Error("Error leyendo Biblia local"));
       tx.oncomplete = () => finish(null);
@@ -1358,7 +1757,7 @@ async function loadBibleFromDB() {
   });
 }
 
-async function clearBibleFromDB() {
+async function idbPut(key, value) {
   const db = await openBibleDB();
   return new Promise((resolve, reject) => {
     let settled = false;
@@ -1370,7 +1769,29 @@ async function clearBibleFromDB() {
     };
     try {
       const tx = db.transaction(BIBLE_STORE, "readwrite");
-      tx.objectStore(BIBLE_STORE).delete("current");
+      tx.objectStore(BIBLE_STORE).put(value, key);
+      tx.oncomplete = () => finish(null);
+      tx.onerror = () => finish(tx.error || new Error("Error guardando Biblia local"));
+      tx.onabort = () => finish(tx.error || new Error("Guardado local cancelado"));
+    } catch (e) {
+      finish(e);
+    }
+  });
+}
+
+async function idbDelete(key) {
+  const db = await openBibleDB();
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = (err) => {
+      if (settled) return;
+      settled = true;
+      try { db.close(); } catch (e) {}
+      if (err) reject(err); else resolve();
+    };
+    try {
+      const tx = db.transaction(BIBLE_STORE, "readwrite");
+      tx.objectStore(BIBLE_STORE).delete(key);
       tx.oncomplete = () => finish(null);
       tx.onerror = () => finish(tx.error || new Error("Error eliminando Biblia local"));
       tx.onabort = () => finish(tx.error || new Error("Eliminación local cancelada"));
@@ -1379,6 +1800,163 @@ async function clearBibleFromDB() {
     }
   });
 }
+
+function slugifySlotId(name) {
+  const base = normKey(name).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return base || ("biblia-" + Date.now());
+}
+
+async function loadSlotsMetaCompat() {
+  try {
+    const meta = await idbGet(BIBLE_SLOTS_META_KEY);
+    if (meta && Array.isArray(meta.slots)) {
+      return {
+        activeId: meta.activeId || (meta.slots[0] ? meta.slots[0].id : null),
+        slots: meta.slots.filter(s => s && s.id && s.storageKey)
+      };
+    }
+  } catch (e) {}
+  try {
+    const legacy = await idbGet("current");
+    if (legacy && legacy.books && legacy.countBooks > 0) {
+      return {
+        activeId: "legacy",
+        slots: [{
+          id: "legacy",
+          versionName: legacy.versionName || "Biblia Offline",
+          countBooks: legacy.countBooks,
+          countChapters: legacy.countChapters || 0,
+          countVerses: legacy.countVerses || 0,
+          savedAt: legacy.savedAt || "",
+          storageKey: "current"
+        }]
+      };
+    }
+  } catch (e) {}
+  return { activeId: null, slots: [] };
+}
+
+async function saveSlotsMeta(meta) {
+  await idbPut(BIBLE_SLOTS_META_KEY, {
+    activeId: meta.activeId || null,
+    slots: meta.slots || []
+  });
+}
+
+async function saveBibleToDB(bibleObj) {
+  const meta = await loadSlotsMetaCompat();
+  const slug = slugifySlotId(bibleObj.versionName);
+  const existingIdx = meta.slots.findIndex(s => s.id === slug || normKey(s.versionName) === normKey(bibleObj.versionName));
+  let slotId = slug;
+  let storageKey = "slot:" + slug;
+  if (existingIdx >= 0) {
+    slotId = meta.slots[existingIdx].id;
+    storageKey = meta.slots[existingIdx].storageKey;
+  }
+  await idbPut(storageKey, bibleObj);
+  const entry = {
+    id: slotId,
+    versionName: bibleObj.versionName,
+    countBooks: bibleObj.countBooks,
+    countChapters: bibleObj.countChapters,
+    countVerses: bibleObj.countVerses,
+    savedAt: bibleObj.savedAt || new Date().toISOString(),
+    storageKey
+  };
+  if (existingIdx >= 0) {
+    meta.slots[existingIdx] = entry;
+  } else {
+    meta.slots.push(entry);
+  }
+  meta.activeId = slotId;
+  await saveSlotsMeta(meta);
+  return entry;
+}
+
+async function loadBibleFromDB() {
+  const meta = await loadSlotsMetaCompat();
+  if (!meta.slots.length) return null;
+  const active = meta.slots.find(s => s.id === meta.activeId) || meta.slots[0];
+  return await idbGet(active.storageKey);
+}
+
+async function clearBibleFromDB(slotId) {
+  const meta = await loadSlotsMetaCompat();
+  const targetId = slotId || activeBibleSlotId || meta.activeId;
+  const idx = meta.slots.findIndex(s => s.id === targetId);
+  if (idx < 0) return;
+  const removed = meta.slots.splice(idx, 1)[0];
+  try { await idbDelete(removed.storageKey); } catch (e) {}
+  meta.activeId = meta.slots[0] ? meta.slots[0].id : null;
+  await saveSlotsMeta(meta);
+}
+
+function getAllAvailableOfflineSlots(savedSlots) {
+  const list = (savedSlots || []).slice();
+  if (repoBibleAvailable && !list.some(s => normKey(s.versionName) === normKey(repoBibleAvailable.versionName))) {
+    list.push({
+      id: "repo",
+      versionName: repoBibleAvailable.versionName,
+      countBooks: repoBibleAvailable.countBooks,
+      countChapters: repoBibleAvailable.countChapters,
+      countVerses: repoBibleAvailable.countVerses,
+      savedAt: "",
+      storageKey: null,
+      isRepo: true
+    });
+  }
+  return list;
+}
+
+window.switchBibleSlot = async function(slotId) {
+  try {
+    if (slotId === "repo" && repoBibleAvailable) {
+      loadedBible = repoBibleAvailable;
+      loadedBible.source = "copia local / repositorio (biblia.json)";
+      activeBibleSlotId = "repo";
+      const meta = await loadSlotsMetaCompat();
+      if (meta.slots.length) {
+        meta.activeId = "repo";
+        try { await saveSlotsMeta(meta); } catch (e) {}
+      }
+    } else {
+      const meta = await loadSlotsMetaCompat();
+      const target = meta.slots.find(s => s.id === slotId);
+      if (!target) return;
+      const obj = await idbGet(target.storageKey);
+      if (!obj || !obj.books) {
+        showToast("⚠️ No se pudo abrir esa versión local");
+        return;
+      }
+      meta.activeId = target.id;
+      await saveSlotsMeta(meta);
+      loadedBible = obj;
+      loadedBible.source = "guardada en este teléfono";
+      activeBibleSlotId = target.id;
+      offlineBibleSlots = getAllAvailableOfflineSlots(meta.slots);
+    }
+    renderBibleStatus();
+    if (readerState.isOpen) renderReaderContent();
+    showToast(`📖 Versión activa: ${loadedBible.versionName}`);
+  } catch (e) {
+    showToast("⚠️ No se pudo cambiar de versión");
+  }
+};
+
+window.removeBibleSlot = async function(slotId) {
+  const slot = offlineBibleSlots.find(s => s.id === slotId);
+  if (!slot || slot.isRepo) return;
+  if (!confirm(`¿Quitar «${slot.versionName}» del almacenamiento local de este dispositivo?\n(Tu progreso, notas y reflexiones no se borran.)`)) return;
+  try {
+    await clearBibleFromDB(slotId);
+    loadedBible = null;
+    activeBibleSlotId = null;
+    await initBible();
+    showToast(`Versión «${slot.versionName}» eliminada`);
+  } catch (e) {
+    showToast("⚠️ Error al quitar la versión");
+  }
+};
 
 async function requestPersistentStorage() {
   try {
@@ -1527,31 +2105,105 @@ function normalizeBibleJSON(rawInput, fallbackName) {
   };
 }
 
-async function initBible() {
-  try {
-    const fromDB = await loadBibleFromDB();
-    if (fromDB && fromDB.books && fromDB.countBooks > 0) {
-      loadedBible = fromDB;
-      loadedBible.source = "guardada en este teléfono";
-      renderBibleStatus();
-      if (readerState.isOpen) renderReaderContent();
-      return;
-    }
-  } catch (e) {}
-
-  // Try loading ./biblia.json from the same folder/GitHub Pages repo (only over http/https)
+async function fetchRepoBibleIfAvailable() {
+  if (repoBibleAvailable) return repoBibleAvailable;
   if (location.protocol === "http:" || location.protocol === "https:") {
     try {
       const res = await fetch("./biblia.json", { cache: "no-cache" });
       if (res.ok) {
         const text = await res.text();
-        loadedBible = normalizeBibleJSON(text, "Biblia Offline (biblia.json)");
-        loadedBible.source = "copia local / repositorio (biblia.json)";
+        const norm = normalizeBibleJSON(text, "Reina-Valera 1960");
+        norm.source = "copia local / repositorio (biblia.json)";
+        repoBibleAvailable = norm;
+        return norm;
       }
     } catch (e) {}
   }
+  return null;
+}
+
+async function initBible() {
+  let meta = { activeId: null, slots: [] };
+  try {
+    meta = await loadSlotsMetaCompat();
+  } catch (e) {}
+
+  let activeObj = null;
+  if (meta.slots.length > 0 && meta.activeId !== "repo") {
+    const activeEntry = meta.slots.find(s => s.id === meta.activeId) || meta.slots[0];
+    try {
+      const fromDB = await idbGet(activeEntry.storageKey);
+      if (fromDB && fromDB.books && fromDB.countBooks > 0) {
+        activeObj = fromDB;
+        activeObj.source = "guardada en este teléfono";
+        activeBibleSlotId = activeEntry.id;
+      }
+    } catch (e) {}
+  }
+
+  if (!activeObj) {
+    const repoObj = await fetchRepoBibleIfAvailable();
+    if (repoObj) {
+      activeObj = repoObj;
+      activeBibleSlotId = "repo";
+    }
+  } else {
+    fetchRepoBibleIfAvailable().then(() => {
+      const nextSlots = getAllAvailableOfflineSlots(meta.slots);
+      if (nextSlots.length !== offlineBibleSlots.length) {
+        offlineBibleSlots = nextSlots;
+        renderOfflineSlots();
+        renderReaderVersionControl();
+      }
+    }).catch(() => {});
+  }
+
+  loadedBible = activeObj;
+  offlineBibleSlots = getAllAvailableOfflineSlots(meta.slots);
   renderBibleStatus();
   if (readerState.isOpen) renderReaderContent();
+}
+
+function renderOfflineSlots() {
+  const listEl = document.getElementById("offlineSlotsList");
+  if (!listEl) return;
+  if (!offlineBibleSlots.length) {
+    listEl.innerHTML = "";
+    return;
+  }
+  listEl.innerHTML = offlineBibleSlots.map(slot => {
+    const isAct = slot.id === activeBibleSlotId;
+    const origTxt = slot.isRepo ? "Repositorio / caché offline" : "Guardada en este dispositivo";
+    return `
+      <div class="slot-item ${isAct ? "active" : ""}">
+        <div class="slot-info">
+          <div class="slot-name">${isAct ? "✔ " : ""}${escapeHtml(slot.versionName)}</div>
+          <div class="slot-meta">${slot.countBooks} libros · ${Number(slot.countChapters || 0).toLocaleString("es-CL")} cap. · ${origTxt}</div>
+        </div>
+        <div class="slot-actions">
+          ${isAct ? "" : `<button type="button" class="slot-btn" onclick="switchBibleSlot('${escapeHtml(slot.id)}')">Activar</button>`}
+          ${slot.isRepo ? "" : `<button type="button" class="slot-btn slot-btn-del" onclick="removeBibleSlot('${escapeHtml(slot.id)}')" title="Quitar del teléfono">✕</button>`}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderReaderVersionControl() {
+  const sel = document.getElementById("readerVersionSelect");
+  const badge = document.getElementById("readerVersionBadge");
+  if (!sel || !badge) return;
+  if (loadedBible && offlineBibleSlots.length > 1) {
+    sel.style.display = "inline-block";
+    badge.style.display = "none";
+    sel.innerHTML = offlineBibleSlots.map(slot =>
+      `<option value="${escapeHtml(slot.id)}" ${slot.id === activeBibleSlotId ? "selected" : ""}>${escapeHtml(slot.versionName)}</option>`
+    ).join("");
+  } else {
+    sel.style.display = "none";
+    badge.style.display = "inline-block";
+    badge.textContent = loadedBible ? loadedBible.versionName : "Falta biblia.json";
+  }
 }
 
 function renderBibleStatus() {
@@ -1563,9 +2215,9 @@ function renderBibleStatus() {
     if (box) {
       box.innerHTML = `<span class="bible-status-pill bible-status-ok">✅ ${escapeHtml(loadedBible.versionName)} · ${loadedBible.countBooks} libros, ${loadedBible.countChapters.toLocaleString("es-CL")} cap. (${escapeHtml(loadedBible.source || "offline")})</span>`;
     }
-    if (loadBtn) loadBtn.textContent = "🔄 Cambiar biblia.json";
-    if (clearBtn) clearBtn.style.display = loadedBible.source === "guardada en este teléfono" ? "inline-flex" : "none";
-    if (homeHint) homeHint.innerHTML = `<span style="color:var(--green); font-weight:700;">✔ ${escapeHtml(loadedBible.versionName)} lista en esta app</span>`;
+    if (loadBtn) loadBtn.textContent = "➕ Agregar otra versión (.json)";
+    if (clearBtn) clearBtn.style.display = (loadedBible.source === "guardada en este teléfono" && offlineBibleSlots.length <= 1) ? "inline-flex" : "none";
+    if (homeHint) homeHint.innerHTML = `<span style="color:var(--green); font-weight:700;">✔ ${escapeHtml(loadedBible.versionName)} lista sin internet</span>`;
   } else {
     if (box) {
       box.innerHTML = `<span class="bible-status-pill bible-status-none">Falta cargar tu archivo biblia.json en este teléfono</span>`;
@@ -1574,6 +2226,8 @@ function renderBibleStatus() {
     if (clearBtn) clearBtn.style.display = "none";
     if (homeHint) homeHint.innerHTML = `Carga <b>biblia.json</b> 1 vez para leer aquí`;
   }
+  renderOfflineSlots();
+  renderReaderVersionControl();
   if (typeof renderDailyVerse === "function") renderDailyVerse();
   if (typeof renderOfflineDiag === "function") renderOfflineDiag();
 }
@@ -1598,8 +2252,12 @@ async function handleBibleFileUpload(file) {
     const cleanName = file.name.replace(/\.json$/i, "").replace(/[_-]+/g, " ").trim();
     const normalized = normalizeBibleJSON(text, cleanName || "Biblia Offline");
     let savedMsg = "guardada en este teléfono";
+    let savedEntry = null;
     try {
-      await saveBibleToDB(normalized);
+      savedEntry = await saveBibleToDB(normalized);
+      const meta = await loadSlotsMetaCompat();
+      offlineBibleSlots = getAllAvailableOfflineSlots(meta.slots);
+      activeBibleSlotId = savedEntry ? savedEntry.id : null;
     } catch (dbErr) {
       savedMsg = "cargada (temporal, sin IndexedDB)";
     }
@@ -1630,7 +2288,10 @@ let state = {
 let readerPrefs = {
   fontSize: 17,
   theme: "sepia", // sepia | light | dark
-  onlineVersion: "RVR1960"
+  onlineVersion: "RVR1960",
+  lastReadDay: null,
+  lastReadSegIdx: null,
+  lastReadAt: ""
 };
 
 function isPlainObject(v) {
@@ -1677,6 +2338,11 @@ try {
     if (typeof readerPrefs.onlineVersion !== "string" || !readerPrefs.onlineVersion.trim()) {
       readerPrefs.onlineVersion = "RVR1960";
     }
+    const lrd = Number(readerPrefs.lastReadDay);
+    readerPrefs.lastReadDay = (Number.isInteger(lrd) && lrd >= 1 && lrd <= 365) ? lrd : null;
+    const lrs = readerPrefs.lastReadSegIdx;
+    readerPrefs.lastReadSegIdx = (lrs !== null && lrs !== undefined && Number.isInteger(Number(lrs)) && Number(lrs) >= 0) ? Number(lrs) : null;
+    if (typeof readerPrefs.lastReadAt !== "string") readerPrefs.lastReadAt = "";
   }
 } catch (e) {}
 
@@ -1704,7 +2370,7 @@ function renderOfflineDiag() {
   if (!el) return;
   const onlineTxt = navigator.onLine ? "🟢 En línea" : "📴 Modo sin internet";
   const swActive = ("serviceWorker" in navigator && Boolean(navigator.serviceWorker.controller));
-  const swTxt = swActive ? "Caché offline activa (v7)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
+  const swTxt = swActive ? "Caché offline activa (v8)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
   const persistTxt = storagePersistStatus === true ? "Almacenamiento protegido" : "Guardado local activo";
   el.innerHTML = `<span>${onlineTxt} · ${swTxt}</span><span>${persistTxt}</span>`;
 }
@@ -1734,6 +2400,23 @@ let readerState = {
   selectedVerses: new Map() // key "bookIdx:chapter:v" -> { key, bookIdx, bookName, chapter, v, ref, text }
 };
 
+const ONLINE_VERSIONS = [
+  ["RVR1960", "Reina-Valera 1960 (RVR1960)"],
+  ["RVR1995", "Reina-Valera 1995 (RVR1995)"],
+  ["RVA", "Reina-Valera Antigua (RVA)"],
+  ["NVI", "Nueva Versión Internacional (NVI)"],
+  ["TLA", "Traducción en Lenguaje Actual (TLA)"],
+  ["NTV", "Nueva Traducción Viviente (NTV)"],
+  ["LBLA", "La Biblia de las Américas (LBLA)"]
+];
+
+function buildOnlineVersionOptionsHtml(selectedCode) {
+  const active = selectedCode || readerPrefs.onlineVersion || "RVR1960";
+  return ONLINE_VERSIONS.map(([code, label]) =>
+    `<option value="${code}" ${active === code ? "selected" : ""}>${escapeHtml(label)}</option>`
+  ).join("");
+}
+
 function buildOnlineBibleUrl(readingStr, versionCode) {
   // BibleGateway expects comma-separated passages with hyphen ranges (e.g. "Génesis 11, Job 1-2")
   const query = String(readingStr || "")
@@ -1743,6 +2426,22 @@ function buildOnlineBibleUrl(readingStr, versionCode) {
     .trim();
   const ver = versionCode || readerPrefs.onlineVersion || "RVR1960";
   return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(query)}&version=${encodeURIComponent(ver)}`;
+}
+
+function saveLastReadPosition(day, chapFilter) {
+  readerPrefs.lastReadDay = day;
+  readerPrefs.lastReadSegIdx = (typeof chapFilter === "number" && chapFilter >= 0) ? chapFilter : null;
+  readerPrefs.lastReadAt = getLocalDateStr();
+  savePrefs();
+}
+
+function updateReaderScrollProgress() {
+  const bodyEl = document.getElementById("readerBody");
+  const fillEl = document.getElementById("readerScrollProgress");
+  if (!bodyEl || !fillEl) return;
+  const maxScroll = bodyEl.scrollHeight - bodyEl.clientHeight;
+  const pct = maxScroll > 4 ? Math.min(100, Math.max(0, (bodyEl.scrollTop / maxScroll) * 100)) : 100;
+  fillEl.style.width = pct.toFixed(1) + "%";
 }
 
 function applyReaderThemeAndFont() {
@@ -2002,9 +2701,13 @@ function renderReaderContent() {
   const [day, lect, test, caps, eraIdx, obs] = item;
   const segments = parseReadingSegments(lect);
 
+  if (typeof readerState.activeChapFilter === "number" && (readerState.activeChapFilter < 0 || readerState.activeChapFilter >= segments.length)) {
+    readerState.activeChapFilter = "ALL";
+  }
+
   document.getElementById("readerDayLbl").textContent = `Día ${day} · ${test === 0 ? "Antiguo Testamento" : "Nuevo Testamento"}`;
   document.getElementById("readerPassageLbl").textContent = lect;
-  document.getElementById("readerVersionBadge").textContent = loadedBible ? loadedBible.versionName : "Falta biblia.json";
+  renderReaderVersionControl();
 
   updateVerseSelectionBar();
   updateReaderFooter();
@@ -2012,12 +2715,11 @@ function renderReaderContent() {
   const pillsEl = document.getElementById("readerChapPills");
   const bodyEl = document.getElementById("readerBody");
 
-  // Show chapter selector pills if offline Bible is loaded and there is >1 chapter
   if (loadedBible && segments.length > 1) {
     pillsEl.style.display = "flex";
     const pills = [`<button class="rc-pill ${readerState.activeChapFilter === "ALL" ? "active" : ""}" onclick="setReaderChap('ALL')">Todos (${segments.length})</button>`];
     segments.forEach((seg, idx) => {
-      pills.push(`<button class="rc-pill ${readerState.activeChapFilter === idx ? "active" : ""}" onclick="setReaderChap(${idx})">${seg.shortName} ${seg.chapter}</button>`);
+      pills.push(`<button class="rc-pill ${readerState.activeChapFilter === idx ? "active" : ""}" onclick="setReaderChap(${idx})">${escapeHtml(seg.shortName)} ${seg.chapter}</button>`);
     });
     pillsEl.innerHTML = pills.join("");
   } else {
@@ -2029,7 +2731,6 @@ function renderReaderContent() {
   if (loadedBible) {
     const toRender = readerState.activeChapFilter === "ALL" ? segments : [segments[readerState.activeChapFilter]];
     let htmlParts = [];
-    let missingAny = false;
 
     if (obs) {
       htmlParts.push(`<div class="reader-setup-card" style="padding:9px 12px; font-size:12.5px;">ℹ️ ${escapeHtml(obs)}</div>`);
@@ -2051,19 +2752,42 @@ function renderReaderContent() {
           htmlParts.push(`<p class="verse-line${isSel}" data-vkey="${vKey}" onclick="selectVerseIdx(this, ${vIdx})"><span class="verse-num">${vNum}</span>${escapeHtml(vv.t)}</p>`);
         });
       } else {
-        missingAny = true;
         htmlParts.push(`<p style="font-size:13.5px; opacity:0.8;">No se encontró ${escapeHtml(seg.bookName)} ${seg.chapter} en el archivo cargado.</p>`);
       }
     });
 
+    const isChapMode = (typeof readerState.activeChapFilter === "number" && segments.length > 1);
+    const prevLabel = (isChapMode && readerState.activeChapFilter > 0)
+      ? `← ${escapeHtml(segments[readerState.activeChapFilter - 1].shortName)} ${segments[readerState.activeChapFilter - 1].chapter}`
+      : (d > 1 ? `← Día ${d - 1}` : "← Inicio");
+    const nextLabel = (isChapMode && readerState.activeChapFilter < segments.length - 1)
+      ? `${escapeHtml(segments[readerState.activeChapFilter + 1].shortName)} ${segments[readerState.activeChapFilter + 1].chapter} →`
+      : (d < 365 ? `Día ${d + 1} →` : "Fin ✓");
+    const prevDisabled = (d === 1 && (!isChapMode || readerState.activeChapFilter === 0));
+    const nextDisabled = (d === 365 && (!isChapMode || readerState.activeChapFilter === segments.length - 1));
+
     htmlParts.push(`
-      <div style="margin-top:20px; padding-top:12px; border-top:1px dashed rgba(201,151,44,0.5); text-align:center;">
-        <div style="font-size:11.5px; opacity:0.82;">Toca uno o varios versículos (seguidos o separados) para copiarlos juntos o por separado, o guardarlos como cita.<br>Lectura 100 % dentro de esta app (${escapeHtml(loadedBible.versionName)}).</div>
+      <div class="reader-step-nav">
+        <button type="button" class="reader-step-btn" onclick="navigateReaderStep(-1)" ${prevDisabled ? "disabled" : ""}>${prevLabel}</button>
+        <button type="button" class="reader-step-btn" onclick="navigateReaderStep(1)" ${nextDisabled ? "disabled" : ""}>${nextLabel}</button>
       </div>
+      <div style="margin-top:16px; padding-top:12px; border-top:1px dashed rgba(201,151,44,0.5); text-align:center;">
+        <div style="font-size:11.5px; opacity:0.82;">Toca uno o varios versículos (seguidos o separados) para copiarlos juntos o por separado, o guardarlos como cita.<br>Lectura 100 % sin internet (${escapeHtml(loadedBible.versionName)}).</div>
+      </div>
+      <details class="reader-compare-box">
+        <summary>🌐 ¿Comparar en línea con otra versión? (NVI, TLA…)</summary>
+        <div style="margin-top:8px;">
+          <select id="onlineVersionSelect" class="mobile-input" style="margin-bottom:8px; font-size:12.5px; padding:8px;">
+            ${buildOnlineVersionOptionsHtml(readerPrefs.onlineVersion)}
+          </select>
+          <a id="openOnlinePassageLink" href="${onlineUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold" style="width:100%;">
+            🌐 Abrir «${escapeHtml(lect)}» en ${escapeHtml(readerPrefs.onlineVersion)}
+          </a>
+        </div>
+      </details>
     `);
     bodyEl.innerHTML = htmlParts.join("");
   } else {
-    // Primary action: load biblia.json ONCE so user reads 100% inside the app (never redirected!)
     bodyEl.innerHTML = `
       <div class="reader-setup-card">
         <h3>📂 Carga tu Biblia para leer aquí mismo</h3>
@@ -2086,12 +2810,7 @@ function renderReaderContent() {
           <div style="margin-top:10px;">
             <label style="font-size:12px; font-weight:700; display:block; margin-bottom:4px;">Versión:</label>
             <select id="onlineVersionSelect" class="mobile-input" style="margin-bottom:8px;">
-              <option value="RVR1960" ${readerPrefs.onlineVersion === "RVR1960" ? "selected" : ""}>Reina-Valera 1960 (RVR1960)</option>
-              <option value="RVR1995" ${readerPrefs.onlineVersion === "RVR1995" ? "selected" : ""}>Reina-Valera 1995 (RVR1995)</option>
-              <option value="RVA" ${readerPrefs.onlineVersion === "RVA" ? "selected" : ""}>Reina-Valera Antigua (RVA)</option>
-              <option value="NVI" ${readerPrefs.onlineVersion === "NVI" ? "selected" : ""}>Nueva Versión Internacional (NVI)</option>
-              <option value="NTV" ${readerPrefs.onlineVersion === "NTV" ? "selected" : ""}>Nueva Traducción Viviente (NTV)</option>
-              <option value="LBLA" ${readerPrefs.onlineVersion === "LBLA" ? "selected" : ""}>La Biblia de las Américas (LBLA)</option>
+              ${buildOnlineVersionOptionsHtml(readerPrefs.onlineVersion)}
             </select>
             <a id="openOnlinePassageLink" href="${onlineUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold" style="width:100%;">
               🌐 Abrir «${escapeHtml(lect)}» en ${escapeHtml(readerPrefs.onlineVersion)}
@@ -2100,47 +2819,112 @@ function renderReaderContent() {
         </details>
       </div>
     `;
+    const upBtn = document.getElementById("readerUploadBibleBtn");
+    if (upBtn) {
+      upBtn.addEventListener("click", () => document.getElementById("bibleFileInput").click());
+    }
+  }
 
-    const sel = document.getElementById("onlineVersionSelect");
-    const link = document.getElementById("openOnlinePassageLink");
+  const sel = document.getElementById("onlineVersionSelect");
+  const link = document.getElementById("openOnlinePassageLink");
+  if (sel && link) {
     sel.addEventListener("change", () => {
       readerPrefs.onlineVersion = sel.value;
       savePrefs();
       link.href = buildOnlineBibleUrl(lect, sel.value);
       link.textContent = `🌐 Abrir «${lect}» en ${sel.value}`;
-      document.getElementById("readerVersionBadge").textContent = sel.value;
-    });
-
-    document.getElementById("readerUploadBibleBtn").addEventListener("click", () => {
-      document.getElementById("bibleFileInput").click();
     });
   }
 
   bodyEl.scrollTop = 0;
+  updateReaderScrollProgress();
 }
+
+let readerHistoryPushed = false;
 
 window.setReaderChap = function(val) {
   readerState.activeChapFilter = val;
+  saveLastReadPosition(readerState.day, val);
   renderReaderContent();
 };
 
-window.openReaderForDay = function(day, chapFilter) {
-  readerState.day = day;
-  readerState.activeChapFilter = (chapFilter !== undefined && chapFilter !== null) ? chapFilter : "ALL";
+window.navigateReaderStep = function(dir) {
+  const d = readerState.day;
+  const segments = parseReadingSegments(PLAN_DATA[d - 1][1]);
+  const isChapMode = (typeof readerState.activeChapFilter === "number" && segments.length > 1);
+  if (isChapMode) {
+    const nextIdx = readerState.activeChapFilter + dir;
+    if (nextIdx >= 0 && nextIdx < segments.length) {
+      readerState.activeChapFilter = nextIdx;
+      saveLastReadPosition(d, nextIdx);
+      renderReaderContent();
+      return;
+    }
+  }
+  const nextDay = d + dir;
+  if (nextDay < 1 || nextDay > 365) return;
+  readerState.day = nextDay;
   readerState.selectedVerses.clear();
-  readerState.isOpen = true;
-  applyReaderThemeAndFont();
+  if (isChapMode) {
+    const targetSegs = parseReadingSegments(PLAN_DATA[nextDay - 1][1]);
+    readerState.activeChapFilter = dir < 0 ? Math.max(0, targetSegs.length - 1) : 0;
+  } else {
+    readerState.activeChapFilter = "ALL";
+  }
+  saveLastReadPosition(readerState.day, readerState.activeChapFilter);
   renderReaderContent();
-  document.getElementById("readerOverlay").classList.add("open");
-  document.body.style.overflow = "hidden";
 };
 
-function closeReader() {
+function closeReaderUIOnly() {
   readerState.isOpen = false;
   clearVerseSelection();
   document.getElementById("readerOverlay").classList.remove("open");
   document.body.style.overflow = "";
+  renderDashboard();
 }
+
+window.openReaderForDay = function(day, chapFilter) {
+  const wasOpen = readerState.isOpen;
+  readerState.day = day;
+  readerState.activeChapFilter = (chapFilter !== undefined && chapFilter !== null) ? chapFilter : "ALL";
+  readerState.selectedVerses.clear();
+  readerState.isOpen = true;
+  saveLastReadPosition(readerState.day, readerState.activeChapFilter);
+  applyReaderThemeAndFont();
+  renderReaderContent();
+  document.getElementById("readerOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  if (!wasOpen) {
+    try {
+      history.pushState({ planBiblicoReader: true, day: day }, "");
+      readerHistoryPushed = true;
+    } catch (e) {}
+  }
+};
+
+function closeReader(opts) {
+  const fromPopstate = Boolean(opts && opts.fromPopstate);
+  const skipHistoryBack = Boolean(opts && opts.skipHistoryBack);
+  if (!readerState.isOpen) return;
+  closeReaderUIOnly();
+  if (fromPopstate) {
+    readerHistoryPushed = false;
+  } else if (skipHistoryBack) {
+    if (readerHistoryPushed) {
+      try { history.replaceState({ planBiblicoReader: false }, ""); } catch (e) {}
+      readerHistoryPushed = false;
+    }
+  } else if (readerHistoryPushed) {
+    readerHistoryPushed = false;
+    try { history.back(); } catch (e) {}
+  }
+}
+
+window.addEventListener("popstate", () => {
+  if (readerState.isOpen) {
+    closeReader({ fromPopstate: true });
+  }
+});
 
 // ---------- POPULATE FILTERS & RENDER TABS ----------
 const eraFilter = document.getElementById("eraFilter");
@@ -2198,6 +2982,13 @@ function renderDashboard() {
   const readBtn = document.getElementById("readNextBtn");
   const passageEl = document.getElementById("nextPassage");
 
+  const nextPctPill = document.getElementById("nextPctPill");
+  const nextMiniBarFill = document.getElementById("nextMiniBarFill");
+  if (nextPctPill) nextPctPill.textContent = pct.toFixed(1) + "%";
+  if (nextMiniBarFill) nextMiniBarFill.style.width = Math.min(100, pct).toFixed(1) + "%";
+
+  const resumeBtn = document.getElementById("resumeReadingBtn");
+  const targetDay = nextItem ? nextItem[0] : 365;
   if (nextItem) {
     const [day, lect, test, caps, eraIdx] = nextItem;
     document.getElementById("nextDayLabel").textContent = `Día ${day} de 365`;
@@ -2206,7 +2997,9 @@ function renderDashboard() {
     document.getElementById("nextTestamentBadge").textContent = test === 0 ? "Antiguo Testamento" : "Nuevo Testamento";
     document.getElementById("nextMeta").textContent = `${caps} capítulos · ${ERAS[eraIdx]}`;
     readBtn.style.display = "flex";
-    readBtn.onclick = () => openReaderForDay(day);
+    readBtn.textContent = "📖 Continuar leyendo";
+    const segForTarget = (readerPrefs.lastReadDay === day && readerPrefs.lastReadSegIdx !== null) ? readerPrefs.lastReadSegIdx : "ALL";
+    readBtn.onclick = () => openReaderForDay(day, segForTarget);
     compBtn.style.display = "flex";
     compBtn.onclick = () => setStatus(day, "Leído");
   } else {
@@ -2218,7 +3011,206 @@ function renderDashboard() {
     compBtn.style.display = "none";
   }
 
+  if (resumeBtn) {
+    const lrd = readerPrefs.lastReadDay;
+    if (lrd && lrd !== targetDay && getStatus(lrd) !== "Leído") {
+      const lrItem = PLAN_DATA[lrd - 1];
+      resumeBtn.style.display = "block";
+      resumeBtn.textContent = `↺ Retomar Día ${lrd} · ${lrItem[1]}`;
+      resumeBtn.onclick = () => openReaderForDay(lrd, readerPrefs.lastReadSegIdx !== null ? readerPrefs.lastReadSegIdx : "ALL");
+    } else {
+      resumeBtn.style.display = "none";
+    }
+  }
+
+  renderStreakAndCalendar(readDays);
+  renderMotivationalCard(readDays);
+
   document.getElementById("personalNotes").value = state.notes || "";
+}
+
+const MOTIVATIONAL_VERSES = [{"bookIdx": 5, "chapter": 1, "ref": "Josué 1:9", "text": "Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo en dondequiera que vayas.", "note": "Da un paso hoy con valentía; no caminas solo."}, {"bookIdx": 18, "chapter": 119, "ref": "Salmos 119:105", "text": "Lámpara es a mis pies tu palabra, Y lumbrera a mi camino.", "note": "Cada capítulo ilumina tu camino de hoy."}, {"bookIdx": 18, "chapter": 1, "ref": "Salmos 1:2", "text": "Sino que en la ley de Jehová está su delicia, Y en su ley medita de día y de noche.", "note": "Disfrutar la Palabra cada día fortalece el alma."}, {"bookIdx": 18, "chapter": 27, "ref": "Salmos 27:1", "text": "Jehová es mi luz y mi salvación; ¿de quién temeré? Jehová es la fortaleza de mi vida; ¿de quién he de atemorizarme?", "note": "Empieza esta lectura con paz y confianza."}, {"bookIdx": 18, "chapter": 46, "ref": "Salmos 46:1", "text": "Dios es nuestro amparo y fortaleza, Nuestro pronto auxilio en las tribulaciones.", "note": "Su Palabra te recuerda dónde hallar refugio."}, {"bookIdx": 18, "chapter": 118, "ref": "Salmos 118:24", "text": "Este es el día que hizo Jehová; Nos gozaremos y alegraremos en él.", "note": "Hoy es una nueva oportunidad para escuchar a Dios."}, {"bookIdx": 19, "chapter": 3, "ref": "Proverbios 3:5", "text": "Fíate de Jehová de todo tu corazón, Y no te apoyes en tu propia prudencia.", "note": "Lee con corazón dispuesto a confiar en el Señor."}, {"bookIdx": 22, "chapter": 40, "ref": "Isaías 40:31", "text": "pero los que esperan a Jehová tendrán nuevas fuerzas; levantarán alas como las águilas; correrán, y no se cansarán; caminarán, y no se fatigarán.", "note": "La constancia tranquila renueva tus fuerzas."}, {"bookIdx": 22, "chapter": 41, "ref": "Isaías 41:10", "text": "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.", "note": "Aunque vayas a tu ritmo, Él te sostiene siempre."}, {"bookIdx": 24, "chapter": 3, "ref": "Lamentaciones 3:23", "text": "Nuevas son cada mañana; grande es tu fidelidad.", "note": "Si ayer faltó tiempo, hoy vuelve a empezar con gracia."}, {"bookIdx": 44, "chapter": 15, "ref": "Romanos 15:4", "text": "Porque las cosas que se escribieron antes, para nuestra enseñanza se escribieron, a fin de que por la paciencia y la consolación de las Escrituras, tengamos esperanza.", "note": "La Escritura fue dejada para llenarte de esperanza."}, {"bookIdx": 49, "chapter": 1, "ref": "Filipenses 1:6", "text": "estando persuadido de esto, que el que comenzó en vosotros la buena obra, la perfeccionará hasta el día de Jesucristo;", "note": "Dios sigue obrando en ti día tras día."}];
+const MONTHS_ES_FULL = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const _nowCal = new Date();
+let calViewYear = _nowCal.getFullYear();
+let calViewMonth = _nowCal.getMonth();
+let selectedCalDate = null;
+
+function parseLocalDateStr(dateStr) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ""));
+  if (!m) return null;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
+function addLocalDays(dateStr, delta) {
+  const dt = parseLocalDateStr(dateStr);
+  if (!dt) return "";
+  dt.setDate(dt.getDate() + delta);
+  return getLocalDateStr(dt);
+}
+
+function computeReadingStatsByDate() {
+  const byDate = {};
+  PLAN_DATA.forEach(item => {
+    const day = item[0];
+    const st = getStatus(day);
+    const dt = state.progress[day]?.date;
+    if (st === "Leído" && /^\d{4}-\d{2}-\d{2}$/.test(String(dt || ""))) {
+      if (!byDate[dt]) byDate[dt] = [];
+      byDate[dt].push(day);
+    }
+  });
+  return byDate;
+}
+
+function computeStreaks(byDate) {
+  const today = getLocalDateStr();
+  const yesterday = addLocalDays(today, -1);
+  let current = 0;
+  let cursor = byDate[today] ? today : (byDate[yesterday] ? yesterday : null);
+  while (cursor && byDate[cursor]) {
+    current += 1;
+    cursor = addLocalDays(cursor, -1);
+  }
+
+  const dates = Object.keys(byDate).sort();
+  let best = 0;
+  let run = 0;
+  let prev = null;
+  dates.forEach(ds => {
+    if (prev && addLocalDays(prev, 1) === ds) {
+      run += 1;
+    } else {
+      run = 1;
+    }
+    if (run > best) best = run;
+    prev = ds;
+  });
+
+  return { current, best, readToday: Boolean(byDate[today]) };
+}
+
+function renderCalDetail(dateStr, byDate) {
+  const detailEl = document.getElementById("calDetail");
+  if (!detailEl) return;
+  if (!dateStr || !byDate[dateStr] || !byDate[dateStr].length) {
+    detailEl.classList.remove("show");
+    detailEl.innerHTML = "";
+    return;
+  }
+  const dt = parseLocalDateStr(dateStr);
+  const nice = dt ? `${dt.getDate()} de ${MONTHS_ES_FULL[dt.getMonth()]} de ${dt.getFullYear()}` : dateStr;
+  const rows = byDate[dateStr].map(dNum => {
+    const it = PLAN_DATA[dNum - 1];
+    return `
+      <div class="cal-detail-item">
+        <span><b>Día ${dNum}</b> · ${escapeHtml(it[1])}</span>
+        <button type="button" class="cal-open-btn" onclick="openReaderForDay(${dNum})">Abrir</button>
+      </div>
+    `;
+  }).join("");
+  detailEl.innerHTML = `<div style="font-weight:700; color:var(--navy); margin-bottom:4px;">✔ Lecturas del ${nice}</div>${rows}`;
+  detailEl.classList.add("show");
+}
+
+function renderStreakAndCalendar(readDays) {
+  const byDate = computeReadingStatsByDate();
+  const st = computeStreaks(byDate);
+
+  const curEl = document.getElementById("streakCurrent");
+  const bestEl = document.getElementById("streakBest");
+  const monthEl = document.getElementById("streakMonth");
+  const pillEl = document.getElementById("nextStreakPill");
+  const msgEl = document.getElementById("streakMsg");
+  const monthLbl = document.getElementById("calMonthLbl");
+  const gridEl = document.getElementById("calGrid");
+
+  if (curEl) curEl.textContent = st.current;
+  if (bestEl) bestEl.textContent = st.best;
+  if (pillEl) pillEl.textContent = `🔥 ${st.current} ${st.current === 1 ? "día" : "días"}`;
+
+  const monthPrefix = `${calViewYear}-${String(calViewMonth + 1).padStart(2, "0")}-`;
+  const daysInMonthRead = Object.keys(byDate).filter(ds => ds.startsWith(monthPrefix)).length;
+  if (monthEl) monthEl.textContent = daysInMonthRead;
+
+  if (msgEl) {
+    if (readDays === 365) {
+      msgEl.textContent = "🎉 ¡Completaste los 365 días de lectura bíblica! Gloria a Dios por tu constancia.";
+    } else if (st.readToday && st.current >= 2) {
+      msgEl.textContent = `¡Excelente! Ya leíste hoy y llevas ${st.current} días seguidos en la Palabra.`;
+    } else if (st.readToday) {
+      msgEl.textContent = "¡Qué bien! Ya completaste tu lectura de hoy.";
+    } else if (st.current > 0) {
+      msgEl.textContent = `Llevas ${st.current} ${st.current === 1 ? "día seguido" : "días seguidos"}. Lee hoy para seguir sumando sin perder tu ritmo.`;
+    } else if (readDays > 0) {
+      msgEl.textContent = "Tu progreso está a salvo: si te saltaste un día, simplemente retoma hoy desde donde quedaste.";
+    } else {
+      msgEl.textContent = "Cada día es un buen comienzo. Empieza hoy con el Día 1 y avanza a tu ritmo.";
+    }
+  }
+
+  if (monthLbl) monthLbl.textContent = `${MONTHS_ES_FULL[calViewMonth]} ${calViewYear}`;
+  if (!gridEl) return;
+
+  const firstDay = new Date(calViewYear, calViewMonth, 1);
+  const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0 .. Sunday = 6
+  const totalDays = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+  const todayStr = getLocalDateStr();
+
+  const cells = [];
+  for (let i = 0; i < startOffset; i++) {
+    cells.push(`<div class="cal-cell empty"></div>`);
+  }
+  for (let d = 1; d <= totalDays; d++) {
+    const ds = `${calViewYear}-${String(calViewMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const list = byDate[ds] || [];
+    const isRead = list.length > 0;
+    const isToday = ds === todayStr;
+    const isSel = ds === selectedCalDate;
+    const cls = ["cal-cell", isRead ? "read" : "", isToday ? "today" : "", isSel ? "selected" : ""].filter(Boolean).join(" ");
+    const handler = isRead ? ` onclick="selectCalDay('${ds}')"` : "";
+    const titleAttr = isRead ? ` title="${list.length} lectura(s) completada(s)"` : (isToday ? ` title="Hoy"` : "");
+    const dot = isRead ? `<span class="cal-dot">${list.length > 1 ? list.length + "●" : "●"}</span>` : "";
+    cells.push(`<button type="button" class="${cls}"${handler}${titleAttr}${isRead ? "" : " disabled"}><span>${d}</span>${dot}</button>`);
+  }
+  gridEl.innerHTML = cells.join("");
+
+  if (selectedCalDate && selectedCalDate.startsWith(monthPrefix) && byDate[selectedCalDate]) {
+    renderCalDetail(selectedCalDate, byDate);
+  } else {
+    renderCalDetail(null, byDate);
+  }
+}
+
+window.selectCalDay = function(dateStr) {
+  selectedCalDate = (selectedCalDate === dateStr) ? null : dateStr;
+  const byDate = computeReadingStatsByDate();
+  renderStreakAndCalendar(PLAN_DATA.filter(x => getStatus(x[0]) === "Leído").length);
+  if (selectedCalDate) renderCalDetail(selectedCalDate, byDate);
+};
+
+function renderMotivationalCard(readDays) {
+  const txtEl = document.getElementById("motivoText");
+  const refEl = document.getElementById("motivoRef");
+  const noteEl = document.getElementById("motivoNote");
+  const tagEl = document.getElementById("motivoTag");
+  if (!txtEl || !refEl || !noteEl) return;
+
+  const idx = getTodayVerseIdx() % MOTIVATIONAL_VERSES.length;
+  const m = MOTIVATIONAL_VERSES[idx];
+  txtEl.textContent = `“${m.text}”`;
+  refEl.textContent = `${m.ref} (RVR1960)`;
+
+  const milestones = [
+    [365, "🏆 ¡365 días completados!", "Has recorrido toda la Biblia cronológicamente."],
+    [180, "🏅 Hito: 180 días", "Ya pasaste la mitad del año leyendo la Palabra."],
+    [90, "🏅 Hito: 90 días", "Tres meses sembrando la Escritura en tu corazón."],
+    [30, "🌟 Hito: 30 días", "Un mes de lectura constante. ¡Sigue adelante!"],
+    [7, "✨ Hito: 7 días", "Una semana caminando cada día en la Palabra."],
+  ];
+  const hit = milestones.find(([th]) => readDays >= th);
+  if (tagEl) tagEl.textContent = hit ? hit[1] : "Para hoy";
+  noteEl.textContent = hit ? hit[2] : m.note;
 }
 
 let currentStatusFilter = "ALL";
@@ -2406,7 +3398,7 @@ document.getElementById("themeCycleBtn").addEventListener("click", () => {
 });
 document.getElementById("readerReflBtn").addEventListener("click", () => {
   const d = readerState.day;
-  closeReader();
+  closeReader({ skipHistoryBack: true });
   openReflectionForDay(d);
 });
 document.getElementById("readerCompleteBtn").addEventListener("click", () => {
@@ -2417,8 +3409,23 @@ document.getElementById("readerNextDayBtn").addEventListener("click", () => {
     readerState.day += 1;
     readerState.activeChapFilter = "ALL";
     readerState.selectedVerses.clear();
+    saveLastReadPosition(readerState.day, "ALL");
     renderReaderContent();
   }
+});
+document.getElementById("readerBody").addEventListener("scroll", updateReaderScrollProgress, { passive: true });
+document.getElementById("readerVersionSelect").addEventListener("change", (e) => {
+  switchBibleSlot(e.target.value);
+});
+document.getElementById("calPrevBtn").addEventListener("click", () => {
+  calViewMonth -= 1;
+  if (calViewMonth < 0) { calViewMonth = 11; calViewYear -= 1; }
+  renderStreakAndCalendar(PLAN_DATA.filter(x => getStatus(x[0]) === "Leído").length);
+});
+document.getElementById("calNextBtn").addEventListener("click", () => {
+  calViewMonth += 1;
+  if (calViewMonth > 11) { calViewMonth = 0; calViewYear += 1; }
+  renderStreakAndCalendar(PLAN_DATA.filter(x => getStatus(x[0]) === "Leído").length);
 });
 
 // Copy (single / multi together / separate) & save favorite verse(s)
@@ -2467,12 +3474,9 @@ document.getElementById("chronoLoadBibleBtn").addEventListener("click", () => {
   document.getElementById("bibleFileInput").click();
 });
 document.getElementById("chronoClearBibleBtn").addEventListener("click", async () => {
-  try {
-    await clearBibleFromDB();
-    loadedBible = null;
-    await initBible();
-    showToast("Biblia local eliminada del dispositivo");
-  } catch (e) {}
+  if (activeBibleSlotId && activeBibleSlotId !== "repo") {
+    await removeBibleSlot(activeBibleSlotId);
+  }
 });
 
 function csvCell(val) {
