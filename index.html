@@ -1499,13 +1499,501 @@
     cursor: pointer;
     flex-shrink: 0;
   }
+  /* ============ ETAPA 4: BIBLE SEARCH & FREE NAVIGATION ============ */
+  .top-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .top-bar h1 {
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .icon-btn { padding: 5px 9px; font-size: 11.5px; white-space: nowrap; }
+  .icon-btn-search { padding: 5px 8px; font-size: 13px; }
+  @media (max-width: 390px) {
+    .top-bar { padding-left: 11px; padding-right: 11px; gap: 6px; }
+    .top-bar h1 { font-size: 14px; gap: 5px; }
+    .top-bar .badge-rvr { font-size: 9px; padding: 2px 5px; }
+  }
+  .rctrl-btn { padding: 4px 7.5px; font-size: 11.5px; }
+  .reader-fav-jump { padding: 4px 7px; font-size: 11.5px; }
+  .reader-version-select { max-width: 148px; }
+  .reader-passage-lbl.free-tappable {
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: rgba(247, 227, 175, 0.55);
+    text-underline-offset: 3px;
+  }
+
+  /* Home & Plan quick-access bar */
+  .home-explore-card {
+    background: linear-gradient(135deg, #FBF8EF, #F3E9D2);
+    border: 1.5px solid var(--gold);
+  }
+  .home-explore-form {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .home-explore-btns {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .home-explore-btns button {
+    flex: 1 1 130px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .plan-explore-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    padding-top: 4px;
+    border-top: 1px dashed rgba(201, 151, 44, 0.45);
+  }
+  .plan-explore-btn {
+    background: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--gold);
+    border-radius: 9px;
+    padding: 7px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .plan-explore-btn:active { background: var(--gold-soft); }
+
+  /* Free mode slim strip inside readerChapPills */
+  .reader-free-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+  }
+  .reader-free-meta {
+    font-size: 11.5px;
+    font-weight: 700;
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+
+  /* Bible Explorer Overlay (above readerOverlay 200, below verseNoteModal 260) */
+  .explorer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 20, 35, 0.74);
+    z-index: 230;
+    display: none;
+    justify-content: center;
+  }
+  .explorer-overlay.open { display: flex; }
+  .explorer-panel {
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #F7F4EC;
+    color: var(--text-dark);
+    box-shadow: 0 0 40px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+  .app-shell.wide-mode ~ .explorer-overlay .explorer-panel { max-width: 960px; }
+  @media (min-width: 760px) {
+    .explorer-panel { max-width: 720px; }
+  }
+  .explorer-panel.theme-light { background: #FFFFFF; color: #1C2833; }
+  .explorer-panel.theme-dark { background: #121821; color: #E8EAED; }
+  .explorer-header {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    color: var(--white);
+    padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex-shrink: 0;
+  }
+  .explorer-top-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .explorer-title-wrap { flex: 1; min-width: 0; }
+  .explorer-title {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .explorer-sub {
+    font-size: 11px;
+    color: var(--gold-light);
+    opacity: 0.9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .explorer-seg-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: rgba(255,255,255,0.09);
+    padding: 4px;
+    border-radius: 11px;
+    border: 1px solid rgba(247,227,175,0.3);
+  }
+  .exp-seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--gold-light);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  .exp-seg-btn.active {
+    background: var(--gold);
+    color: var(--navy-dark);
+  }
+  .explorer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 13px 13px calc(22px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .explorer-search-card {
+    background: var(--cream);
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .explorer-panel.theme-dark .explorer-search-card {
+    background: #1B2432;
+    border-color: rgba(201,151,44,0.55);
+  }
+  .explorer-search-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .explorer-panel.theme-dark .mobile-input {
+    background: #121821;
+    color: #EAECEE;
+    border-color: rgba(247, 227, 175, 0.45);
+  }
+  .exp-toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--white);
+    border: 1px solid rgba(201, 151, 44, 0.6);
+    border-radius: 999px;
+    padding: 5px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .exp-toggle-pill input { accent-color: var(--navy); margin: 0; }
+  .explorer-panel.theme-dark .exp-toggle-pill {
+    background: #141C27;
+    color: #F7E3AF;
+  }
+  .exp-recent-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .exp-recent-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .explorer-panel.theme-dark .exp-recent-head { color: #AEB6BF; }
+  .exp-jump-card {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    color: var(--white);
+    border: 1.5px solid var(--gold);
+    border-radius: 13px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 39, 68, 0.2);
+  }
+  .exp-jump-card:active { transform: scale(0.99); }
+  .exp-jump-title {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+  .exp-jump-sub {
+    font-size: 11.5px;
+    opacity: 0.88;
+    margin-top: 2px;
+  }
+  .exp-meta-line {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 0 2px;
+  }
+  .explorer-panel.theme-dark .exp-meta-line { color: #B2BABB; }
+  .exp-top-books {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .exp-book-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(201,151,44,0.6);
+    background: var(--white);
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .explorer-panel.theme-dark .exp-book-pill {
+    background: #1B2432;
+    color: #F7E3AF;
+  }
+  .exp-result-card {
+    background: var(--white);
+    border: 1.2px solid rgba(201,151,44,0.48);
+    border-left: 4px solid var(--navy);
+    border-radius: 13px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(15,39,68,0.05);
+  }
+  .explorer-panel.theme-dark .exp-result-card {
+    background: #1B2432;
+    border-left-color: var(--gold);
+    border-color: rgba(201,151,44,0.38);
+  }
+  .exp-result-text {
+    font-family: Georgia, serif;
+    font-size: 13.5px;
+    line-height: 1.52;
+  }
+  .exp-result-text mark {
+    background: #F9E79F;
+    color: #1C2833;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .explorer-panel.theme-dark .exp-result-text mark {
+    background: rgba(244, 208, 63, 0.38);
+    color: #FEF9E7;
+  }
+  .explorer-panel.theme-dark .saved-item-ref { color: #F7E3AF; }
+  .explorer-panel.theme-dark .sv-act-btn {
+    background: #141C27;
+    color: #F7E3AF;
+    border-color: rgba(201,151,44,0.55);
+  }
+  .explorer-panel.theme-dark .sv-act-open {
+    background: var(--gold);
+    color: var(--navy-dark);
+  }
+  .explorer-panel.theme-dark .chip {
+    background: #141C27;
+    color: #EAECEE;
+    border-color: rgba(201,151,44,0.55);
+  }
+  .explorer-panel.theme-dark .chip.active {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border-color: var(--gold);
+  }
+  .exp-book-group-lbl {
+    font-family: Georgia, serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 4px 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid rgba(201, 151, 44, 0.55);
+  }
+  .explorer-panel.theme-dark .exp-book-group-lbl { color: var(--gold-light); }
+  .exp-book-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+  @media (min-width: 680px) {
+    .exp-book-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .exp-book-btn {
+    text-align: left;
+    background: var(--white);
+    border: 1.2px solid rgba(201, 151, 44, 0.52);
+    border-radius: 11px;
+    padding: 9px 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    color: var(--text-dark);
+    font-family: inherit;
+    box-shadow: 0 2px 6px rgba(15,39,68,0.04);
+  }
+  .exp-book-btn:active { background: var(--gold-soft); }
+  .explorer-panel.theme-dark .exp-book-btn {
+    background: #1B2432;
+    color: #EAECEE;
+    border-color: rgba(201,151,44,0.42);
+  }
+  .exp-book-name {
+    font-family: Georgia, serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .exp-book-ch {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .explorer-panel.theme-dark .exp-book-ch { color: #AEB6BF; }
+  .exp-book-badge {
+    font-size: 10px;
+    font-weight: 700;
+    background: #FEF9E7;
+    color: #9A7D0A;
+    border: 1px solid #F4D03F;
+    border-radius: 999px;
+    padding: 2px 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .exp-chap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .exp-chap-jump {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .exp-chap-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+  }
+  @media (min-width: 420px) {
+    .exp-chap-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+  @media (min-width: 680px) {
+    .exp-chap-grid { grid-template-columns: repeat(10, 1fr); }
+  }
+  .exp-chap-btn {
+    position: relative;
+    aspect-ratio: 1.05 / 1;
+    border-radius: 10px;
+    border: 1.2px solid rgba(201,151,44,0.55);
+    background: var(--white);
+    color: var(--navy-dark);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .exp-chap-btn:active { background: var(--navy); color: var(--gold-light); }
+  .exp-chap-btn.has-saved {
+    background: #FEF9E7;
+    border-color: #C9972C;
+  }
+  .exp-chap-btn.has-saved::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: #C9972C;
+  }
+  .exp-chap-btn.is-current {
+    background: var(--navy);
+    color: var(--gold-light);
+    border-color: var(--gold);
+  }
+  .explorer-panel.theme-dark .exp-chap-btn {
+    background: #1B2432;
+    color: #EAECEE;
+    border-color: rgba(201,151,44,0.45);
+  }
+  .explorer-panel.theme-dark .exp-chap-btn.has-saved {
+    background: rgba(201, 151, 44, 0.22);
+    border-color: #F4D03F;
+  }
+  .explorer-panel.theme-dark .exp-chap-btn.is-current {
+    background: var(--gold);
+    color: var(--navy-dark);
+  }
+  .exp-empty {
+    text-align: center;
+    padding: 20px 14px;
+    background: var(--white);
+    border: 1.2px dashed rgba(201,151,44,0.6);
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  .explorer-panel.theme-dark .exp-empty {
+    background: #1B2432;
+    color: #AEB6BF;
+  }
+
 </style>
 </head>
 <body>
 <div class="app-shell" id="appShell">
   <header class="top-bar">
     <h1>✝ Mi Plan Bíblico <span class="badge-rvr">365 DÍAS</span></h1>
-    <button class="icon-btn" id="toggleWidthBtn" title="Cambiar ancho">📱 Móvil</button>
+    <div class="top-bar-actions">
+      <button type="button" class="icon-btn icon-btn-search" id="topExplorerBtn" title="Buscar y explorar toda la Biblia" aria-label="Buscar y explorar toda la Biblia">🔎</button>
+      <button type="button" class="icon-btn" id="toggleWidthBtn" title="Cambiar ancho">📱 Móvil</button>
+    </div>
   </header>
 
   <div class="toast" id="toast">Guardado</div>
@@ -1537,6 +2025,21 @@
           </div>
         </div>
         <img src="data:image/jpeg;base64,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" alt="Lámpara de aceite y pergamino" class="lamp-img" />
+      </div>
+    </section>
+
+    <section class="card home-explore-card" id="homeExploreCard">
+      <div class="section-title" style="margin-bottom:8px;">
+        <span>🔎 Explorar y Buscar en la Biblia</span>
+        <span style="font-size:10.5px; color:var(--text-muted); font-family:sans-serif;">66 libros · Offline</span>
+      </div>
+      <form id="homeExploreForm" class="home-explore-form">
+        <input type="search" id="homeQuickSearchInput" class="mobile-input" style="font-size:13px; padding:8px 10px;" placeholder="Buscar palabra o cita (ej. paz, Juan 3:16)..." />
+        <button type="submit" class="btn-read" style="width:auto; padding:8px 13px; font-size:13px; flex-shrink:0;">🔎</button>
+      </form>
+      <div class="home-explore-btns">
+        <button type="button" class="btn-outline" id="homeOpenBooksBtn">📚 Ir a libro y capítulo</button>
+        <button type="button" class="resume-chip" id="homeResumeFreeBtn" style="display:none; width:auto;"></button>
       </div>
     </section>
 
@@ -1723,6 +2226,10 @@
           <option value="ALL">Todos los períodos</option>
         </select>
       </div>
+      <div class="plan-explore-row">
+        <button type="button" class="plan-explore-btn" id="planOpenSearchBtn">🔎 Buscar en la Biblia</button>
+        <button type="button" class="plan-explore-btn" id="planOpenBooksBtn">📚 Explorar por libro</button>
+      </div>
     </section>
     <div id="daysContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
   </main>
@@ -1857,7 +2364,8 @@
           <button class="rctrl-btn" id="fontDecBtn" title="Reducir letra">A−</button>
           <button class="rctrl-btn" id="fontIncBtn" title="Aumentar letra">A+</button>
           <button class="rctrl-btn" id="themeCycleBtn" title="Cambiar fondo">Sepia</button>
-          <button class="reader-fav-jump" id="readerOpenCaminoBtn" title="Ver favoritos, resaltados y notas">★</button>
+          <button type="button" class="reader-fav-jump" id="readerOpenExplorerBtn" title="Buscar o ir a cualquier libro y capítulo">🔎</button>
+          <button type="button" class="reader-fav-jump" id="readerOpenCaminoBtn" title="Ver favoritos, resaltados y notas">★</button>
         </div>
         <select id="readerVersionSelect" class="reader-version-select" style="display:none;" aria-label="Versión bíblica sin conexión"></select>
         <span class="reader-version-badge" id="readerVersionBadge">En línea / Offline</span>
@@ -1901,6 +2409,51 @@
       <button class="reader-foot-btn reader-foot-read" id="readerCompleteBtn">✔ Marcar Leído</button>
       <button class="reader-foot-btn reader-foot-sec" id="readerNextDayBtn">Sig. día →</button>
     </div>
+  </div>
+</div>
+
+<!-- BIBLE EXPLORER OVERLAY (SEARCH & FREE BOOK/CHAPTER NAVIGATION) -->
+<div class="explorer-overlay" id="bibleExplorerOverlay" role="dialog" aria-modal="true" aria-label="Explorador y Buscador Bíblico">
+  <div class="explorer-panel" id="explorerPanel">
+    <div class="explorer-header">
+      <div class="explorer-top-row">
+        <button type="button" class="reader-back-btn" id="explorerCloseBtn">← Volver</button>
+        <div class="explorer-title-wrap">
+          <div class="explorer-title">🔎 Explorador Bíblico</div>
+          <div class="explorer-sub" id="explorerVersionLbl">Búsqueda y navegación libre sin internet</div>
+        </div>
+      </div>
+      <div class="explorer-seg-tabs" role="tablist">
+        <button type="button" class="exp-seg-btn active" data-em="search" role="tab">🔎 Buscar</button>
+        <button type="button" class="exp-seg-btn" data-em="books" role="tab">📚 Libros (66)</button>
+      </div>
+    </div>
+
+    <div class="explorer-body" id="explorerSearchPane">
+      <div class="explorer-search-card">
+        <div class="explorer-search-row">
+          <input type="search" id="bibleSearchInput" class="mobile-input" placeholder="Palabra, frase o cita (ej. paz, Juan 3:16)..." />
+          <button type="button" class="btn-read" id="bibleSearchRunBtn" style="width:auto; padding:9px 13px; font-size:13px; flex-shrink:0;">Buscar</button>
+        </div>
+        <div class="chip-row" id="expScopeChips">
+          <button type="button" class="chip active" data-sc="ALL">Toda la Biblia</button>
+          <button type="button" class="chip" data-sc="OT">Antiguo Test.</button>
+          <button type="button" class="chip" data-sc="NT">Nuevo Test.</button>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <select id="expBookFilter" class="mobile-input" style="flex:1; min-width:150px; font-size:12.5px; padding:7px 9px;">
+            <option value="ALL">Todos los libros (66)</option>
+          </select>
+          <label class="exp-toggle-pill" title="Buscar la secuencia exacta de palabras">
+            <input type="checkbox" id="expExactToggle" />
+            <span>Frase exacta</span>
+          </label>
+        </div>
+      </div>
+      <div id="explorerSearchResults" style="display:flex; flex-direction:column; gap:9px;"></div>
+    </div>
+
+    <div class="explorer-body" id="explorerBooksPane" style="display:none;"></div>
   </div>
 </div>
 
@@ -2397,6 +2950,7 @@ window.switchBibleSlot = async function(slotId) {
   try {
     if (slotId === "repo" && repoBibleAvailable) {
       loadedBible = repoBibleAvailable;
+      invalidateBibleSearchIndex();
       loadedBible.source = "copia local / repositorio (biblia.json)";
       activeBibleSlotId = "repo";
       const meta = await loadSlotsMetaCompat();
@@ -2416,12 +2970,14 @@ window.switchBibleSlot = async function(slotId) {
       meta.activeId = target.id;
       await saveSlotsMeta(meta);
       loadedBible = obj;
+      invalidateBibleSearchIndex();
       loadedBible.source = "guardada en este teléfono";
       activeBibleSlotId = target.id;
       offlineBibleSlots = getAllAvailableOfflineSlots(meta.slots);
     }
     renderBibleStatus();
     if (readerState.isOpen) renderReaderContent();
+    if (typeof explorerState !== "undefined" && explorerState.isOpen) renderExplorer();
     showToast(`📖 Versión activa: ${loadedBible.versionName}`);
   } catch (e) {
     showToast("⚠️ No se pudo cambiar de versión");
@@ -2435,6 +2991,7 @@ window.removeBibleSlot = async function(slotId) {
   try {
     await clearBibleFromDB(slotId);
     loadedBible = null;
+    invalidateBibleSearchIndex();
     activeBibleSlotId = null;
     await initBible();
     showToast(`Versión «${slot.versionName}» eliminada`);
@@ -2644,9 +3201,11 @@ async function initBible() {
   }
 
   loadedBible = activeObj;
+  invalidateBibleSearchIndex();
   offlineBibleSlots = getAllAvailableOfflineSlots(meta.slots);
   renderBibleStatus();
   if (readerState.isOpen) renderReaderContent();
+  if (typeof explorerState !== "undefined" && explorerState.isOpen) renderExplorer();
 }
 
 function renderOfflineSlots() {
@@ -2747,10 +3306,12 @@ async function handleBibleFileUpload(file) {
       savedMsg = "cargada (temporal, sin IndexedDB)";
     }
     loadedBible = normalized;
+    invalidateBibleSearchIndex();
     loadedBible.source = savedMsg;
     renderBibleStatus();
     showToast(`✅ Lista: ${normalized.countBooks} libros (${normalized.countChapters} cap.)`);
     if (readerState.isOpen) renderReaderContent();
+    if (typeof explorerState !== "undefined" && explorerState.isOpen) renderExplorer();
   } catch (err) {
     const msg = "No se pudo cargar este archivo. Asegúrate de elegir biblia.json (" + (err.message || "formato no válido") + ").";
     showToast("⚠️ Error al cargar biblia.json");
@@ -2779,7 +3340,10 @@ let readerPrefs = {
   onlineVersion: "RVR1960",
   lastReadDay: null,
   lastReadSegIdx: null,
-  lastReadAt: ""
+  lastReadAt: "",
+  lastFreeBookIdx: null,
+  lastFreeChapter: null,
+  recentSearches: []
 };
 
 function isPlainObject(v) {
@@ -2834,6 +3398,12 @@ try {
     const lrs = readerPrefs.lastReadSegIdx;
     readerPrefs.lastReadSegIdx = (lrs !== null && lrs !== undefined && Number.isInteger(Number(lrs)) && Number(lrs) >= 0) ? Number(lrs) : null;
     if (typeof readerPrefs.lastReadAt !== "string") readerPrefs.lastReadAt = "";
+    const lfb = Number(readerPrefs.lastFreeBookIdx);
+    const lfc = Number(readerPrefs.lastFreeChapter);
+    readerPrefs.lastFreeBookIdx = (Number.isInteger(lfb) && lfb >= 0 && lfb < 66) ? lfb : null;
+    readerPrefs.lastFreeChapter = (Number.isInteger(lfc) && lfc >= 1 && lfc <= 200) ? lfc : null;
+    if (!Array.isArray(readerPrefs.recentSearches)) readerPrefs.recentSearches = [];
+    readerPrefs.recentSearches = readerPrefs.recentSearches.filter(x => typeof x === "string" && x.trim()).slice(0, 6);
   }
 } catch (e) {}
 
@@ -2861,7 +3431,7 @@ function renderOfflineDiag() {
   if (!el) return;
   const onlineTxt = navigator.onLine ? "🟢 En línea" : "📴 Modo sin internet";
   const swActive = ("serviceWorker" in navigator && Boolean(navigator.serviceWorker.controller));
-  const swTxt = swActive ? "Caché offline activa (v9)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
+  const swTxt = swActive ? "Caché offline activa (v10)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
   const persistTxt = storagePersistStatus === true ? "Almacenamiento protegido" : "Guardado local activo";
   el.innerHTML = `<span>${onlineTxt} · ${swTxt}</span><span>${persistTxt}</span>`;
 }
@@ -2886,7 +3456,10 @@ function setStatus(day, status) {
 // ---------- INTEGRATED READER CONTROLLER ----------
 let readerState = {
   isOpen: false,
+  mode: "plan", // "plan" | "free"
   day: 1,
+  freeBookIdx: 0,
+  freeChapter: 1,
   activeChapFilter: "ALL", // "ALL" or index in parsed segments
   selectedVerses: new Map() // key "bookIdx:chapter:v" -> { key, bookIdx, bookName, chapter, v, ref, text }
 };
@@ -2935,6 +3508,14 @@ function updateReaderScrollProgress() {
   fillEl.style.width = pct.toFixed(1) + "%";
 }
 
+function applyExplorerTheme() {
+  const ep = document.getElementById("explorerPanel");
+  if (!ep) return;
+  ep.classList.remove("theme-light", "theme-dark");
+  if (readerPrefs.theme === "light") ep.classList.add("theme-light");
+  else if (readerPrefs.theme === "dark") ep.classList.add("theme-dark");
+}
+
 function applyReaderThemeAndFont() {
   const panel = document.getElementById("readerPanel");
   panel.classList.remove("theme-light", "theme-dark");
@@ -2949,12 +3530,65 @@ function applyReaderThemeAndFont() {
     btn.textContent = "Sepia";
   }
   document.getElementById("readerBody").style.fontSize = readerPrefs.fontSize + "px";
+  applyExplorerTheme();
+}
+
+function getAvailableChaptersForBook(bookIdx) {
+  if (!loadedBible || !loadedBible.books || !loadedBible.books[bookIdx]) return [];
+  return Object.keys(loadedBible.books[bookIdx])
+    .map(Number)
+    .filter(n => Number.isInteger(n) && n >= 1 && Array.isArray(loadedBible.books[bookIdx][n]) && loadedBible.books[bookIdx][n].length > 0)
+    .sort((a, b) => a - b);
+}
+
+function getAdjacentFreeChapter(bookIdx, chapter, dir) {
+  if (!loadedBible || !loadedBible.books) return null;
+  const curChs = getAvailableChaptersForBook(bookIdx);
+  const pos = curChs.indexOf(chapter);
+  if (pos !== -1 && pos + dir >= 0 && pos + dir < curChs.length) {
+    return { bookIdx, chapter: curChs[pos + dir] };
+  }
+  for (let bi = bookIdx + dir; bi >= 0 && bi < 66; bi += dir) {
+    const chs = getAvailableChaptersForBook(bi);
+    if (chs.length > 0) {
+      return { bookIdx: bi, chapter: dir > 0 ? chs[0] : chs[chs.length - 1] };
+    }
+  }
+  return null;
 }
 
 function updateReaderFooter() {
+  const compBtn = document.getElementById("readerCompleteBtn");
+  const nextBtn = document.getElementById("readerNextDayBtn");
+  const reflBtn = document.getElementById("readerReflBtn");
+  if (readerState.mode === "free") {
+    const target = findPlanDayAndSegForChapter(readerState.freeBookIdx, readerState.freeChapter);
+    if (target) {
+      const st = getStatus(target.day);
+      compBtn.textContent = st === "Leído" ? `📅 Día ${target.day} ✓` : `📅 Ir al Día ${target.day}`;
+      compBtn.style.background = st === "Leído"
+        ? "linear-gradient(135deg, #2E7D32, #1E5E22)"
+        : "linear-gradient(135deg, #16365C, #0F2744)";
+      compBtn.style.borderColor = st === "Leído" ? "#A9DFBF" : "var(--gold)";
+      compBtn.style.color = st === "Leído" ? "var(--white)" : "var(--gold-light)";
+      compBtn.style.opacity = "1";
+    } else {
+      compBtn.textContent = "📚 Libros";
+      compBtn.style.background = "linear-gradient(135deg, #16365C, #0F2744)";
+      compBtn.style.borderColor = "var(--gold)";
+      compBtn.style.color = "var(--gold-light)";
+    }
+    if (reflBtn) reflBtn.textContent = "✍️ Reflexión";
+    const hasNext = Boolean(getAdjacentFreeChapter(readerState.freeBookIdx, readerState.freeChapter, 1));
+    nextBtn.textContent = "Cap. sig. →";
+    nextBtn.style.visibility = hasNext ? "visible" : "hidden";
+    return;
+  }
   const d = readerState.day;
   const st = getStatus(d);
-  const compBtn = document.getElementById("readerCompleteBtn");
+  compBtn.style.background = "";
+  compBtn.style.borderColor = "";
+  compBtn.style.color = "";
   if (st === "Leído") {
     compBtn.textContent = `✔ Día ${d} Leído`;
     compBtn.style.opacity = "0.92";
@@ -2962,7 +3596,8 @@ function updateReaderFooter() {
     compBtn.textContent = `✔ Marcar Día ${d} Leído`;
     compBtn.style.opacity = "1";
   }
-  const nextBtn = document.getElementById("readerNextDayBtn");
+  if (reflBtn) reflBtn.textContent = "✍️ Reflexión";
+  nextBtn.textContent = "Sig. día →";
   nextBtn.style.visibility = d < 365 ? "visible" : "hidden";
 }
 
@@ -3146,6 +3781,12 @@ function syncDailyVerseFavBtn() {
   btn.style.color = isFav ? "#F9E79F" : "";
 }
 
+function getDayForVerse(bookIdx, chapter) {
+  if (readerState.mode === "plan") return readerState.day;
+  const target = findPlanDayAndSegForChapter(bookIdx, chapter);
+  return target ? target.day : (readerState.day || 1);
+}
+
 function applyHighlightToSelection(color) {
   const verses = getSortedSelectedVerses();
   if (!verses.length) return;
@@ -3172,7 +3813,7 @@ function applyHighlightToSelection(color) {
         ref: v.ref,
         text: v.text,
         version: verName,
-        day: readerState.day,
+        day: getDayForVerse(v.bookIdx, v.chapter),
         date: today
       };
     });
@@ -3204,7 +3845,7 @@ function toggleFavoriteSelection() {
         ref: v.ref,
         text: v.text,
         version: verName,
-        day: readerState.day,
+        day: getDayForVerse(v.bookIdx, v.chapter),
         date: state.favorites[v.key]?.date || today
       };
     });
@@ -3360,7 +4001,7 @@ function openVerseNoteForSelection() {
     vKeys: verses.map(x => x.key),
     ref,
     text: quoteText,
-    day: readerState.day
+    day: getDayForVerse(first.bookIdx, first.chapter)
   });
 }
 
@@ -3391,6 +4032,10 @@ function saveActiveVerseNote() {
   closeVerseNoteModal();
   if (readerState.isOpen) renderReaderContentKeepScroll();
   renderSavedSummaryAndCamino();
+  if (typeof explorerState !== "undefined" && explorerState.isOpen) {
+    if (explorerState.mode === "search") renderExplorerSearchResults();
+    else renderExplorerBooksPane();
+  }
 }
 
 function deleteActiveVerseNote() {
@@ -3405,6 +4050,10 @@ function deleteActiveVerseNote() {
   closeVerseNoteModal();
   if (readerState.isOpen) renderReaderContentKeepScroll();
   renderSavedSummaryAndCamino();
+  if (typeof explorerState !== "undefined" && explorerState.isOpen) {
+    if (explorerState.mode === "search") renderExplorerSearchResults();
+    else renderExplorerBooksPane();
+  }
 }
 
 function clearVerseSelection() {
@@ -3462,6 +4111,128 @@ window.selectVerseIdx = function(el, vIdx) {
 };
 
 function renderReaderContent() {
+  const pillsEl = document.getElementById("readerChapPills");
+  const bodyEl = document.getElementById("readerBody");
+  const passageLblEl = document.getElementById("readerPassageLbl");
+  const dayLblEl = document.getElementById("readerDayLbl");
+
+  if (readerState.mode === "free") {
+    const bIdx = readerState.freeBookIdx;
+    const ch = readerState.freeChapter;
+    const bName = BOOKS_ES[bIdx] || `Libro ${bIdx + 1}`;
+    const testStr = bIdx < 39 ? "Antiguo Testamento" : "Nuevo Testamento";
+    const planTarget = findPlanDayAndSegForChapter(bIdx, ch);
+    const lectTitle = `${bName} ${ch}`;
+
+    dayLblEl.textContent = `Lectura libre · ${testStr}${planTarget ? ` · Día ${planTarget.day}` : ""}`;
+    passageLblEl.textContent = `${lectTitle} ▾`;
+    passageLblEl.classList.add("free-tappable");
+    passageLblEl.title = "Toca para cambiar de capítulo";
+    renderReaderVersionControl();
+    updateVerseSelectionBar();
+    updateReaderFooter();
+
+    const chList = getAvailableChaptersForBook(bIdx);
+    const totalChBook = chList.length;
+    const prevAdj = getAdjacentFreeChapter(bIdx, ch, -1);
+    const nextAdj = getAdjacentFreeChapter(bIdx, ch, 1);
+
+    if (loadedBible) {
+      pillsEl.style.display = "flex";
+      const prevShort = prevAdj ? `${SHORT_BOOKS_ES[prevAdj.bookIdx]} ${prevAdj.chapter}` : "Inicio";
+      const nextShort = nextAdj ? `${SHORT_BOOKS_ES[nextAdj.bookIdx]} ${nextAdj.chapter}` : "Fin";
+      pillsEl.innerHTML = `
+        <div class="reader-free-strip">
+          <button type="button" class="rc-pill" onclick="openBibleExplorer('books', ${bIdx})">← ${escapeHtml(SHORT_BOOKS_ES[bIdx])}</button>
+          <span class="reader-free-meta">Cap. ${ch}${totalChBook ? ` (${chList.indexOf(ch) + 1}/${totalChBook})` : ""}</span>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="rc-pill" onclick="navigateReaderStep(-1)" ${!prevAdj ? "disabled style='opacity:0.35;'" : ""} title="Capítulo anterior">‹ ${prevAdj && prevAdj.bookIdx !== bIdx ? escapeHtml(SHORT_BOOKS_ES[prevAdj.bookIdx]) + " " + prevAdj.chapter : ""}</button>
+            <button type="button" class="rc-pill" onclick="navigateReaderStep(1)" ${!nextAdj ? "disabled style='opacity:0.35;'" : ""} title="Capítulo siguiente">${nextAdj && nextAdj.bookIdx !== bIdx ? escapeHtml(SHORT_BOOKS_ES[nextAdj.bookIdx]) + " " + nextAdj.chapter + " " : ""}›</button>
+          </div>
+        </div>
+      `;
+
+      const bookData = loadedBible.books[bIdx];
+      const verses = bookData && bookData[ch];
+      const htmlParts = [];
+      currentReaderVerses = [];
+      htmlParts.push(`<h2 class="chapter-heading">${escapeHtml(lectTitle)}</h2>`);
+      if (verses && verses.length > 0) {
+        verses.forEach(vv => {
+          const vNum = Number(vv.v);
+          const vKey = `${bIdx}:${ch}:${vNum}`;
+          const refStr = `${bName} ${ch}:${vNum}`;
+          const vIdx = currentReaderVerses.length;
+          currentReaderVerses.push({ key: vKey, bookIdx: bIdx, bookName: bName, chapter: ch, v: vNum, ref: refStr, text: vv.t });
+          const isSel = readerState.selectedVerses.has(vKey) ? " selected" : "";
+          const hlObj = state.highlights && state.highlights[vKey];
+          const hlCls = (hlObj && HL_COLORS[hlObj.color]) ? ` hl-${hlObj.color}` : "";
+          const favHtml = (state.favorites && state.favorites[vKey]) ? `<span class="verse-fav-star" title="Favorito">★</span>` : "";
+          const noteObj = getVerseNoteForKey(vKey);
+          const isNoteAnchor = Boolean(noteObj && noteObj.key === vKey);
+          const noteDotHtml = noteObj ? `<span class="verse-note-dot" title="Ver nota" onclick="event.stopPropagation(); openVerseNoteForKey('${vKey}')">📝</span>` : "";
+          htmlParts.push(`<p class="verse-line${hlCls}${isSel}" data-vkey="${vKey}" onclick="selectVerseIdx(this, ${vIdx})"><span class="verse-num">${vNum}</span>${favHtml}${noteDotHtml}${escapeHtml(vv.t)}</p>`);
+          if (isNoteAnchor && noteObj.note) {
+            htmlParts.push(`<div class="verse-note-inline" onclick="openVerseNoteForKey('${vKey}')"><strong>📝 Nota:</strong><span>${escapeHtml(noteObj.note)}</span></div>`);
+          }
+        });
+      } else {
+        htmlParts.push(`<p style="font-size:13.5px; opacity:0.8;">No se encontró ${escapeHtml(lectTitle)} en el archivo cargado.</p>`);
+      }
+
+      const onlineUrl = buildOnlineBibleUrl(lectTitle, readerPrefs.onlineVersion);
+      htmlParts.push(`
+        <div class="reader-step-nav">
+          <button type="button" class="reader-step-btn" onclick="navigateReaderStep(-1)" ${!prevAdj ? "disabled" : ""}>← ${escapeHtml(prevShort)}</button>
+          <button type="button" class="reader-step-btn" onclick="navigateReaderStep(1)" ${!nextAdj ? "disabled" : ""}>${escapeHtml(nextShort)} →</button>
+        </div>
+        <div style="margin-top:16px; padding-top:12px; border-top:1px dashed rgba(201,151,44,0.5); text-align:center;">
+          <div style="font-size:11.5px; opacity:0.82;">Lectura libre 100 % sin internet (${escapeHtml(loadedBible.versionName)}).<br>Toca versículos para resaltar, guardar en Favoritos, añadir nota o copiar.</div>
+        </div>
+        <details class="reader-compare-box">
+          <summary>🌐 ¿Comparar en línea con otra versión? (NVI, TLA…)</summary>
+          <div style="margin-top:8px;">
+            <select id="onlineVersionSelect" class="mobile-input" style="margin-bottom:8px; font-size:12.5px; padding:8px;">
+              ${buildOnlineVersionOptionsHtml(readerPrefs.onlineVersion)}
+            </select>
+            <a id="openOnlinePassageLink" href="${onlineUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold" style="width:100%;">
+              🌐 Abrir «${escapeHtml(lectTitle)}» en ${escapeHtml(readerPrefs.onlineVersion)}
+            </a>
+          </div>
+        </details>
+      `);
+      bodyEl.innerHTML = htmlParts.join("");
+
+      const sel = document.getElementById("onlineVersionSelect");
+      const link = document.getElementById("openOnlinePassageLink");
+      if (sel && link) {
+        sel.addEventListener("change", () => {
+          readerPrefs.onlineVersion = sel.value;
+          savePrefs();
+          link.href = buildOnlineBibleUrl(lectTitle, sel.value);
+          link.textContent = `🌐 Abrir «${lectTitle}» en ${sel.value}`;
+        });
+      }
+    } else {
+      pillsEl.style.display = "none";
+      bodyEl.innerHTML = `
+        <div class="reader-setup-card">
+          <h3>📂 Carga tu Biblia para leer aquí mismo</h3>
+          <p>Para leer <strong>${escapeHtml(lectTitle)}</strong> y buscar en toda la Biblia sin internet, carga tu archivo <span class="inline-code">biblia.json</span> una sola vez.</p>
+          <button type="button" class="btn-read" id="readerUploadBibleBtn" style="width:100%; padding:13px 14px; font-size:14.5px;">📂 Cargar archivo biblia.json desde mi celular</button>
+          <div id="readerUploadError" style="display:none; margin-top:8px; padding:8px 10px; border-radius:9px; background:#FADBD8; color:#922B21; font-size:12px;"></div>
+        </div>
+      `;
+      const upBtn = document.getElementById("readerUploadBibleBtn");
+      if (upBtn) upBtn.addEventListener("click", () => document.getElementById("bibleFileInput").click());
+    }
+    bodyEl.scrollTop = 0;
+    updateReaderScrollProgress();
+    return;
+  }
+
+  passageLblEl.classList.remove("free-tappable");
+  passageLblEl.title = "";
   const d = readerState.day;
   const item = PLAN_DATA[d - 1];
   const [day, lect, test, caps, eraIdx, obs] = item;
@@ -3471,15 +4242,12 @@ function renderReaderContent() {
     readerState.activeChapFilter = "ALL";
   }
 
-  document.getElementById("readerDayLbl").textContent = `Día ${day} · ${test === 0 ? "Antiguo Testamento" : "Nuevo Testamento"}`;
-  document.getElementById("readerPassageLbl").textContent = lect;
+  dayLblEl.textContent = `Día ${day} · ${test === 0 ? "Antiguo Testamento" : "Nuevo Testamento"}`;
+  passageLblEl.textContent = lect;
   renderReaderVersionControl();
 
   updateVerseSelectionBar();
   updateReaderFooter();
-
-  const pillsEl = document.getElementById("readerChapPills");
-  const bodyEl = document.getElementById("readerBody");
 
   if (loadedBible && segments.length > 1) {
     pillsEl.style.display = "flex";
@@ -3624,6 +4392,18 @@ window.setReaderChap = function(val) {
 };
 
 window.navigateReaderStep = function(dir) {
+  if (readerState.mode === "free") {
+    const adj = getAdjacentFreeChapter(readerState.freeBookIdx, readerState.freeChapter, dir);
+    if (!adj) return;
+    readerState.freeBookIdx = adj.bookIdx;
+    readerState.freeChapter = adj.chapter;
+    readerState.selectedVerses.clear();
+    readerPrefs.lastFreeBookIdx = adj.bookIdx;
+    readerPrefs.lastFreeChapter = adj.chapter;
+    savePrefs();
+    renderReaderContent();
+    return;
+  }
   const d = readerState.day;
   const segments = parseReadingSegments(PLAN_DATA[d - 1][1]);
   const isChapMode = (typeof readerState.activeChapFilter === "number" && segments.length > 1);
@@ -3658,8 +4438,50 @@ function closeReaderUIOnly() {
   renderDashboard();
 }
 
+function focusVerseInReaderDOM(focusVKey) {
+  if (!focusVKey || !isValidVKey(focusVKey)) return;
+  setTimeout(() => {
+    const targetEl = document.querySelector(`.verse-line[data-vkey="${focusVKey}"]`);
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      targetEl.classList.add("verse-focus-pulse");
+      setTimeout(() => targetEl.classList.remove("verse-focus-pulse"), 3000);
+      updateReaderScrollProgress();
+    }
+  }, 90);
+}
+
+window.openFreeReader = function(bookIdx, chapter, focusVKey) {
+  const bIdx = Number(bookIdx);
+  const ch = Number(chapter);
+  if (!Number.isInteger(bIdx) || bIdx < 0 || bIdx >= 66 || !Number.isInteger(ch) || ch < 1) return;
+  const wasOpen = readerState.isOpen;
+  readerState.mode = "free";
+  readerState.freeBookIdx = bIdx;
+  readerState.freeChapter = ch;
+  const planTarget = findPlanDayAndSegForChapter(bIdx, ch);
+  if (planTarget) readerState.day = planTarget.day;
+  readerState.selectedVerses.clear();
+  readerState.isOpen = true;
+  readerPrefs.lastFreeBookIdx = bIdx;
+  readerPrefs.lastFreeChapter = ch;
+  savePrefs();
+  applyReaderThemeAndFont();
+  renderReaderContent();
+  document.getElementById("readerOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  focusVerseInReaderDOM(focusVKey);
+  if (!wasOpen) {
+    try {
+      history.pushState({ planBiblicoReader: true, mode: "free", bookIdx: bIdx, chapter: ch }, "");
+      readerHistoryPushed = true;
+    } catch (e) {}
+  }
+};
+
 window.openReaderForDay = function(day, chapFilter, focusVKey) {
   const wasOpen = readerState.isOpen;
+  readerState.mode = "plan";
   readerState.day = day;
   readerState.activeChapFilter = (chapFilter !== undefined && chapFilter !== null) ? chapFilter : "ALL";
   readerState.selectedVerses.clear();
@@ -3669,17 +4491,7 @@ window.openReaderForDay = function(day, chapFilter, focusVKey) {
   renderReaderContent();
   document.getElementById("readerOverlay").classList.add("open");
   document.body.style.overflow = "hidden";
-  if (focusVKey && isValidVKey(focusVKey)) {
-    setTimeout(() => {
-      const targetEl = document.querySelector(`.verse-line[data-vkey="${focusVKey}"]`);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        targetEl.classList.add("verse-focus-pulse");
-        setTimeout(() => targetEl.classList.remove("verse-focus-pulse"), 3000);
-        updateReaderScrollProgress();
-      }
-    }, 90);
-  }
+  focusVerseInReaderDOM(focusVKey);
   if (!wasOpen) {
     try {
       history.pushState({ planBiblicoReader: true, day: day }, "");
@@ -3707,6 +4519,10 @@ function closeReader(opts) {
 }
 
 window.addEventListener("popstate", () => {
+  if (typeof explorerState !== "undefined" && explorerState.isOpen) {
+    closeBibleExplorer({ fromPopstate: true });
+    return;
+  }
   if (readerState.isOpen) {
     closeReader({ fromPopstate: true });
   }
@@ -3811,6 +4627,18 @@ function renderDashboard() {
 
   renderStreakAndCalendar(readDays);
   renderMotivationalCard(readDays);
+
+  const rfBtn = document.getElementById("homeResumeFreeBtn");
+  if (rfBtn) {
+    if (readerPrefs.lastFreeBookIdx !== null && readerPrefs.lastFreeChapter !== null) {
+      const fbName = SHORT_BOOKS_ES[readerPrefs.lastFreeBookIdx] || BOOKS_ES[readerPrefs.lastFreeBookIdx];
+      rfBtn.style.display = "inline-block";
+      rfBtn.textContent = `↺ ${fbName} ${readerPrefs.lastFreeChapter}`;
+      rfBtn.onclick = () => openFreeReader(readerPrefs.lastFreeBookIdx, readerPrefs.lastFreeChapter);
+    } else {
+      rfBtn.style.display = "none";
+    }
+  }
 
   document.getElementById("personalNotes").value = state.notes || "";
 }
@@ -4262,8 +5090,7 @@ window.openSavedVerseInReader = function(vKey) {
   if (target) {
     openReaderForDay(target.day, target.segIdx, vKey);
   } else {
-    const item = state.favorites[vKey] || state.highlights[vKey] || state.verseNotes[vKey];
-    openReaderForDay((item && item.day) || 1, "ALL", vKey);
+    openFreeReader(bIdx, ch, vKey);
   }
 };
 
@@ -4334,6 +5161,709 @@ function renderAll() {
   renderChrono();
 }
 
+
+// ---------- ETAPA 4: BIBLE EXPLORER (OFFLINE FULL-TEXT SEARCH & FREE NAVIGATION) ----------
+let explorerState = {
+  isOpen: false,
+  mode: "search", // "search" | "books"
+  scope: "ALL",   // "ALL" | "OT" | "NT"
+  bookFilter: "ALL", // "ALL" | "0".."65"
+  exactPhrase: false,
+  query: "",
+  limit: 50,
+  selectedBookIdx: null, // null = book list, 0..65 = chapter picker
+  booksTestFilter: "ALL", // "ALL" | "OT" | "NT"
+  booksTextFilter: ""
+};
+let explorerHistoryPushed = false;
+let bibleSearchIndex = null; // { sig, entries: [{ bookIdx, ch, v, vKey, text, tNorm }] }
+let searchDebounceTimer = null;
+
+function normSearchStr(s) {
+  return String(s || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function invalidateBibleSearchIndex() {
+  bibleSearchIndex = null;
+}
+
+function getOrBuildSearchIndex() {
+  if (!loadedBible || !loadedBible.books) return null;
+  const sig = `${loadedBible.versionName}|${loadedBible.countBooks}|${loadedBible.countChapters}|${loadedBible.countVerses}`;
+  if (bibleSearchIndex && bibleSearchIndex.sig === sig) return bibleSearchIndex;
+  const entries = [];
+  for (let bIdx = 0; bIdx < loadedBible.books.length; bIdx++) {
+    const bookObj = loadedBible.books[bIdx];
+    if (!bookObj) continue;
+    const chNums = Object.keys(bookObj).map(Number).sort((a, b) => a - b);
+    for (let ci = 0; ci < chNums.length; ci++) {
+      const ch = chNums[ci];
+      const vvArr = bookObj[ch];
+      if (!Array.isArray(vvArr)) continue;
+      for (let vi = 0; vi < vvArr.length; vi++) {
+        const vv = vvArr[vi];
+        const vNum = Number(vv.v);
+        const text = String(vv.t || "");
+        entries.push({
+          bookIdx: bIdx,
+          ch,
+          v: vNum,
+          vKey: `${bIdx}:${ch}:${vNum}`,
+          text,
+          tNorm: normSearchStr(text)
+        });
+      }
+    }
+  }
+  bibleSearchIndex = { sig, entries };
+  return bibleSearchIndex;
+}
+
+function populateExplorerBookSelect() {
+  const sel = document.getElementById("expBookFilter");
+  if (!sel || sel.options.length > 1) return;
+  const otOpt = document.createElement("optgroup");
+  otOpt.label = "Antiguo Testamento";
+  const ntOpt = document.createElement("optgroup");
+  ntOpt.label = "Nuevo Testamento";
+  BOOKS_ES.forEach((b, idx) => {
+    const opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = b;
+    if (idx < 39) otOpt.appendChild(opt);
+    else ntOpt.appendChild(opt);
+  });
+  sel.appendChild(otOpt);
+  sel.appendChild(ntOpt);
+}
+
+function parseBibleReferenceQuery(raw) {
+  const s = String(raw || "").trim().replace(/\s+/g, " ");
+  if (!s) return null;
+  // Support "Juan 3:16", "1 Co 13", "Sal 23:1-6", "Juan 3.16", "Judas 5", "Abdías"
+  const m = s.match(/^([1-3]?\s*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ.]+(?:\s+de\s+los\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)?)\s*(?:(\d+)(?:\s*[:.,]\s*(\d+)(?:\s*[–-]\s*(\d+))?)?)?$/);
+  if (!m) return null;
+  const bIdx = resolveBookIndex(m[1].replace(/\./g, ""));
+  if (bIdx < 0) return null;
+  const singleChBooks = new Set([30, 56, 62, 63, 64]); // Abdías, Filemón, 2 Jn, 3 Jn, Judas
+  let ch = m[2] ? parseInt(m[2], 10) : 1;
+  let vStart = m[3] ? parseInt(m[3], 10) : null;
+  let vEnd = m[4] ? parseInt(m[4], 10) : null;
+  // Handle "Judas 5" -> chapter 1, verse 5
+  if (singleChBooks.has(bIdx) && m[2] && !m[3] && ch > 1) {
+    vStart = ch;
+    ch = 1;
+  }
+  if (!Number.isInteger(ch) || ch < 1) return null;
+  if (loadedBible && loadedBible.books && loadedBible.books[bIdx]) {
+    const chVerses = loadedBible.books[bIdx][ch];
+    if (!chVerses || !chVerses.length) return null;
+    if (vStart !== null && !chVerses.some(x => Number(x.v) === vStart)) {
+      vStart = null;
+      vEnd = null;
+    }
+  } else if (ch > 150) {
+    return null;
+  }
+  const refLabel = vStart !== null
+    ? `${BOOKS_ES[bIdx]} ${ch}:${vStart}${vEnd && vEnd > vStart ? "–" + vEnd : ""}`
+    : `${BOOKS_ES[bIdx]} ${ch}`;
+  return { bookIdx: bIdx, chapter: ch, v: vStart, vEnd, refLabel };
+}
+
+function buildNormMap(original) {
+  let tNorm = "";
+  const origIdx = [];
+  for (let i = 0; i < original.length; i++) {
+    const ch = original[i];
+    const base = ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    for (let k = 0; k < base.length; k++) {
+      tNorm += base[k];
+      origIdx.push(i);
+    }
+  }
+  origIdx.push(original.length);
+  return { tNorm, origIdx };
+}
+
+function highlightMatchesHtml(original, terms) {
+  if (!terms || !terms.length) return escapeHtml(original);
+  const { tNorm, origIdx } = buildNormMap(original);
+  const ranges = [];
+  terms.forEach(term => {
+    if (!term) return;
+    let from = 0;
+    while (from < tNorm.length) {
+      const pos = tNorm.indexOf(term, from);
+      if (pos === -1) break;
+      const start = origIdx[pos];
+      const end = origIdx[Math.min(pos + term.length, origIdx.length - 1)];
+      if (end > start) ranges.push([start, end]);
+      from = pos + Math.max(1, term.length);
+    }
+  });
+  if (!ranges.length) return escapeHtml(original);
+  ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const merged = [ranges[0].slice()];
+  for (let i = 1; i < ranges.length; i++) {
+    const last = merged[merged.length - 1];
+    if (ranges[i][0] <= last[1]) {
+      if (ranges[i][1] > last[1]) last[1] = ranges[i][1];
+    } else {
+      merged.push(ranges[i].slice());
+    }
+  }
+  let out = "";
+  let cursor = 0;
+  for (let i = 0; i < merged.length; i++) {
+    const [s, e] = merged[i];
+    if (s > cursor) out += escapeHtml(original.slice(cursor, s));
+    out += `<mark>${escapeHtml(original.slice(s, e))}</mark>`;
+    cursor = e;
+  }
+  if (cursor < original.length) out += escapeHtml(original.slice(cursor));
+  return out;
+}
+
+function getSavedCountsMaps() {
+  const seenKeys = new Set();
+  const byBook = new Array(66).fill(0);
+  const byChap = {};
+  const addKey = (k) => {
+    if (!isValidVKey(k) || seenKeys.has(k)) return;
+    seenKeys.add(k);
+    const parts = k.split(":");
+    const bi = Number(parts[0]), ch = Number(parts[1]);
+    if (bi >= 0 && bi < 66) {
+      byBook[bi] += 1;
+      const ck = `${bi}:${ch}`;
+      byChap[ck] = (byChap[ck] || 0) + 1;
+    }
+  };
+  Object.keys(state.favorites || {}).forEach(addKey);
+  Object.keys(state.highlights || {}).forEach(addKey);
+  Object.keys(state.verseNotes || {}).forEach(k => {
+    const obj = state.verseNotes[k];
+    if (obj && Array.isArray(obj.vKeys) && obj.vKeys.length) obj.vKeys.forEach(addKey);
+    else addKey(k);
+  });
+  return { byBook, byChap };
+}
+
+function recordRecentSearch(raw) {
+  const q = String(raw || "").trim();
+  if (q.length < 2) return;
+  const list = (readerPrefs.recentSearches || []).filter(x => normSearchStr(x) !== normSearchStr(q));
+  list.unshift(q);
+  readerPrefs.recentSearches = list.slice(0, 6);
+  savePrefs();
+}
+
+function renderExplorerVersionHeader() {
+  const lbl = document.getElementById("explorerVersionLbl");
+  if (!lbl) return;
+  if (loadedBible) {
+    lbl.textContent = `${loadedBible.versionName} · ${loadedBible.countBooks} libros · ${(loadedBible.countVerses || 0).toLocaleString("es-CL")} vers.`;
+  } else {
+    lbl.textContent = "Carga biblia.json para buscar y leer sin internet";
+  }
+}
+
+function renderExplorer() {
+  applyExplorerTheme();
+  renderExplorerVersionHeader();
+  populateExplorerBookSelect();
+  document.querySelectorAll(".exp-seg-btn[data-em]").forEach(b => {
+    b.classList.toggle("active", b.dataset.em === explorerState.mode);
+  });
+  const searchPane = document.getElementById("explorerSearchPane");
+  const booksPane = document.getElementById("explorerBooksPane");
+  if (searchPane) searchPane.style.display = explorerState.mode === "search" ? "flex" : "none";
+  if (booksPane) booksPane.style.display = explorerState.mode === "books" ? "flex" : "none";
+
+  document.querySelectorAll("#expScopeChips .chip").forEach(c => {
+    c.classList.toggle("active", c.dataset.sc === explorerState.scope);
+  });
+  const bfSel = document.getElementById("expBookFilter");
+  if (bfSel) bfSel.value = explorerState.bookFilter;
+  const exactChk = document.getElementById("expExactToggle");
+  if (exactChk) exactChk.checked = Boolean(explorerState.exactPhrase);
+
+  if (explorerState.mode === "search") renderExplorerSearchResults();
+  else renderExplorerBooksPane();
+}
+
+function renderExplorerSearchResults() {
+  const outEl = document.getElementById("explorerSearchResults");
+  if (!outEl) return;
+
+  if (!loadedBible) {
+    outEl.innerHTML = `
+      <div class="exp-empty">
+        <div style="font-size:24px; margin-bottom:6px;">📂</div>
+        <strong style="color:var(--navy);">Carga tu Biblia para buscar sin internet</strong><br>
+        Importa tu archivo <span class="inline-code">biblia.json</span> una sola vez para buscar palabras, frases o citas en los 66 libros.
+        <div style="margin-top:11px;">
+          <button type="button" class="btn-read" onclick="document.getElementById('bibleFileInput').click()" style="width:100%;">📂 Cargar biblia.json</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const rawQ = String(explorerState.query || "").trim();
+  const refMatch = parseBibleReferenceQuery(rawQ);
+  const parts = [];
+
+  if (refMatch) {
+    const vKeyStr = refMatch.v ? `${refMatch.bookIdx}:${refMatch.chapter}:${refMatch.v}` : "";
+    const chVerses = loadedBible.books[refMatch.bookIdx] && loadedBible.books[refMatch.bookIdx][refMatch.chapter];
+    let previewHtml = "";
+    if (refMatch.v && Array.isArray(chVerses)) {
+      const foundV = chVerses.find(x => Number(x.v) === refMatch.v);
+      if (foundV && foundV.t) {
+        const snippet = foundV.t.length > 150 ? foundV.t.slice(0, 147) + "…" : foundV.t;
+        previewHtml = `<div class="exp-jump-sub" style="font-family:Georgia,serif; font-style:italic; margin-top:4px;">“${escapeHtml(snippet)}”</div>`;
+      }
+    } else if (Array.isArray(chVerses)) {
+      previewHtml = `<div class="exp-jump-sub">${chVerses.length} versículos disponibles · Lectura libre offline</div>`;
+    }
+    parts.push(`
+      <div class="exp-jump-card" onclick="openSearchResult(${refMatch.bookIdx}, ${refMatch.chapter}, '${vKeyStr}')">
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.5px; opacity:0.85;">Ir directo a la cita</div>
+          <div class="exp-jump-title">📖 ${escapeHtml(refMatch.refLabel)}</div>
+          ${previewHtml}
+        </div>
+        <span style="font-size:18px; color:var(--gold-light); flex-shrink:0;">→</span>
+      </div>
+    `);
+  }
+
+  if (!rawQ) {
+    const recents = readerPrefs.recentSearches || [];
+    if (recents.length > 0) {
+      parts.push(`
+        <div class="exp-recent-wrap">
+          <div class="exp-recent-head">
+            <span>🕒 Búsquedas recientes</span>
+            <button type="button" class="sv-act-btn" onclick="clearRecentSearches()" style="padding:2px 7px; font-size:10.5px;">Limpiar</button>
+          </div>
+          <div class="hl-filter-row">
+            ${recents.map(r => `<button type="button" class="exp-book-pill" onclick="runRecentSearch('${escapeHtml(r).replace(/'/g, "&#39;")}')">${escapeHtml(r)}</button>`).join("")}
+          </div>
+        </div>
+      `);
+    }
+    parts.push(`
+      <div class="exp-empty">
+        Escribe una palabra, frase o cita bíblica (por ejemplo <strong>“amor”</strong>, <strong>“pastor”</strong>, <strong>“Juan 3:16”</strong> o <strong>“Sal 23”</strong>).<br>
+        <div class="hl-filter-row" style="justify-content:center; margin-top:10px;">
+          <button type="button" class="exp-book-pill" onclick="runRecentSearch('paz')">paz</button>
+          <button type="button" class="exp-book-pill" onclick="runRecentSearch('fe esperanza')">fe esperanza</button>
+          <button type="button" class="exp-book-pill" onclick="runRecentSearch('Juan 3:16')">Juan 3:16</button>
+          <button type="button" class="exp-book-pill" onclick="runRecentSearch('Salmo 23')">Salmo 23</button>
+        </div>
+        <div style="margin-top:9px; font-size:11px; opacity:0.8;">Ignora tildes y mayúsculas · Activa «Frase exacta» o usa comillas.</div>
+      </div>
+    `);
+    outEl.innerHTML = parts.join("");
+    return;
+  }
+
+  // Strip surrounding quotes to treat as exact phrase automatically
+  let cleanedQ = rawQ;
+  let forceExact = Boolean(explorerState.exactPhrase);
+  if (cleanedQ.length >= 3 && ((cleanedQ.startsWith('"') && cleanedQ.endsWith('"')) || (cleanedQ.startsWith("“") && cleanedQ.endsWith("”")))) {
+    cleanedQ = cleanedQ.slice(1, -1).trim();
+    forceExact = true;
+  }
+  const qNorm = normSearchStr(cleanedQ).replace(/\s+/g, " ").trim();
+  const tokens = forceExact ? (qNorm ? [qNorm] : []) : qNorm.split(" ").filter(t => t.length > 0);
+
+  if (!tokens.length || (qNorm.length < 2 && !refMatch)) {
+    outEl.innerHTML = parts.join("") + `<div class="exp-empty">Escribe al menos <strong>2 letras</strong> para buscar en todo el texto bíblico.</div>`;
+    return;
+  }
+
+  // If the query is purely a valid reference (no extra keywords), don't force a noisy text scan unless the user taps a word search
+  if (refMatch && !forceExact && /\d/.test(cleanedQ)) {
+    outEl.innerHTML = parts.join("") + `<div class="exp-empty" style="padding:12px;">Toca la tarjeta de arriba para abrir <strong>${escapeHtml(refMatch.refLabel)}</strong> en el lector.</div>`;
+    return;
+  }
+
+  const t0 = performance.now ? performance.now() : Date.now();
+  const idx = getOrBuildSearchIndex();
+  const entries = idx ? idx.entries : [];
+  const bookFilterNum = explorerState.bookFilter !== "ALL" ? Number(explorerState.bookFilter) : null;
+  const scope = explorerState.scope;
+
+  const matches = [];
+  const bookCounts = new Map();
+  for (let i = 0; i < entries.length; i++) {
+    const e = entries[i];
+    if (bookFilterNum !== null && e.bookIdx !== bookFilterNum) continue;
+    if (scope === "OT" && e.bookIdx >= 39) continue;
+    if (scope === "NT" && e.bookIdx < 39) continue;
+    let ok = true;
+    for (let ti = 0; ti < tokens.length; ti++) {
+      if (!e.tNorm.includes(tokens[ti])) { ok = false; break; }
+    }
+    if (ok) {
+      matches.push(e);
+      bookCounts.set(e.bookIdx, (bookCounts.get(e.bookIdx) || 0) + 1);
+    }
+  }
+  const elapsed = Math.max(0, Math.round((performance.now ? performance.now() : Date.now()) - t0));
+
+  const scopeLbl = bookFilterNum !== null
+    ? BOOKS_ES[bookFilterNum]
+    : (scope === "OT" ? "Antiguo Testamento" : scope === "NT" ? "Nuevo Testamento" : "toda la Biblia");
+
+  parts.push(`<div class="exp-meta-line">${matches.length.toLocaleString("es-CL")} ${matches.length === 1 ? "versículo" : "versículos"} en ${escapeHtml(scopeLbl)}${forceExact ? " · frase exacta" : ""} · ${elapsed} ms</div>`);
+
+  if (bookFilterNum === null && bookCounts.size > 1) {
+    const topBooks = Array.from(bookCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    parts.push(`
+      <div class="exp-top-books">
+        ${topBooks.map(([bi, cnt]) => `<button type="button" class="exp-book-pill" onclick="filterSearchToBook(${bi})">${escapeHtml(SHORT_BOOKS_ES[bi])} (${cnt})</button>`).join("")}
+      </div>
+    `);
+  }
+
+  if (!matches.length) {
+    parts.push(`<div class="exp-empty">No se encontraron versículos con <strong>«${escapeHtml(cleanedQ)}»</strong> en ${escapeHtml(scopeLbl)}.${forceExact ? "<br>Prueba desactivando «Frase exacta»." : "<br>Prueba con una palabra más corta o cambia el filtro a «Toda la Biblia»."}</div>`);
+    outEl.innerHTML = parts.join("");
+    return;
+  }
+
+  const shown = matches.slice(0, explorerState.limit);
+  shown.forEach(e => {
+    const bName = BOOKS_ES[e.bookIdx];
+    const refStr = `${bName} ${e.ch}:${e.v}`;
+    const isFav = Boolean(state.favorites && state.favorites[e.vKey]);
+    const hlObj = state.highlights && state.highlights[e.vKey];
+    const noteObj = getVerseNoteForKey(e.vKey);
+    const hlDot = (hlObj && HL_COLORS[hlObj.color])
+      ? `<span class="sv-hl-dot" style="background:${HL_COLORS[hlObj.color].dot};" title="Resaltado ${HL_COLORS[hlObj.color].label}"></span>`
+      : "";
+    const badges = [];
+    if (isFav) badges.push(`<span class="sv-badge sv-badge-fav">★</span>`);
+    if (noteObj) badges.push(`<span class="sv-badge sv-badge-note">📝</span>`);
+    if (hlDot) badges.push(hlDot);
+
+    parts.push(`
+      <article class="exp-result-card">
+        <div class="saved-item-top">
+          <div class="saved-item-ref">${escapeHtml(refStr)}</div>
+          <div class="saved-badges">${badges.join("")}</div>
+        </div>
+        <div class="exp-result-text">${highlightMatchesHtml(e.text, tokens, forceExact, qNorm)}</div>
+        <div class="saved-item-actions">
+          <button type="button" class="sv-act-btn sv-act-open" onclick="openSearchResult(${e.bookIdx}, ${e.ch}, '${e.vKey}')">📖 Leer</button>
+          <button type="button" class="sv-act-btn" onclick="copySearchResult('${e.vKey}')">📋 Copiar</button>
+          <button type="button" class="sv-act-btn" onclick="toggleSearchFav('${e.vKey}')">${isFav ? "★ Fav." : "☆ Fav."}</button>
+          <button type="button" class="sv-act-btn" onclick="openVerseNoteFromSearch('${e.vKey}')">${noteObj ? "📝 Ver nota" : "📝 Nota"}</button>
+        </div>
+      </article>
+    `);
+  });
+
+  if (matches.length > shown.length) {
+    const rem = matches.length - shown.length;
+    parts.push(`<button type="button" class="btn-outline" style="width:100%;" onclick="loadMoreSearchResults()">Mostrar ${Math.min(50, rem)} más (${rem} restantes)</button>`);
+  }
+
+  outEl.innerHTML = parts.join("");
+}
+
+function renderExplorerBooksPane() {
+  const pane = document.getElementById("explorerBooksPane");
+  if (!pane) return;
+
+  if (!loadedBible) {
+    pane.innerHTML = `
+      <div class="exp-empty">
+        <div style="font-size:24px; margin-bottom:6px;">📚</div>
+        <strong style="color:var(--navy);">Carga tu Biblia para navegar libremente</strong><br>
+        Importa tu archivo <span class="inline-code">biblia.json</span> una sola vez para abrir cualquiera de los 66 libros y 1.189 capítulos sin internet.
+        <div style="margin-top:11px;">
+          <button type="button" class="btn-read" onclick="document.getElementById('bibleFileInput').click()" style="width:100%;">📂 Cargar biblia.json</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const { byBook, byChap } = getSavedCountsMaps();
+
+  if (explorerState.selectedBookIdx !== null && explorerState.selectedBookIdx >= 0 && explorerState.selectedBookIdx < 66) {
+    const bIdx = explorerState.selectedBookIdx;
+    const bName = BOOKS_ES[bIdx];
+    const chList = getAvailableChaptersForBook(bIdx);
+    const maxCh = chList.length ? chList[chList.length - 1] : 1;
+    const bookSaved = byBook[bIdx] || 0;
+    const isCurrentBook = readerState.isOpen && readerState.mode === "free" && readerState.freeBookIdx === bIdx;
+
+    const chButtons = chList.map(ch => {
+      const hasSaved = Boolean(byChap[`${bIdx}:${ch}`]);
+      const isCur = isCurrentBook && readerState.freeChapter === ch;
+      const cls = `exp-chap-btn${hasSaved ? " has-saved" : ""}${isCur ? " is-current" : ""}`;
+      return `<button type="button" class="${cls}" onclick="openSearchResult(${bIdx}, ${ch}, '')" title="${escapeHtml(bName)} ${ch}${hasSaved ? " · tiene guardados" : ""}">${ch}</button>`;
+    }).join("");
+
+    pane.innerHTML = `
+      <div class="explorer-search-card">
+        <div class="exp-chap-head">
+          <button type="button" class="sv-act-btn" onclick="selectExplorerBook(null)">← Todos los libros</button>
+          <span style="font-size:11.5px; font-weight:700; color:var(--text-muted);">${chList.length} ${chList.length === 1 ? "capítulo" : "capítulos"}${bookSaved ? ` · ★ ${bookSaved}` : ""}</span>
+        </div>
+        <div style="font-family:Georgia,serif; font-size:19px; font-weight:700; color:inherit;">${escapeHtml(bName)}</div>
+        ${chList.length > 10 ? `
+          <form class="exp-chap-jump" onsubmit="return jumpToChapterInput(event, ${bIdx}, ${maxCh})">
+            <input type="number" id="expJumpChapInput" class="mobile-input" min="1" max="${maxCh}" inputmode="numeric" placeholder="Ir al cap. (1–${maxCh})" style="padding:7px 10px; font-size:13px;" />
+            <button type="submit" class="btn-read" style="width:auto; padding:7px 14px; font-size:12.5px; flex-shrink:0;">Ir</button>
+          </form>
+        ` : ""}
+      </div>
+      <div class="exp-chap-grid">${chButtons}</div>
+      <div class="exp-meta-line" style="text-align:center; font-size:11px;">• Un punto dorado indica capítulos con favoritos, resaltados o notas.</div>
+    `;
+    return;
+  }
+
+  // Book selector view
+  const fNorm = normKey(explorerState.booksTextFilter);
+  const tf = explorerState.booksTestFilter;
+  const matchBook = (idx) => {
+    if (tf === "OT" && idx >= 39) return false;
+    if (tf === "NT" && idx < 39) return false;
+    if (!fNorm) return true;
+    if (normKey(BOOKS_ES[idx]).includes(fNorm)) return true;
+    if (normKey(SHORT_BOOKS_ES[idx]).includes(fNorm)) return true;
+    if (BOOK_ALIASES[fNorm] === idx) return true;
+    return false;
+  };
+
+  const renderGroup = (label, start, end) => {
+    const items = [];
+    for (let bi = start; bi < end; bi++) {
+      if (!matchBook(bi)) continue;
+      const chs = getAvailableChaptersForBook(bi);
+      if (!chs.length) continue;
+      const sv = byBook[bi] || 0;
+      items.push(`
+        <button type="button" class="exp-book-btn" onclick="selectExplorerBook(${bi})">
+          <div style="min-width:0;">
+            <div class="exp-book-name">${escapeHtml(BOOKS_ES[bi])}</div>
+            <div class="exp-book-ch">${chs.length} ${chs.length === 1 ? "cap." : "caps."}</div>
+          </div>
+          ${sv ? `<span class="exp-book-badge">★ ${sv}</span>` : ""}
+        </button>
+      `);
+    }
+    if (!items.length) return "";
+    return `<div><div class="exp-book-group-lbl">${label}</div><div class="exp-book-grid">${items.join("")}</div></div>`;
+  };
+
+  const resumeFreeHtml = (readerPrefs.lastFreeBookIdx !== null && readerPrefs.lastFreeChapter !== null)
+    ? `<button type="button" class="resume-chip" onclick="openSearchResult(${readerPrefs.lastFreeBookIdx}, ${readerPrefs.lastFreeChapter}, '')">↺ Retomar lectura libre: ${escapeHtml(BOOKS_ES[readerPrefs.lastFreeBookIdx])} ${readerPrefs.lastFreeChapter}</button>`
+    : "";
+
+  const otHtml = renderGroup("Antiguo Testamento (39 libros)", 0, 39);
+  const ntHtml = renderGroup("Nuevo Testamento (27 libros)", 39, 66);
+
+  pane.innerHTML = `
+    <div class="explorer-search-card">
+      <input type="search" id="expBookFilterInput" class="mobile-input" value="${escapeHtml(explorerState.booksTextFilter)}" placeholder="Filtrar libro (ej. Salmos, Rom, 1 Pe)..." />
+      <div class="chip-row" id="expBooksTestChips">
+        <button type="button" class="chip ${tf === "ALL" ? "active" : ""}" data-bt="ALL">Todos (66)</button>
+        <button type="button" class="chip ${tf === "OT" ? "active" : ""}" data-bt="OT">Antiguo Test. (39)</button>
+        <button type="button" class="chip ${tf === "NT" ? "active" : ""}" data-bt="NT">Nuevo Test. (27)</button>
+      </div>
+      ${resumeFreeHtml}
+    </div>
+    ${(otHtml || ntHtml) ? otHtml + ntHtml : `<div class="exp-empty">No se encontraron libros con «${escapeHtml(explorerState.booksTextFilter)}».</div>`}
+  `;
+
+  const fi = document.getElementById("expBookFilterInput");
+  if (fi) {
+    fi.addEventListener("input", (e) => {
+      explorerState.booksTextFilter = e.target.value;
+      const pos = fi.selectionStart;
+      renderExplorerBooksPane();
+      const nf = document.getElementById("expBookFilterInput");
+      if (nf) {
+        nf.focus();
+        try { nf.setSelectionRange(pos, pos); } catch (err) {}
+      }
+    });
+  }
+  pane.querySelectorAll("#expBooksTestChips .chip").forEach(ch => {
+    ch.addEventListener("click", () => {
+      explorerState.booksTestFilter = ch.dataset.bt;
+      renderExplorerBooksPane();
+    });
+  });
+}
+
+window.openBibleExplorer = function(mode, bookIdx, prefillQuery) {
+  const wasOpen = explorerState.isOpen;
+  explorerState.mode = mode === "books" ? "books" : "search";
+  if (bookIdx !== undefined) {
+    explorerState.selectedBookIdx = (typeof bookIdx === "number" && bookIdx >= 0 && bookIdx < 66) ? bookIdx : null;
+  }
+  if (typeof prefillQuery === "string") {
+    explorerState.query = prefillQuery;
+    explorerState.limit = 50;
+    const si = document.getElementById("bibleSearchInput");
+    if (si) si.value = prefillQuery;
+    if (prefillQuery.trim().length >= 2) recordRecentSearch(prefillQuery);
+  }
+  explorerState.isOpen = true;
+  renderExplorer();
+  const ov = document.getElementById("bibleExplorerOverlay");
+  if (ov) ov.classList.add("open");
+  document.body.style.overflow = "hidden";
+  if (!wasOpen) {
+    try {
+      history.pushState({ planBiblicoExplorer: true }, "");
+      explorerHistoryPushed = true;
+    } catch (e) {}
+  }
+  if (explorerState.mode === "search") {
+    const si = document.getElementById("bibleSearchInput");
+    if (si && !prefillQuery) setTimeout(() => { try { si.focus(); } catch (e) {} }, 60);
+  }
+};
+
+function closeExplorerUIOnly() {
+  explorerState.isOpen = false;
+  const ov = document.getElementById("bibleExplorerOverlay");
+  if (ov) ov.classList.remove("open");
+  document.body.style.overflow = readerState.isOpen ? "hidden" : "";
+  if (typeof renderDashboard === "function") renderDashboard();
+}
+
+function closeBibleExplorer(opts) {
+  const fromPopstate = Boolean(opts && opts.fromPopstate);
+  const skipHistoryBack = Boolean(opts && opts.skipHistoryBack);
+  if (!explorerState.isOpen) return;
+  closeExplorerUIOnly();
+  if (fromPopstate) {
+    explorerHistoryPushed = false;
+  } else if (skipHistoryBack) {
+    if (explorerHistoryPushed) {
+      try { history.replaceState({ planBiblicoExplorer: false }, ""); } catch (e) {}
+      explorerHistoryPushed = false;
+    }
+  } else if (explorerHistoryPushed) {
+    explorerHistoryPushed = false;
+    try { history.back(); } catch (e) {}
+  }
+}
+
+window.selectExplorerBook = function(bIdx) {
+  explorerState.selectedBookIdx = (typeof bIdx === "number" && bIdx >= 0 && bIdx < 66) ? bIdx : null;
+  renderExplorerBooksPane();
+  const bp = document.getElementById("explorerBooksPane");
+  if (bp) bp.scrollTop = 0;
+};
+
+window.jumpToChapterInput = function(e, bIdx, maxCh) {
+  if (e && typeof e.preventDefault === "function") e.preventDefault();
+  const inp = document.getElementById("expJumpChapInput");
+  const num = inp ? parseInt(inp.value, 10) : NaN;
+  if (!Number.isInteger(num) || num < 1 || num > maxCh) {
+    showToast(`Escribe un capítulo entre 1 y ${maxCh}`);
+    return false;
+  }
+  openSearchResult(bIdx, num, "");
+  return false;
+};
+
+window.openSearchResult = function(bookIdx, chapter, focusVKey) {
+  if (explorerState.query && explorerState.mode === "search") {
+    recordRecentSearch(explorerState.query);
+  }
+  closeBibleExplorer({ skipHistoryBack: true });
+  openFreeReader(bookIdx, chapter, focusVKey || "");
+};
+
+window.copySearchResult = function(vKey) {
+  if (!isValidVKey(vKey)) return;
+  const [bStr, cStr, vStr] = vKey.split(":");
+  const bIdx = Number(bStr), ch = Number(cStr), vNum = Number(vStr);
+  const text = lookupVerseTextFallback(bIdx, ch, vNum);
+  const ref = `${BOOKS_ES[bIdx] || "Libro"} ${ch}:${vNum}`;
+  const ver = getReaderVersionLabel();
+  copyTextCompat(text ? `“${text}” — ${ref} (${ver})` : `${ref} (${ver})`, "📋 Versículo copiado");
+};
+
+window.toggleSearchFav = function(vKey) {
+  if (!isValidVKey(vKey)) return;
+  const [bStr, cStr, vStr] = vKey.split(":");
+  const bIdx = Number(bStr), ch = Number(cStr), vNum = Number(vStr);
+  if (state.favorites[vKey]) {
+    delete state.favorites[vKey];
+    saveState("Quitado de Favoritos");
+  } else {
+    const found = findPlanDayAndSegForChapter(bIdx, ch);
+    state.favorites[vKey] = {
+      key: vKey,
+      bookIdx: bIdx,
+      chapter: ch,
+      v: vNum,
+      ref: `${BOOKS_ES[bIdx] || "Libro"} ${ch}:${vNum}`,
+      text: lookupVerseTextFallback(bIdx, ch, vNum),
+      version: getReaderVersionLabel(),
+      day: found ? found.day : 1,
+      date: getLocalDateStr()
+    };
+    saveState("★ Guardado en Favoritos");
+  }
+  syncDailyVerseFavBtn();
+  renderSavedSummaryAndCamino();
+  if (readerState.isOpen) renderReaderContentKeepScroll();
+  if (explorerState.isOpen && explorerState.mode === "search") renderExplorerSearchResults();
+};
+
+window.openVerseNoteFromSearch = function(vKey) {
+  if (!isValidVKey(vKey)) return;
+  window.openVerseNoteForKey(vKey);
+};
+
+window.filterSearchToBook = function(bookIdx) {
+  explorerState.bookFilter = String(bookIdx);
+  explorerState.limit = 50;
+  const sel = document.getElementById("expBookFilter");
+  if (sel) sel.value = String(bookIdx);
+  renderExplorerSearchResults();
+};
+
+window.runRecentSearch = function(term) {
+  explorerState.query = term;
+  explorerState.limit = 50;
+  const si = document.getElementById("bibleSearchInput");
+  if (si) si.value = term;
+  recordRecentSearch(term);
+  renderExplorerSearchResults();
+};
+
+window.clearRecentSearches = function() {
+  readerPrefs.recentSearches = [];
+  savePrefs();
+  renderExplorerSearchResults();
+};
+
+window.loadMoreSearchResults = function() {
+  explorerState.limit += 50;
+  renderExplorerSearchResults();
+};
+
 // ---------- EVENT LISTENERS ----------
 document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 document.querySelectorAll("#statusChips .chip").forEach(ch => {
@@ -4383,6 +5913,10 @@ document.addEventListener("keydown", (e) => {
     closeVerseNoteModal();
     return;
   }
+  if (typeof explorerState !== "undefined" && explorerState.isOpen) {
+    closeBibleExplorer();
+    return;
+  }
   if (readerState.isOpen) closeReader();
 });
 document.getElementById("fontDecBtn").addEventListener("click", () => {
@@ -4402,20 +5936,40 @@ document.getElementById("themeCycleBtn").addEventListener("click", () => {
   applyReaderThemeAndFont();
 });
 document.getElementById("readerReflBtn").addEventListener("click", () => {
-  const d = readerState.day;
+  const d = readerState.mode === "free"
+    ? getDayForVerse(readerState.freeBookIdx, readerState.freeChapter)
+    : readerState.day;
   closeReader({ skipHistoryBack: true });
   openReflectionForDay(d);
 });
 document.getElementById("readerCompleteBtn").addEventListener("click", () => {
+  if (readerState.mode === "free") {
+    const target = findPlanDayAndSegForChapter(readerState.freeBookIdx, readerState.freeChapter);
+    if (target) {
+      openReaderForDay(target.day, target.segIdx);
+    } else {
+      openBibleExplorer("books", readerState.freeBookIdx);
+    }
+    return;
+  }
   setStatus(readerState.day, "Leído");
 });
 document.getElementById("readerNextDayBtn").addEventListener("click", () => {
+  if (readerState.mode === "free") {
+    navigateReaderStep(1);
+    return;
+  }
   if (readerState.day < 365) {
     readerState.day += 1;
     readerState.activeChapFilter = "ALL";
     readerState.selectedVerses.clear();
     saveLastReadPosition(readerState.day, "ALL");
     renderReaderContent();
+  }
+});
+document.getElementById("readerPassageLbl").addEventListener("click", () => {
+  if (readerState.mode === "free") {
+    openBibleExplorer("books", readerState.freeBookIdx);
   }
 });
 document.getElementById("readerBody").addEventListener("scroll", updateReaderScrollProgress, { passive: true });
@@ -4457,7 +6011,7 @@ document.getElementById("copySeparateBtn").addEventListener("click", () => {
 document.getElementById("favVerseBtn").addEventListener("click", () => {
   const verses = getSortedSelectedVerses();
   if (!verses.length) return;
-  const d = readerState.day;
+  const d = getDayForVerse(verses[0].bookIdx, verses[0].chapter);
   const existing = state.reflections[d] || { god: "", apply: "", verse: "" };
   existing.verse = buildSavedQuoteText(verses);
   state.reflections[d] = existing;
@@ -4533,6 +6087,81 @@ document.querySelectorAll("#caminoColorFilterRow .hl-fchip").forEach(fc => {
   });
 });
 document.getElementById("caminoSearchInput").addEventListener("input", renderSavedSummaryAndCamino);
+
+// Etapa 4: Bible Explorer listeners
+document.getElementById("topExplorerBtn").addEventListener("click", () => openBibleExplorer("search"));
+document.getElementById("readerOpenExplorerBtn").addEventListener("click", () => {
+  if (readerState.mode === "free") {
+    openBibleExplorer("books", readerState.freeBookIdx);
+  } else {
+    openBibleExplorer("search");
+  }
+});
+document.getElementById("homeOpenBooksBtn").addEventListener("click", () => openBibleExplorer("books", null));
+document.getElementById("homeExploreForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const inp = document.getElementById("homeQuickSearchInput");
+  const q = inp ? inp.value.trim() : "";
+  openBibleExplorer("search", undefined, q);
+});
+document.getElementById("planOpenSearchBtn").addEventListener("click", () => openBibleExplorer("search"));
+document.getElementById("planOpenBooksBtn").addEventListener("click", () => openBibleExplorer("books", null));
+document.getElementById("explorerCloseBtn").addEventListener("click", closeBibleExplorer);
+document.querySelectorAll(".exp-seg-btn[data-em]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    explorerState.mode = btn.dataset.em;
+    renderExplorer();
+  });
+});
+document.getElementById("bibleSearchInput").addEventListener("input", (e) => {
+  explorerState.query = e.target.value;
+  explorerState.limit = 50;
+  clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = setTimeout(renderExplorerSearchResults, 180);
+});
+document.getElementById("bibleSearchInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    clearTimeout(searchDebounceTimer);
+    explorerState.query = e.target.value;
+    explorerState.limit = 50;
+    if (explorerState.query.trim().length >= 2) recordRecentSearch(explorerState.query);
+    renderExplorerSearchResults();
+  }
+});
+document.getElementById("bibleSearchRunBtn").addEventListener("click", () => {
+  clearTimeout(searchDebounceTimer);
+  const inp = document.getElementById("bibleSearchInput");
+  explorerState.query = inp ? inp.value : "";
+  explorerState.limit = 50;
+  if (explorerState.query.trim().length >= 2) recordRecentSearch(explorerState.query);
+  renderExplorerSearchResults();
+});
+document.querySelectorAll("#expScopeChips .chip").forEach(ch => {
+  ch.addEventListener("click", () => {
+    explorerState.scope = ch.dataset.sc;
+    explorerState.bookFilter = "ALL";
+    explorerState.limit = 50;
+    const bf = document.getElementById("expBookFilter");
+    if (bf) bf.value = "ALL";
+    document.querySelectorAll("#expScopeChips .chip").forEach(c => c.classList.toggle("active", c === ch));
+    renderExplorerSearchResults();
+  });
+});
+document.getElementById("expBookFilter").addEventListener("change", (e) => {
+  explorerState.bookFilter = e.target.value;
+  explorerState.limit = 50;
+  if (e.target.value !== "ALL") {
+    explorerState.scope = "ALL";
+    document.querySelectorAll("#expScopeChips .chip").forEach(c => c.classList.toggle("active", c.dataset.sc === "ALL"));
+  }
+  renderExplorerSearchResults();
+});
+document.getElementById("expExactToggle").addEventListener("change", (e) => {
+  explorerState.exactPhrase = e.target.checked;
+  explorerState.limit = 50;
+  renderExplorerSearchResults();
+});
 
 // Offline Bible file import
 document.getElementById("bibleFileInput").addEventListener("change", (e) => {
