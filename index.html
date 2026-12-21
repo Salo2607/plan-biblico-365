@@ -940,6 +940,7 @@
         <button class="btn-outline" id="chronoClearBibleBtn" style="display:none;">🗑️ Quitar</button>
       </div>
       <div id="bibleUploadError" style="display:none; margin-top:8px; padding:8px 10px; border-radius:9px; background:#FADBD8; color:#922B21; font-size:12px;"></div>
+      <div id="offlineDiagLine" style="margin-top:9px; padding-top:8px; border-top:1px dashed rgba(201,151,44,0.45); font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;"></div>
     </section>
 
     <section class="card">
@@ -1265,18 +1266,26 @@ function copyTextCompat(fullText, successMsg) {
 }
 
 function fallbackCopyText(fullText, successMsg) {
+  let ta = null;
   try {
-    const ta = document.createElement("textarea");
+    ta = document.createElement("textarea");
     ta.value = fullText;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
     ta.style.left = "-9999px";
     document.body.appendChild(ta);
     ta.select();
-    document.execCommand("copy");
+    ta.setSelectionRange(0, fullText.length);
+    const ok = document.execCommand("copy");
     document.body.removeChild(ta);
-    showToast(successMsg);
+    ta = null;
+    if (ok) {
+      showToast(successMsg);
+    } else {
+      showToast("Mantén presionado el texto para copiar");
+    }
   } catch (e) {
+    if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
     showToast("Mantén presionado el texto para copiar");
   }
 }
@@ -1286,6 +1295,8 @@ const BIBLE_DB_NAME = "plan_biblico_biblia_db";
 const BIBLE_STORE = "bibles";
 let loadedBible = null; // { versionName, books: Array(66) of Array(chapters) of Array(verses), countBooks, countChapters, countVerses, source }
 
+let storagePersistStatus = null; // true | false | null
+
 function openBibleDB() {
   return new Promise((resolve, reject) => {
     if (!window.indexedDB) return reject(new Error("Sin IndexedDB"));
@@ -1294,39 +1305,96 @@ function openBibleDB() {
       const db = req.result;
       if (!db.objectStoreNames.contains(BIBLE_STORE)) db.createObjectStore(BIBLE_STORE);
     };
+    req.onblocked = () => reject(new Error("Base de datos bloqueada por otra pestaña"));
     req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
+    req.onerror = () => reject(req.error || new Error("No se pudo abrir IndexedDB"));
   });
 }
 
 async function saveBibleToDB(bibleObj) {
   const db = await openBibleDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(BIBLE_STORE, "readwrite");
-    tx.objectStore(BIBLE_STORE).put(bibleObj, "current");
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
+    let settled = false;
+    const finish = (err) => {
+      if (settled) return;
+      settled = true;
+      try { db.close(); } catch (e) {}
+      if (err) reject(err); else resolve();
+    };
+    try {
+      const tx = db.transaction(BIBLE_STORE, "readwrite");
+      tx.objectStore(BIBLE_STORE).put(bibleObj, "current");
+      tx.oncomplete = () => finish(null);
+      tx.onerror = () => finish(tx.error || new Error("Error guardando Biblia local"));
+      tx.onabort = () => finish(tx.error || new Error("Guardado local cancelado"));
+    } catch (e) {
+      finish(e);
+    }
   });
 }
 
 async function loadBibleFromDB() {
   const db = await openBibleDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(BIBLE_STORE, "readonly");
-    const req = tx.objectStore(BIBLE_STORE).get("current");
-    req.onsuccess = () => resolve(req.result || null);
-    req.onerror = () => reject(req.error);
+    let result = null;
+    let settled = false;
+    const finish = (err) => {
+      if (settled) return;
+      settled = true;
+      try { db.close(); } catch (e) {}
+      if (err) reject(err); else resolve(result);
+    };
+    try {
+      const tx = db.transaction(BIBLE_STORE, "readonly");
+      const req = tx.objectStore(BIBLE_STORE).get("current");
+      req.onsuccess = () => { result = req.result || null; };
+      req.onerror = () => finish(req.error || new Error("Error leyendo Biblia local"));
+      tx.oncomplete = () => finish(null);
+      tx.onerror = () => finish(tx.error || new Error("Error de lectura local"));
+      tx.onabort = () => finish(tx.error || new Error("Lectura local cancelada"));
+    } catch (e) {
+      finish(e);
+    }
   });
 }
 
 async function clearBibleFromDB() {
   const db = await openBibleDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(BIBLE_STORE, "readwrite");
-    tx.objectStore(BIBLE_STORE).delete("current");
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
+    let settled = false;
+    const finish = (err) => {
+      if (settled) return;
+      settled = true;
+      try { db.close(); } catch (e) {}
+      if (err) reject(err); else resolve();
+    };
+    try {
+      const tx = db.transaction(BIBLE_STORE, "readwrite");
+      tx.objectStore(BIBLE_STORE).delete("current");
+      tx.oncomplete = () => finish(null);
+      tx.onerror = () => finish(tx.error || new Error("Error eliminando Biblia local"));
+      tx.onabort = () => finish(tx.error || new Error("Eliminación local cancelada"));
+    } catch (e) {
+      finish(e);
+    }
   });
+}
+
+async function requestPersistentStorage() {
+  try {
+    if (navigator.storage && typeof navigator.storage.persisted === "function") {
+      const already = await navigator.storage.persisted();
+      if (already) {
+        storagePersistStatus = true;
+        renderOfflineDiag();
+        return;
+      }
+      if (typeof navigator.storage.persist === "function") {
+        storagePersistStatus = await navigator.storage.persist();
+        renderOfflineDiag();
+      }
+    }
+  } catch (e) {}
 }
 
 // Convert any common Spanish Bible JSON format into normalized 66-book structure
@@ -1474,11 +1542,11 @@ async function initBible() {
   // Try loading ./biblia.json from the same folder/GitHub Pages repo (only over http/https)
   if (location.protocol === "http:" || location.protocol === "https:") {
     try {
-      const res = await fetch("./biblia.json", { cache: "no-store" });
+      const res = await fetch("./biblia.json", { cache: "no-cache" });
       if (res.ok) {
         const text = await res.text();
         loadedBible = normalizeBibleJSON(text, "Biblia Offline (biblia.json)");
-        loadedBible.source = "repositorio web (biblia.json)";
+        loadedBible.source = "copia local / repositorio (biblia.json)";
       }
     } catch (e) {}
   }
@@ -1507,6 +1575,7 @@ function renderBibleStatus() {
     if (homeHint) homeHint.innerHTML = `Carga <b>biblia.json</b> 1 vez para leer aquí`;
   }
   if (typeof renderDailyVerse === "function") renderDailyVerse();
+  if (typeof renderOfflineDiag === "function") renderOfflineDiag();
 }
 
 function readFileTextCompat(file) {
@@ -1564,31 +1633,80 @@ let readerPrefs = {
   onlineVersion: "RVR1960"
 };
 
+function isPlainObject(v) {
+  return Boolean(v && typeof v === "object" && !Array.isArray(v));
+}
+
+function getLocalDateStr(d) {
+  const dt = d instanceof Date ? d : new Date();
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, "0");
+  const day = String(dt.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function safeWriteStorage(key, obj) {
+  try {
+    localStorage.setItem(key, JSON.stringify(obj));
+    return true;
+  } catch (e) {
+    showToast("⚠️ No se pudo guardar (espacio lleno o modo privado)");
+    return false;
+  }
+}
+
 try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if (saved) state = Object.assign(state, saved);
+  const rawSaved = localStorage.getItem(STORAGE_KEY);
+  const saved = rawSaved ? JSON.parse(rawSaved) : null;
+  if (isPlainObject(saved)) {
+    state = Object.assign({}, state, saved);
+    if (!isPlainObject(state.progress)) state.progress = {};
+    if (!isPlainObject(state.reflections)) state.reflections = {};
+    if (typeof state.notes !== "string") state.notes = String(state.notes || "");
+  }
 } catch (e) {}
 
 try {
-  const savedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY));
-  if (savedPrefs) readerPrefs = Object.assign(readerPrefs, savedPrefs);
+  const rawPrefs = localStorage.getItem(PREFS_KEY);
+  const savedPrefs = rawPrefs ? JSON.parse(rawPrefs) : null;
+  if (isPlainObject(savedPrefs)) {
+    readerPrefs = Object.assign({}, readerPrefs, savedPrefs);
+    const fs = Number(readerPrefs.fontSize);
+    readerPrefs.fontSize = Number.isFinite(fs) ? Math.min(27, Math.max(13, fs)) : 17;
+    if (!["sepia", "light", "dark"].includes(readerPrefs.theme)) readerPrefs.theme = "sepia";
+    if (typeof readerPrefs.onlineVersion !== "string" || !readerPrefs.onlineVersion.trim()) {
+      readerPrefs.onlineVersion = "RVR1960";
+    }
+  }
 } catch (e) {}
 
 function saveState(msg) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  if (msg) showToast(msg);
+  const ok = safeWriteStorage(STORAGE_KEY, state);
+  if (ok && msg) showToast(msg);
+  return ok;
 }
 
 function savePrefs() {
-  localStorage.setItem(PREFS_KEY, JSON.stringify(readerPrefs));
+  return safeWriteStorage(PREFS_KEY, readerPrefs);
 }
 
 function showToast(txt) {
   const t = document.getElementById("toast");
+  if (!t) return;
   t.textContent = txt;
   t.classList.add("show");
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function renderOfflineDiag() {
+  const el = document.getElementById("offlineDiagLine");
+  if (!el) return;
+  const onlineTxt = navigator.onLine ? "🟢 En línea" : "📴 Modo sin internet";
+  const swActive = ("serviceWorker" in navigator && Boolean(navigator.serviceWorker.controller));
+  const swTxt = swActive ? "Caché offline activa (v7)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
+  const persistTxt = storagePersistStatus === true ? "Almacenamiento protegido" : "Guardado local activo";
+  el.innerHTML = `<span>${onlineTxt} · ${swTxt}</span><span>${persistTxt}</span>`;
 }
 
 function getStatus(day) {
@@ -1596,11 +1714,13 @@ function getStatus(day) {
 }
 
 function setStatus(day, status) {
-  const today = new Date().toISOString().slice(0, 10);
-  state.progress[day] = {
-    status,
-    date: status === "Leído" ? (state.progress[day]?.date || today) : (state.progress[day]?.date || "")
-  };
+  const today = getLocalDateStr();
+  const prev = isPlainObject(state.progress[day]) ? state.progress[day] : {};
+  let nextDate = "";
+  if (status === "Leído") {
+    nextDate = prev.date || today;
+  }
+  state.progress[day] = Object.assign({}, prev, { status, date: nextDate });
   saveState(`Día ${day}: ${status}`);
   renderAll();
   if (readerState.isOpen && readerState.day === day) updateReaderFooter();
@@ -2123,7 +2243,7 @@ function renderPlanList() {
     const [day, lect, test, caps, eraIdx, obs] = item;
     const st = getStatus(day);
     const cls = st === "Leído" ? "done" : (st === "En progreso" ? "prog" : "pend");
-    const dt = state.progress[day]?.date ? ` · ✔ ${state.progress[day].date}` : "";
+    const dt = (st === "Leído" && state.progress[day]?.date) ? ` · ✔ ${state.progress[day].date}` : "";
     return `
       <div class="day-item ${cls}">
         <div class="day-top">
@@ -2355,26 +2475,49 @@ document.getElementById("chronoClearBibleBtn").addEventListener("click", async (
   } catch (e) {}
 });
 
+function csvCell(val) {
+  const s = String(val === null || val === undefined ? "" : val);
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function triggerBlobDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    if (a.parentNode) a.parentNode.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 1500);
+}
+
 // Exports
 document.getElementById("exportCsvBtn").addEventListener("click", () => {
-  const rows = [["Dia","Lectura","Testamento","Capitulos","Estado","Fecha","Periodo"]];
+  const rows = [["Dia","Lectura","Testamento","Capitulos","Estado","Fecha","Periodo"].map(csvCell)];
   PLAN_DATA.forEach(item => {
     const [day, lect, test, caps, eraIdx] = item;
-    rows.push([day, `"${lect}"`, test===0?"Antiguo Testamento":"Nuevo Testamento", caps, getStatus(day), state.progress[day]?.date||"", `"${ERAS[eraIdx]}"`]);
+    rows.push([
+      day,
+      lect,
+      test === 0 ? "Antiguo Testamento" : "Nuevo Testamento",
+      caps,
+      getStatus(day),
+      (getStatus(day) === "Leído" && state.progress[day]?.date) ? state.progress[day].date : "",
+      ERAS[eraIdx]
+    ].map(csvCell));
   });
   const blob = new Blob(["\uFEFF" + rows.map(r => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "Mi_Plan_Biblico_365_Progreso.csv";
-  a.click();
+  triggerBlobDownload(blob, "Mi_Plan_Biblico_365_Progreso.csv");
+  showToast("📥 CSV exportado");
 });
 
 document.getElementById("exportJsonBtn").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "Respaldo_Plan_Biblico_365.json";
-  a.click();
+  triggerBlobDownload(blob, `Respaldo_Plan_Biblico_365_${getLocalDateStr()}.json`);
+  showToast("💾 Respaldo JSON descargado");
 });
 
 // Daily verse controls
@@ -2419,12 +2562,26 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
+window.addEventListener("online", renderOfflineDiag);
+window.addEventListener("offline", renderOfflineDiag);
+window.addEventListener("pagehide", () => {
+  safeWriteStorage(STORAGE_KEY, state);
+});
+
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", renderOfflineDiag);
+  navigator.serviceWorker.register("sw.js").then(reg => {
+    if (reg && typeof reg.update === "function" && navigator.onLine) {
+      reg.update().catch(() => {});
+    }
+    renderOfflineDiag();
+  }).catch(() => renderOfflineDiag());
 }
 
 loadReflectionForm(1);
 renderAll();
+renderOfflineDiag();
+requestPersistentStorage();
 initBible();
 </script>
 </body>
