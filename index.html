@@ -3240,6 +3240,79 @@
     border-top-color: rgba(201,151,44,0.5);
   }
 
+
+  /* ============ ETAPA 9: RESUMEN SEMANAL, GRÁFICO 7 DÍAS Y ORAR DESDE LECTOR v15 ============ */
+  .weekly-stats-card .ws-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .ws-chart {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    align-items: end;
+    height: 86px;
+    padding: 8px 6px 4px;
+    background: var(--cream);
+    border: 1px solid rgba(201,151,44,0.38);
+    border-radius: 12px;
+  }
+  .ws-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 4px;
+  }
+  .ws-bar-wrap {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .ws-bar {
+    width: 68%;
+    min-height: 4px;
+    border-radius: 6px 6px 3px 3px;
+    background: rgba(22,54,92,0.16);
+    transition: height 0.28s ease;
+  }
+  .ws-bar.has-val {
+    background: linear-gradient(180deg, var(--gold), var(--navy));
+  }
+  .ws-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    line-height: 1;
+  }
+  .ws-cnt {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  body.app-dark .ws-chart {
+    background: #141B26;
+    border-color: rgba(201,151,44,0.35);
+  }
+  body.app-dark .ws-bar {
+    background: rgba(255,255,255,0.12);
+  }
+  body.app-dark .ws-bar.has-val {
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+  }
+  body.app-dark .ws-lbl {
+    color: #AAB7C4;
+  }
+  body.app-dark .ws-cnt {
+    color: var(--gold-light);
+  }
+
 </style>
 </head>
 <body>
@@ -3400,6 +3473,31 @@
       <div class="cal-grid" id="calGrid"></div>
       <div class="cal-detail" id="calDetail"></div>
       <button type="button" class="milestones-chip" id="homeMilestonesChip"><span>🏆 0 / 12 hitos de lectura</span><span>Ver ›</span></button>
+    </section>
+
+    <section class="card weekly-stats-card" id="weeklyStatsCard">
+      <div class="section-title" style="margin-bottom:8px;">
+        <span>📈 Resumen de los últimos 7 días</span>
+        <span id="wsPeriodLbl" style="font-size:10.5px; color:var(--text-muted); font-family:sans-serif;">Última semana</span>
+      </div>
+      <div class="ws-kpis">
+        <div class="kpi-box" style="text-align:center; padding:7px 4px;">
+          <div class="k-title">Lecturas</div>
+          <div class="k-val" id="wsReads7" style="color:var(--green);">0</div>
+          <div class="k-sub">en 7 días</div>
+        </div>
+        <div class="kpi-box" style="text-align:center; padding:7px 4px;">
+          <div class="k-title">Reflexiones</div>
+          <div class="k-val" id="wsRefls7" style="color:var(--blue-accent);">0</div>
+          <div class="k-sub">registradas</div>
+        </div>
+        <div class="kpi-box" style="text-align:center; padding:7px 4px;">
+          <div class="k-title">Oraciones</div>
+          <div class="k-val" id="wsPrayers7" style="color:var(--gold);">0</div>
+          <div class="k-sub">activas/total</div>
+        </div>
+      </div>
+      <div class="ws-chart" id="wsChart" aria-label="Gráfico de lecturas de los últimos 7 días"></div>
     </section>
 
     <section class="card card-cream">
@@ -3774,7 +3872,7 @@
       <div class="pwa-steps-box" id="pwaStepsBox" style="margin-top:8px;"></div>
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding-top:9px; border-top:1px dashed rgba(201,151,44,0.45); flex-wrap:wrap;">
         <button type="button" class="btn-outline" id="pwaCheckUpdateBtn" style="font-size:12px; padding:7px 11px;">🔄 Buscar actualización</button>
-        <span id="pwaUpdateMsg" style="font-size:11px; color:var(--text-muted); flex:1; text-align:right; min-width:140px;">Versión de caché: v14</span>
+        <span id="pwaUpdateMsg" style="font-size:11px; color:var(--text-muted); flex:1; text-align:right; min-width:140px;">Versión de caché: v15</span>
       </div>
     </section>
   </main>
@@ -3921,6 +4019,7 @@
         <button type="button" class="rctrl-btn rva-btn" id="copySeparateBtn" style="display:none;" title="Copiar cada versículo con su propia cita">📑 Separado</button>
         <button type="button" class="rctrl-btn rva-btn" id="toggleFavBtn" title="Agregar o quitar de favoritos">☆ Favorito</button>
         <button type="button" class="rctrl-btn rva-btn" id="verseNoteBtn" title="Agregar o editar nota personal">📝 Nota</button>
+        <button type="button" class="rctrl-btn rva-btn" id="rvaPrayBtn" title="Crear petición de oración con este versículo">🙏 Orar</button>
         <button type="button" class="rctrl-btn rva-btn" id="shareCardVerseBtn" title="Crear tarjeta bíblica en imagen">🖼️ Imagen</button>
         <button type="button" class="rctrl-btn rva-btn rva-btn-gold" id="favVerseBtn" title="Guardar cita en la reflexión del día">✍️ Cita</button>
       </div>
@@ -5130,7 +5229,7 @@ function renderOfflineDiag() {
   if (!el) return;
   const onlineTxt = navigator.onLine ? "🟢 En línea" : "📴 Modo sin internet";
   const swActive = ("serviceWorker" in navigator && Boolean(navigator.serviceWorker.controller));
-  const swTxt = swActive ? "Caché offline activa (v14)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
+  const swTxt = swActive ? "Caché offline activa (v15)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
   const persistTxt = storagePersistStatus === true ? "Almacenamiento protegido" : "Guardado local activo";
   el.innerHTML = `<span>${onlineTxt} · ${swTxt}</span><span>${persistTxt}</span>`;
 }
@@ -6935,6 +7034,7 @@ function renderAll() {
   if (typeof renderPrayerJournal === "function") renderPrayerJournal();
   if (typeof renderBackupSoftBanner === "function") renderBackupSoftBanner();
   if (typeof applyAppTheme === "function") applyAppTheme();
+  if (typeof renderWeeklyStats === "function") renderWeeklyStats();
 }
 
 
@@ -9545,7 +9645,7 @@ async function checkForAppUpdate() {
     return;
   }
   if (!navigator.onLine) {
-    if (msgEl) msgEl.textContent = "Sin internet · Usando caché v14";
+    if (msgEl) msgEl.textContent = "Sin internet · Usando caché v15";
     showToast("Conéctate a internet para buscar actualizaciones");
     return;
   }
@@ -9579,7 +9679,7 @@ async function checkForAppUpdate() {
       });
       return;
     }
-    if (msgEl) msgEl.textContent = "Estás al día (caché v14)";
+    if (msgEl) msgEl.textContent = "Estás al día (caché v15)";
     showToast("✅ Ya tienes la versión más reciente");
   } catch (err) {
     if (msgEl) msgEl.textContent = "No se pudo comprobar ahora";
@@ -10269,6 +10369,7 @@ function renderPrayerJournal() {
           ${isAns
             ? `<button type="button" class="prayer-act-btn" onclick="reopenPrayer('${escapeHtml(p.id)}')">↺ Reactivar</button>`
             : `<button type="button" class="prayer-act-btn ans-btn" onclick="openPrayerAnswerModal('${escapeHtml(p.id)}')">✓ Respondida</button>`}
+          <button type="button" class="prayer-act-btn" onclick="copyPrayer('${escapeHtml(p.id)}')">📋 Copiar</button>
           <button type="button" class="prayer-act-btn" onclick="editPrayer('${escapeHtml(p.id)}')">✏️ Editar</button>
           <button type="button" class="prayer-act-btn del-btn" onclick="deletePrayer('${escapeHtml(p.id)}')">🗑️</button>
         </div>
@@ -10474,6 +10575,92 @@ document.getElementById("backupSoftDismissBtn").addEventListener("click", () => 
 });
 const rstPrChkEl = document.getElementById("rstPrayersChk");
 if (rstPrChkEl) rstPrChkEl.addEventListener("change", syncResetApplyBtn);
+
+
+// ---------- ETAPA 9: RESUMEN SEMANAL 7 DÍAS, ORAR DESDE LECTOR Y COPIAR ORACIÓN ----------
+function renderWeeklyStats() {
+  const chart = document.getElementById("wsChart");
+  if (!chart) return;
+  const dayNames = ["D", "L", "M", "X", "J", "V", "S"];
+  const todayStr = getLocalDateStr();
+  const baseDate = parseLocalDateStr(todayStr) || new Date();
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() - i);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    days.push({ dateStr: `${y}-${m}-${dd}`, lbl: dayNames[d.getDay()], count: 0 });
+  }
+  const byDate = {};
+  days.forEach(x => { byDate[x.dateStr] = x; });
+
+  let reads7 = 0;
+  Object.values(state.progress || {}).forEach(p => {
+    if (p && p.status === "Leído" && p.completedAt && byDate[p.completedAt]) {
+      byDate[p.completedAt].count += 1;
+      reads7 += 1;
+    }
+  });
+  let refls7 = 0;
+  Object.values(state.reflections || {}).forEach(r => {
+    if (r && r.date && byDate[r.date]) refls7 += 1;
+  });
+  const totalRefls = Object.keys(state.reflections || {}).length;
+  const totalPrayers = Object.keys(state.prayers || {}).length;
+
+  const rEl = document.getElementById("wsReads7");
+  const rfEl = document.getElementById("wsRefls7");
+  const prEl = document.getElementById("wsPrayers7");
+  if (rEl) rEl.textContent = String(reads7);
+  if (rfEl) rfEl.textContent = String(refls7 || totalRefls);
+  if (prEl) prEl.textContent = String(totalPrayers);
+
+  const maxCnt = Math.max(1, ...days.map(x => x.count));
+  chart.innerHTML = days.map(x => {
+    const h = x.count > 0 ? Math.max(18, Math.round((x.count / maxCnt) * 100)) : 6;
+    return `<div class="ws-col" title="${x.dateStr}: ${x.count} lecturas">
+      <div class="ws-cnt">${x.count > 0 ? x.count : ""}</div>
+      <div class="ws-bar-wrap"><div class="ws-bar${x.count > 0 ? " has-val" : ""}" style="height:${h}%"></div></div>
+      <div class="ws-lbl">${x.lbl}</div>
+    </div>`;
+  }).join("");
+}
+
+window.copyPrayer = function(id) {
+  const p = state.prayers && state.prayers[id];
+  if (!p) return;
+  const lines = [
+    `🙏 ${p.title} (${p.category})`,
+    p.ref ? `📖 ${p.ref}` : "",
+    p.body ? p.body : "",
+    p.status === "answered" ? `✓ Respondida${p.answeredAt ? " (" + p.answeredAt + ")" : ""}${p.testimony ? "\n🙌 Testimonio: " + p.testimony : ""}` : ""
+  ].filter(Boolean);
+  copyText(lines.join("\n"), "📋 Oración copiada");
+};
+
+const rvaPrayBtn = document.getElementById("rvaPrayBtn");
+if (rvaPrayBtn) {
+  rvaPrayBtn.addEventListener("click", () => {
+    const sel = (typeof getSelectedVersePayload === "function") ? getSelectedVersePayload() : null;
+    if (!sel || !sel.ref) {
+      showToast("Selecciona un versículo primero");
+      return;
+    }
+    if (typeof closeReader === "function") closeReader();
+    switchTab("refl");
+    setReflSubTab("prayer");
+    resetPrayerForm();
+    const titleEl = document.getElementById("prayerTitleInput");
+    const refEl = document.getElementById("prayerRefInput");
+    const bodyEl = document.getElementById("prayerBodyInput");
+    if (titleEl) titleEl.value = `Oración sobre ${sel.ref}`.slice(0, 120);
+    if (refEl) refEl.value = sel.ref.slice(0, 80);
+    if (bodyEl) bodyEl.value = sel.text ? `“${sel.text}”\n\nSeñor, ` : "";
+    setTimeout(() => { if (bodyEl) bodyEl.focus(); }, 180);
+    showToast("🙏 Versículo cargado en tu Diario de Oración");
+  });
+}
 
 loadReflectionForm(1);
 renderAll();
