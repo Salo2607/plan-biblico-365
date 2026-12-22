@@ -1,5 +1,6 @@
-const CACHE_NAME = 'plan-biblico-365-v18';
+const CACHE_NAME = 'plan-biblico-365-v19';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const OPTIONAL_DATA = ['./biblia.json', './estudios.json'];
 
 function fetchWithTimeout(request, timeoutMs) {
   if (typeof AbortController === 'undefined') {
@@ -27,8 +28,8 @@ self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE_NAME).then(async cache => {
       await precacheResilient(cache, APP_SHELL);
-      // Optional non-blocking precache of local biblia.json for instant offline reading
-      await precacheResilient(cache, ['./biblia.json']);
+      // Optional non-blocking precache of local data files for instant offline reading
+      await precacheResilient(cache, OPTIONAL_DATA);
     })
   );
 });
@@ -55,9 +56,10 @@ self.addEventListener('fetch', e => {
   const isLocal = url.origin === self.location.origin;
   const isAppShell = isLocal && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html'));
   const isBibleJson = isLocal && url.pathname.endsWith('/biblia.json');
+  const isEstudiosJson = isLocal && url.pathname.endsWith('/estudios.json');
 
-  if (isAppShell || isBibleJson) {
-    const timeoutMs = isBibleJson ? 8000 : 4000;
+  if (isAppShell || isBibleJson || isEstudiosJson) {
+    const timeoutMs = (isBibleJson || isEstudiosJson) ? 8000 : 4000;
     e.respondWith(
       fetchWithTimeout(e.request, timeoutMs)
         .then(res => {
