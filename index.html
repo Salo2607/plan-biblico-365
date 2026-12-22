@@ -3313,6 +3313,58 @@
     color: var(--gold-light);
   }
 
+
+  /* ============ ETAPA 10: MODO ENFOQUE, ATENCIÓN SIN DISTRACCIONES Y EXPORTACIÓN .TXT v16 ============ */
+  .reader-panel.focus-mode .reader-header,
+  .reader-panel.focus-mode .reader-chap-pills,
+  .reader-panel.focus-mode .reader-tts-bar,
+  .reader-panel.focus-mode .reader-style-bar,
+  .reader-panel.focus-mode .reader-footer {
+    display: none !important;
+  }
+  .reader-panel.focus-mode .reader-body {
+    padding-top: calc(18px + env(safe-area-inset-top));
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .reader-focus-exit-btn {
+    position: fixed;
+    top: calc(12px + env(safe-area-inset-top));
+    right: 12px;
+    z-index: 250;
+    display: none;
+    background: rgba(15, 39, 68, 0.88);
+    color: var(--gold-light);
+    border: 1.5px solid var(--gold);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  }
+  .reader-panel.focus-mode .reader-focus-exit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .export-txt-btn {
+    background: linear-gradient(135deg, #16365C, #0F2744);
+    color: var(--gold-light);
+    border: 1.5px solid var(--gold);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .export-txt-btn:active { transform: scale(0.99); }
+
 </style>
 </head>
 <body>
@@ -3823,6 +3875,7 @@
         <span id="lastBackupLbl">Último respaldo: aún no registrado</span>
         <span id="storageSizeLbl"></span>
       </div>
+      <button type="button" class="export-txt-btn" id="exportDiaryTxtBtn">📄 Exportar Reflexiones y Oraciones (.txt)</button>
       <button type="button" class="btn-danger-outline" id="openResetModalBtn">🗑️ Reiniciar progreso del plan…</button>
     </section>
 
@@ -3872,7 +3925,7 @@
       <div class="pwa-steps-box" id="pwaStepsBox" style="margin-top:8px;"></div>
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding-top:9px; border-top:1px dashed rgba(201,151,44,0.45); flex-wrap:wrap;">
         <button type="button" class="btn-outline" id="pwaCheckUpdateBtn" style="font-size:12px; padding:7px 11px;">🔄 Buscar actualización</button>
-        <span id="pwaUpdateMsg" style="font-size:11px; color:var(--text-muted); flex:1; text-align:right; min-width:140px;">Versión de caché: v15</span>
+        <span id="pwaUpdateMsg" style="font-size:11px; color:var(--text-muted); flex:1; text-align:right; min-width:140px;">Versión de caché: v16</span>
       </div>
     </section>
   </main>
@@ -3921,6 +3974,7 @@
 <!-- INTEGRATED BIBLE READER OVERLAY -->
 <div class="reader-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-label="Lector Bíblico">
   <div class="reader-panel" id="readerPanel">
+    <button type="button" class="reader-focus-exit-btn" id="readerFocusExitBtn" title="Salir del modo enfoque">✕ Salir enfoque</button>
     <div class="reader-header">
       <div class="reader-top-row">
         <button class="reader-back-btn" id="readerCloseBtn">← Volver</button>
@@ -3935,6 +3989,7 @@
           <button class="rctrl-btn" id="fontIncBtn" title="Aumentar letra">A+</button>
           <button class="rctrl-btn" id="themeCycleBtn" title="Cambiar fondo">Sepia</button>
           <button type="button" class="rctrl-btn" id="readerStyleToggleBtn" title="Tipografía, interlineado y formato">Aa</button>
+          <button type="button" class="reader-fav-jump" id="readerFocusBtn" title="Modo enfoque sin distracciones">⛶</button>
           <button type="button" class="reader-fav-jump" id="readerTtsToggleBtn" title="Escuchar lectura en voz alta (offline)">🔊</button>
           <button type="button" class="reader-fav-jump" id="readerOpenGuideBtn" title="Guía del libro actual">📘</button>
           <button type="button" class="reader-fav-jump" id="readerOpenExplorerBtn" title="Buscar o ir a cualquier libro y capítulo">🔎</button>
@@ -5229,7 +5284,7 @@ function renderOfflineDiag() {
   if (!el) return;
   const onlineTxt = navigator.onLine ? "🟢 En línea" : "📴 Modo sin internet";
   const swActive = ("serviceWorker" in navigator && Boolean(navigator.serviceWorker.controller));
-  const swTxt = swActive ? "Caché offline activa (v15)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
+  const swTxt = swActive ? "Caché offline activa (v16)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
   const persistTxt = storagePersistStatus === true ? "Almacenamiento protegido" : "Guardado local activo";
   el.innerHTML = `<span>${onlineTxt} · ${swTxt}</span><span>${persistTxt}</span>`;
 }
@@ -9645,7 +9700,7 @@ async function checkForAppUpdate() {
     return;
   }
   if (!navigator.onLine) {
-    if (msgEl) msgEl.textContent = "Sin internet · Usando caché v15";
+    if (msgEl) msgEl.textContent = "Sin internet · Usando caché v16";
     showToast("Conéctate a internet para buscar actualizaciones");
     return;
   }
@@ -9679,7 +9734,7 @@ async function checkForAppUpdate() {
       });
       return;
     }
-    if (msgEl) msgEl.textContent = "Estás al día (caché v15)";
+    if (msgEl) msgEl.textContent = "Estás al día (caché v16)";
     showToast("✅ Ya tienes la versión más reciente");
   } catch (err) {
     if (msgEl) msgEl.textContent = "No se pudo comprobar ahora";
@@ -10659,6 +10714,84 @@ if (rvaPrayBtn) {
     if (bodyEl) bodyEl.value = sel.text ? `“${sel.text}”\n\nSeñor, ` : "";
     setTimeout(() => { if (bodyEl) bodyEl.focus(); }, 180);
     showToast("🙏 Versículo cargado en tu Diario de Oración");
+  });
+}
+
+
+// ---------- ETAPA 10: MODO ENFOQUE EN LECTOR Y EXPORTAR DIARIO .TXT ----------
+function toggleReaderFocusMode(forceState) {
+  const panel = document.getElementById("readerPanel");
+  if (!panel) return;
+  const next = typeof forceState === "boolean" ? forceState : !panel.classList.contains("focus-mode");
+  panel.classList.toggle("focus-mode", next);
+  if (next) showToast("⛶ Modo enfoque activado (toca 'Salir enfoque' para volver)");
+}
+
+const readerFocusBtn = document.getElementById("readerFocusBtn");
+const readerFocusExitBtn = document.getElementById("readerFocusExitBtn");
+if (readerFocusBtn) readerFocusBtn.addEventListener("click", () => toggleReaderFocusMode(true));
+if (readerFocusExitBtn) readerFocusExitBtn.addEventListener("click", () => toggleReaderFocusMode(false));
+
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape") {
+    const panel = document.getElementById("readerPanel");
+    if (panel && panel.classList.contains("focus-mode")) {
+      ev.stopPropagation();
+      toggleReaderFocusMode(false);
+    }
+  }
+});
+
+const exportDiaryTxtBtn = document.getElementById("exportDiaryTxtBtn");
+if (exportDiaryTxtBtn) {
+  exportDiaryTxtBtn.addEventListener("click", () => {
+    const lines = [
+      "MI PLAN BÍBLICO 365 — DIARIO DE REFLEXIONES Y ORACIONES",
+      "Exportado: " + getLocalDateStr(),
+      "=".repeat(56),
+      ""
+    ];
+    const reflKeys = Object.keys(state.reflections || {}).sort((a, b) => Number(a) - Number(b));
+    lines.push(`REFLEXIONES (${reflKeys.length})`);
+    lines.push("-".repeat(56));
+    if (!reflKeys.length) {
+      lines.push("Sin reflexiones guardadas aún.");
+    } else {
+      reflKeys.forEach(k => {
+        const r = state.reflections[k];
+        if (!r) return;
+        lines.push(`Día ${k}${r.date ? " · " + r.date : ""}`);
+        if (r.verse) lines.push(`Versículo: ${r.verse}`);
+        if (r.learned) lines.push(`Aprendizaje: ${r.learned}`);
+        if (r.apply) lines.push(`Aplicación: ${r.apply}`);
+        lines.push("");
+      });
+    }
+    const prList = Object.values(state.prayers || {}).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+    lines.push("");
+    lines.push(`ORACIONES (${prList.length})`);
+    lines.push("-".repeat(56));
+    if (!prList.length) {
+      lines.push("Sin peticiones de oración guardadas aún.");
+    } else {
+      prList.forEach(p => {
+        lines.push(`[${p.status === "answered" ? "RESPONDIDA" : "ACTIVA"}] ${p.title} (${p.category || "General"})`);
+        if (p.ref) lines.push(`Cita: ${p.ref}`);
+        if (p.body) lines.push(`Oración: ${p.body}`);
+        if (p.testimony) lines.push(`Testimonio: ${p.testimony}`);
+        lines.push("");
+      });
+    }
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `plan-biblico-diario-${getLocalDateStr()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+    showToast("📄 Diario exportado en .txt");
   });
 }
 
