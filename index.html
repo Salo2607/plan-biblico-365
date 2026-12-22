@@ -2652,6 +2652,221 @@
   }
   .pwa-steps-box li { margin-bottom: 4px; }
 
+  /* ---------- ETAPA 7: AUDIO TTS, HOME MINI-PLANS & MILESTONES ---------- */
+  .verse-line.tts-active {
+    background: rgba(201, 151, 44, 0.24) !important;
+    border-left: 4px solid var(--gold) !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 151, 44, 0.5);
+  }
+  .reader-panel.theme-dark .verse-line.tts-active {
+    background: rgba(247, 227, 175, 0.17) !important;
+    border-left-color: var(--gold-light) !important;
+    box-shadow: inset 0 0 0 1px rgba(247, 227, 175, 0.4);
+  }
+  .reader-fav-jump.tts-on {
+    background: rgba(201, 151, 44, 0.42);
+    border-color: var(--gold-light);
+    color: #FFFFFF;
+  }
+  .reader-tts-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 11px;
+    background: #EFE5CC;
+    color: var(--navy-dark);
+    border-bottom: 1.5px solid rgba(201, 151, 44, 0.55);
+    flex-shrink: 0;
+  }
+  .reader-panel.theme-light .reader-tts-bar {
+    background: #F2F4F7;
+    color: #1C2833;
+  }
+  .reader-panel.theme-dark .reader-tts-bar {
+    background: #1B2432;
+    color: #EAECEE;
+    border-bottom-color: rgba(247, 227, 175, 0.3);
+  }
+  .tts-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+  .tts-btn {
+    border: 1.2px solid rgba(201, 151, 44, 0.7);
+    background: var(--white);
+    color: var(--navy-dark);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .tts-btn-play {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    color: var(--gold-light);
+    border-color: var(--gold);
+    padding: 5px 11px;
+  }
+  .reader-panel.theme-dark .tts-btn {
+    background: #121821;
+    color: var(--gold-light);
+    border-color: rgba(247, 227, 175, 0.45);
+  }
+  .reader-panel.theme-dark .tts-btn-play {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border-color: var(--gold-light);
+  }
+  .tts-status {
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.9;
+    padding-left: 3px;
+  }
+  .tts-select {
+    border: 1px solid rgba(201, 151, 44, 0.6);
+    background: var(--white);
+    color: var(--navy-dark);
+    border-radius: 8px;
+    padding: 4px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: inherit;
+  }
+  .reader-panel.theme-dark .tts-select {
+    background: #121821;
+    color: #EAECEE;
+    border-color: rgba(247, 227, 175, 0.4);
+  }
+  .tts-voice-sel { flex: 1; min-width: 0; }
+  .tts-rate-sel { width: 66px; flex-shrink: 0; }
+
+  /* Home mini-plans summary card */
+  .home-mp-active {
+    background: var(--cream);
+    border: 1px solid rgba(201, 151, 44, 0.48);
+    border-radius: 11px;
+    padding: 9px 10px;
+    margin-bottom: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .home-mp-active-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy-dark);
+  }
+  .home-mp-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+
+  /* Milestones / Achievements */
+  .milestones-chip {
+    width: 100%;
+    margin-top: 9px;
+    border: 1.2px solid rgba(201, 151, 44, 0.65);
+    background: linear-gradient(135deg, #FEFBF0, #F7EBD0);
+    color: var(--navy-dark);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .milestones-chip:active { background: var(--gold-soft); }
+  .milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  @media (min-width: 680px) {
+    .milestones-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .ms-card {
+    background: #F6F7F8;
+    border: 1.2px solid #D5D8DC;
+    border-radius: 12px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    opacity: 0.78;
+  }
+  .ms-card.unlocked {
+    background: linear-gradient(135deg, #FEFBF0, #E9F7EF);
+    border-color: var(--gold);
+    box-shadow: 0 2px 8px rgba(201, 151, 44, 0.14);
+    opacity: 1;
+  }
+  .ms-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .ms-ico { font-size: 18px; line-height: 1; }
+  .ms-state {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: #EAECEE;
+    color: #566573;
+  }
+  .ms-card.unlocked .ms-state {
+    background: var(--green-bg);
+    color: var(--green-txt);
+  }
+  .ms-title {
+    font-family: Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    line-height: 1.2;
+  }
+  .ms-desc {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .ms-bar {
+    height: 5px;
+    background: #E2E6E8;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 2px;
+  }
+  .ms-bar > div {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-light), var(--gold));
+    border-radius: 999px;
+  }
+  .ms-card.unlocked .ms-bar > div {
+    background: linear-gradient(90deg, #2E7D32, #52BE80);
+  }
+
 </style>
 </head>
 <body>
@@ -2803,6 +3018,7 @@
       </div>
       <div class="cal-grid" id="calGrid"></div>
       <div class="cal-detail" id="calDetail"></div>
+      <button type="button" class="milestones-chip" id="homeMilestonesChip"><span>🏆 0 / 12 hitos de lectura</span><span>Ver ›</span></button>
     </section>
 
     <section class="card card-cream">
@@ -2880,6 +3096,27 @@
       </div>
       <button type="button" class="btn-outline" style="width:100%;" onclick="openCaminoFilter('all')">🧭 Ver y buscar en Mi Camino →</button>
     </section>
+    <section class="card" id="homeMiniPlansCard">
+      <div class="section-title">
+        <span>✨ Planes Cortos Temáticos</span>
+        <span class="mp-badge" id="homeMpPlansBadge">0 / 6 listos</span>
+      </div>
+      <div class="home-mp-stats">
+        <div class="kpi-box">
+          <div class="k-title">Lecturas</div>
+          <div class="k-val" style="color:var(--navy);" id="homeMpDaysCount">0</div>
+          <div class="k-sub">de 49 lecturas</div>
+        </div>
+        <div class="kpi-box">
+          <div class="k-title">Planes listos</div>
+          <div class="k-val" style="color:var(--green);" id="homeMpDoneCount">0</div>
+          <div class="k-sub">de 6 planes</div>
+        </div>
+      </div>
+      <div id="homeMpActiveBox"></div>
+      <button type="button" class="btn-outline" style="width:100%;" id="homeOpenMiniPlansBtn">✨ Explorar planes cortos →</button>
+    </section>
+
 
     <section class="card card-cream">
       <div class="section-title">
@@ -2986,6 +3223,17 @@
       <div class="section-title"><span>⏳ Avance por Período Histórico</span></div>
       <div id="erasContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
     </section>
+    <section class="card" id="milestonesCard">
+      <div class="section-title">
+        <span>🏆 Hitos y Logros</span>
+        <span id="milestonesCountLbl" style="font-size:11.5px; font-weight:700; color:var(--gold); font-family:sans-serif;">0 / 12</span>
+      </div>
+      <p id="milestonesSummaryLine" style="font-size:12px; color:var(--text-muted); margin:0 0 9px; line-height:1.4;">
+        Avanza en el Plan 365, tus reflexiones, guardados y planes cortos para desbloquear hitos.
+      </p>
+      <div class="milestones-grid" id="milestonesGrid"></div>
+    </section>
+
 
     <section class="card card-cream">
       <div class="section-title"><span>ℹ️ Nota Cronológica (RVR 1960)</span></div>
@@ -3037,6 +3285,7 @@
         <button type="button" class="btn-read" id="importJsonBtn" style="padding:9px 10px; font-size:12.5px;">📤 Restaurar JSON</button>
         <button type="button" class="btn-outline" id="exportCsvBtn">📥 Exportar CSV</button>
         <button type="button" class="btn-outline" id="exportStudyHtmlBtn">📄 Mi Estudio (HTML)</button>
+        <button type="button" class="btn-outline" id="exportMiniPlansCsvBtn" style="grid-column: 1 / -1;">📥 Exportar CSV — Planes cortos (6)</button>
       </div>
       <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
       <div class="backup-meta-line">
@@ -3077,7 +3326,7 @@
       <div class="pwa-steps-box" id="pwaStepsBox" style="margin-top:8px;"></div>
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding-top:9px; border-top:1px dashed rgba(201,151,44,0.45); flex-wrap:wrap;">
         <button type="button" class="btn-outline" id="pwaCheckUpdateBtn" style="font-size:12px; padding:7px 11px;">🔄 Buscar actualización</button>
-        <span id="pwaUpdateMsg" style="font-size:11px; color:var(--text-muted); flex:1; text-align:right; min-width:140px;">Versión de caché: v12</span>
+        <span id="pwaUpdateMsg" style="font-size:11px; color:var(--text-muted); flex:1; text-align:right; min-width:140px;">Versión de caché: v13</span>
       </div>
     </section>
   </main>
@@ -3139,6 +3388,7 @@
           <button class="rctrl-btn" id="fontDecBtn" title="Reducir letra">A−</button>
           <button class="rctrl-btn" id="fontIncBtn" title="Aumentar letra">A+</button>
           <button class="rctrl-btn" id="themeCycleBtn" title="Cambiar fondo">Sepia</button>
+          <button type="button" class="reader-fav-jump" id="readerTtsToggleBtn" title="Escuchar lectura en voz alta (offline)">🔊</button>
           <button type="button" class="reader-fav-jump" id="readerOpenGuideBtn" title="Guía del libro actual">📘</button>
           <button type="button" class="reader-fav-jump" id="readerOpenExplorerBtn" title="Buscar o ir a cualquier libro y capítulo">🔎</button>
           <button type="button" class="reader-fav-jump" id="readerOpenCaminoBtn" title="Ver favoritos, resaltados y notas">★</button>
@@ -3149,6 +3399,27 @@
     </div>
 
     <div class="reader-progress-track" aria-hidden="true"><div class="reader-progress-fill" id="readerScrollProgress"></div></div>
+    <div class="reader-tts-bar" id="readerTtsBar" style="display:none;" role="region" aria-label="Lectura en voz alta">
+      <div class="tts-row">
+        <button type="button" class="tts-btn" id="ttsPrevBtn" title="Versículo anterior">⏮</button>
+        <button type="button" class="tts-btn tts-btn-play" id="ttsPlayPauseBtn" title="Reproducir o pausar">▶ Leer</button>
+        <button type="button" class="tts-btn" id="ttsStopBtn" title="Detener audio">⏹</button>
+        <button type="button" class="tts-btn" id="ttsNextBtn" title="Siguiente versículo">⏭</button>
+        <span class="tts-status" id="ttsStatusLbl">Audio listo</span>
+      </div>
+      <div class="tts-row">
+        <select id="ttsRateSelect" class="tts-select tts-rate-sel" aria-label="Velocidad de lectura">
+          <option value="0.8">0.8×</option>
+          <option value="0.9">0.9×</option>
+          <option value="1">1.0×</option>
+          <option value="1.15">1.15×</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option>
+        </select>
+        <select id="ttsVoiceSelect" class="tts-select tts-voice-sel" aria-label="Voz en español"></select>
+        <button type="button" class="tts-btn" id="ttsCloseBarBtn" title="Cerrar barra de audio" style="padding:4px 8px;">✕</button>
+      </div>
+    </div>
 
     <div class="reader-chap-pills" id="readerChapPills" style="display:none;"></div>
 
@@ -4247,7 +4518,9 @@ let readerPrefs = {
   cardStyle: "navy",
   cardFormat: "square",
   cardShowBrand: true,
-  installDismissedDate: ""
+  installDismissedDate: "",
+  ttsRate: 1,
+  ttsVoiceName: ""
 };
 
 function isPlainObject(v) {
@@ -4318,6 +4591,9 @@ try {
     if (!["square", "story"].includes(readerPrefs.cardFormat)) readerPrefs.cardFormat = "square";
     if (typeof readerPrefs.cardShowBrand !== "boolean") readerPrefs.cardShowBrand = true;
     if (typeof readerPrefs.installDismissedDate !== "string") readerPrefs.installDismissedDate = "";
+    const tr = Number(readerPrefs.ttsRate);
+    readerPrefs.ttsRate = Number.isFinite(tr) ? Math.min(1.5, Math.max(0.8, tr)) : 1;
+    if (typeof readerPrefs.ttsVoiceName !== "string") readerPrefs.ttsVoiceName = "";
   }
 } catch (e) {}
 
@@ -4345,7 +4621,7 @@ function renderOfflineDiag() {
   if (!el) return;
   const onlineTxt = navigator.onLine ? "🟢 En línea" : "📴 Modo sin internet";
   const swActive = ("serviceWorker" in navigator && Boolean(navigator.serviceWorker.controller));
-  const swTxt = swActive ? "Caché offline activa (v12)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
+  const swTxt = swActive ? "Caché offline activa (v13)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
   const persistTxt = storagePersistStatus === true ? "Almacenamiento protegido" : "Guardado local activo";
   el.innerHTML = `<span>${onlineTxt} · ${swTxt}</span><span>${persistTxt}</span>`;
 }
@@ -4771,10 +5047,16 @@ function toggleFavoriteSelection() {
   renderSavedSummaryAndCamino();
 }
 
+let _keepTtsOnNextRender = false;
 function renderReaderContentKeepScroll() {
   const bodyEl = document.getElementById("readerBody");
   const prevScroll = bodyEl ? bodyEl.scrollTop : 0;
-  renderReaderContent();
+  _keepTtsOnNextRender = true;
+  try {
+    renderReaderContent();
+  } finally {
+    _keepTtsOnNextRender = false;
+  }
   if (bodyEl) {
     bodyEl.scrollTop = prevScroll;
     updateReaderScrollProgress();
@@ -5025,6 +5307,9 @@ window.selectVerseIdx = function(el, vIdx) {
 };
 
 function renderReaderContent() {
+  if (!_keepTtsOnNextRender && typeof ttsStop === "function") {
+    ttsStop({ resetIdx: true });
+  }
   const pillsEl = document.getElementById("readerChapPills");
   const bodyEl = document.getElementById("readerBody");
   const passageLblEl = document.getElementById("readerPassageLbl");
@@ -5128,6 +5413,7 @@ function renderReaderContent() {
         });
       }
     } else {
+      currentReaderVerses = [];
       pillsEl.style.display = "none";
       bodyEl.innerHTML = `
         <div class="reader-setup-card">
@@ -5142,6 +5428,8 @@ function renderReaderContent() {
     }
     bodyEl.scrollTop = 0;
     updateReaderScrollProgress();
+    if (typeof syncTtsVerseHighlight === "function") syncTtsVerseHighlight(false);
+    if (typeof updateTtsControlsUI === "function") updateTtsControlsUI();
     return;
   }
 
@@ -5245,6 +5533,7 @@ function renderReaderContent() {
     `);
     bodyEl.innerHTML = htmlParts.join("");
   } else {
+    currentReaderVerses = [];
     bodyEl.innerHTML = `
       <div class="reader-setup-card">
         <h3>📂 Carga tu Biblia para leer aquí mismo</h3>
@@ -5295,6 +5584,8 @@ function renderReaderContent() {
 
   bodyEl.scrollTop = 0;
   updateReaderScrollProgress();
+  if (typeof syncTtsVerseHighlight === "function") syncTtsVerseHighlight(false);
+  if (typeof updateTtsControlsUI === "function") updateTtsControlsUI();
 }
 
 let readerHistoryPushed = false;
@@ -5345,6 +5636,7 @@ window.navigateReaderStep = function(dir) {
 };
 
 function closeReaderUIOnly() {
+  if (typeof ttsStop === "function") ttsStop({ resetIdx: true, closeBar: true });
   readerState.isOpen = false;
   clearVerseSelection();
   document.getElementById("readerOverlay").classList.remove("open");
@@ -6120,6 +6412,8 @@ function renderAll() {
   renderSavedReflections();
   renderChrono();
   if (typeof renderMiniPlansPane === "function") renderMiniPlansPane();
+  if (typeof renderHomeMiniPlansCard === "function") renderHomeMiniPlansCard();
+  if (typeof renderMilestones === "function") renderMilestones();
   if (typeof updatePwaUI === "function") updatePwaUI();
 }
 
@@ -7125,7 +7419,30 @@ function exportStudyHtml() {
     ? `<div class="entry"><p style="white-space:pre-wrap;">${escapeHtml(state.notes)}</p></div>`
     : `<p class="muted">Sin notas personales.</p>`;
 
-  const docHtml = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mi Estudio Bíblico 365 — ${getLocalDateStr()}</title><style>body{font-family:Georgia,serif;background:#F7F4EC;color:#1C2833;margin:0;padding:24px;line-height:1.55;} .wrap{max-width:780px;margin:0 auto;background:#FFFFFF;border:2px solid #C9972C;border-radius:14px;padding:26px;} h1{color:#0F2744;margin:0 0 6px;font-size:24px;border-bottom:2px solid #C9972C;padding-bottom:8px;} h2{color:#16365C;font-size:18px;margin:22px 0 10px;border-bottom:1px solid #C9972C;padding-bottom:4px;} .meta{font-family:sans-serif;font-size:13px;color:#566573;margin-bottom:14px;} .kpi{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 18px;font-family:sans-serif;} .kbox{background:#FDF6E3;border:1px solid #C9972C;border-radius:10px;padding:9px 14px;min-width:110px;} .kbox b{display:block;font-size:19px;color:#0F2744;} .entry{background:#FDF6E3;border-left:4px solid #C9972C;border-radius:0 10px 10px 0;padding:10px 14px;margin-bottom:10px;page-break-inside:avoid;} .entry-head{font-weight:700;color:#0F2744;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;} .badge{font-family:sans-serif;font-size:11px;color:#8A6112;font-weight:700;} .quote{font-style:italic;margin:4px 0;color:#2C2214;} .note{margin:6px 0 0;background:#FFFFFF;padding:6px 10px;border-radius:6px;font-family:sans-serif;font-size:13px;white-space:pre-wrap;} .muted{font-family:sans-serif;font-size:13px;color:#7F8C8D;} p{margin:4px 0;} @media print{body{background:#FFF;padding:0;} .wrap{border:none;padding:0;}}</style></head><body><div class="wrap"><h1>✝ Mi Estudio Bíblico — Plan Cronológico 365</h1><div class="meta">Exportado el ${formatDateLongEs(getLocalDateStr())}${state.planStartDate ? ` · Inicio del plan: ${formatDateLongEs(state.planStartDate)}` : ""}</div><div class="kpi"><div class="kbox"><b>${pct}%</b>Completado</div><div class="kbox"><b>${readCh} / 1.189</b>Capítulos</div><div class="kbox"><b>${readDays} / 365</b>Días listos</div><div class="kbox"><b>${reflKeys.length}</b>Reflexiones</div><div class="kbox"><b>${savedItems.length}</b>Vers. guardados</div></div><h2>✏️ Mis Notas Personales</h2>${notesHtml}<h2>📝 Diario de Reflexiones (${reflKeys.length})</h2>${reflHtml}<h2>🧭 Mi Camino — Favoritos, Resaltados y Notas (${savedItems.length})</h2>${savedHtml}</div></body></html>`;
+  const mpTotalDays = (typeof MINI_PLANS !== "undefined") ? MINI_PLANS.reduce((s, p) => s + p.days.length, 0) : 0;
+  const mpDoneDays = (typeof countMiniPlansDays === "function") ? countMiniPlansDays(state.miniPlans) : 0;
+  const mpDonePlans = (typeof MINI_PLANS !== "undefined" && typeof getMiniPlanDoneCount === "function")
+    ? MINI_PLANS.filter(p => getMiniPlanDoneCount(p.id) >= p.days.length).length
+    : 0;
+  const mpHtml = (typeof MINI_PLANS !== "undefined" && mpDoneDays > 0)
+    ? MINI_PLANS.filter(p => getMiniPlanDoneCount(p.id) > 0).map(p => {
+        const done = getMiniPlanDoneCount(p.id);
+        const total = p.days.length;
+        const doneList = p.days.filter(d => isMiniPlanDayDone(p.id, d[0])).map(d => {
+          const dt = (state.miniPlans[p.id] && state.miniPlans[p.id][d[0]] && state.miniPlans[p.id][d[0]].date) ? ` (${state.miniPlans[p.id][d[0]].date})` : "";
+          return `<li><strong>Día ${d[0]}:</strong> ${escapeHtml(d[1])} — ${escapeHtml(d[2])}${escapeHtml(dt)}</li>`;
+        }).join("");
+        return `<div class="entry"><div class="entry-head">${p.icon} ${escapeHtml(p.title)} <span class="badge">${done} / ${total} días${done >= total ? " · ✓ Completado" : ""}</span></div><ul class="mplist">${doneList}</ul></div>`;
+      }).join("")
+    : `<p class="muted">Sin avances registrados en los 6 planes cortos todavía.</p>`;
+
+  const msList = (typeof computeMilestones === "function") ? computeMilestones() : [];
+  const msUnlocked = msList.filter(m => m.unlocked).length;
+  const msHtml = msList.length
+    ? `<div class="msgrid">${msList.map(m => `<div class="msbox${m.unlocked ? " ok" : ""}"><strong>${m.icon} ${escapeHtml(m.title)}</strong><span>${m.unlocked ? "✓ Logrado" : `${m.cur} / ${m.target}`}</span></div>`).join("")}</div>`
+    : "";
+
+  const docHtml = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mi Estudio Bíblico 365 — ${getLocalDateStr()}</title><style>body{font-family:Georgia,serif;background:#F7F4EC;color:#1C2833;margin:0;padding:24px;line-height:1.55;} .wrap{max-width:780px;margin:0 auto;background:#FFFFFF;border:2px solid #C9972C;border-radius:14px;padding:26px;} h1{color:#0F2744;margin:0 0 6px;font-size:24px;border-bottom:2px solid #C9972C;padding-bottom:8px;} h2{color:#16365C;font-size:18px;margin:22px 0 10px;border-bottom:1px solid #C9972C;padding-bottom:4px;} .meta{font-family:sans-serif;font-size:13px;color:#566573;margin-bottom:14px;} .kpi{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 18px;font-family:sans-serif;} .kbox{background:#FDF6E3;border:1px solid #C9972C;border-radius:10px;padding:9px 14px;min-width:105px;} .kbox b{display:block;font-size:18px;color:#0F2744;} .entry{background:#FDF6E3;border-left:4px solid #C9972C;border-radius:0 10px 10px 0;padding:10px 14px;margin-bottom:10px;page-break-inside:avoid;} .entry-head{font-weight:700;color:#0F2744;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;} .badge{font-family:sans-serif;font-size:11px;color:#8A6112;font-weight:700;} .quote{font-style:italic;margin:4px 0;color:#2C2214;} .note{margin:6px 0 0;background:#FFFFFF;padding:6px 10px;border-radius:6px;font-family:sans-serif;font-size:13px;white-space:pre-wrap;} .muted{font-family:sans-serif;font-size:13px;color:#7F8C8D;} .mplist{margin:4px 0 0;padding-left:18px;font-family:sans-serif;font-size:13px;} .msgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px;font-family:sans-serif;} .msbox{border:1px solid #D5D8DC;background:#F6F7F8;border-radius:8px;padding:7px 10px;font-size:12px;display:flex;flex-direction:column;gap:2px;} .msbox.ok{border-color:#C9972C;background:#E9F7EF;} .msbox span{color:#566573;font-size:11px;font-weight:700;} p{margin:4px 0;} @media print{body{background:#FFF;padding:0;} .wrap{border:none;padding:0;}}</style></head><body><div class="wrap"><h1>✝ Mi Estudio Bíblico — Plan Cronológico 365</h1><div class="meta">Exportado el ${formatDateLongEs(getLocalDateStr())}${state.planStartDate ? ` · Inicio del plan: ${formatDateLongEs(state.planStartDate)}` : ""}</div><div class="kpi"><div class="kbox"><b>${pct}%</b>Completado</div><div class="kbox"><b>${readCh} / 1.189</b>Capítulos</div><div class="kbox"><b>${readDays} / 365</b>Días listos</div><div class="kbox"><b>${reflKeys.length}</b>Reflexiones</div><div class="kbox"><b>${savedItems.length}</b>Vers. guardados</div><div class="kbox"><b>${mpDoneDays} / ${mpTotalDays}</b>Planes cortos (${mpDonePlans}/6)</div><div class="kbox"><b>${msUnlocked} / ${msList.length}</b>Hitos</div></div><h2>✏️ Mis Notas Personales</h2>${notesHtml}<h2>✨ Planes Cortos Temáticos (${mpDonePlans} / 6 listos)</h2>${mpHtml}${msList.length ? `<h2>🏆 Hitos y Logros (${msUnlocked} / ${msList.length})</h2>${msHtml}` : ""}<h2>📝 Diario de Reflexiones (${reflKeys.length})</h2>${reflHtml}<h2>🧭 Mi Camino — Favoritos, Resaltados y Notas (${savedItems.length})</h2>${savedHtml}</div></body></html>`;
   const blob = new Blob([docHtml], { type: "text/html;charset=utf-8;" });
   triggerBlobDownload(blob, `Mi_Estudio_Biblico_365_${getLocalDateStr()}.html`);
   showToast("📄 Estudio HTML descargado (listo para imprimir o PDF)");
@@ -7269,6 +7586,9 @@ function applyImportedPrefs(p) {
   if (["navy", "cream", "night", "olive"].includes(p.cardStyle)) readerPrefs.cardStyle = p.cardStyle;
   if (["square", "story"].includes(p.cardFormat)) readerPrefs.cardFormat = p.cardFormat;
   if (typeof p.cardShowBrand === "boolean") readerPrefs.cardShowBrand = p.cardShowBrand;
+  const tr = Number(p.ttsRate);
+  if (Number.isFinite(tr) && tr >= 0.75 && tr <= 1.75) readerPrefs.ttsRate = tr;
+  if (typeof p.ttsVoiceName === "string") readerPrefs.ttsVoiceName = p.ttsVoiceName;
   savePrefs();
   applyReaderThemeAndFont();
 }
@@ -8325,6 +8645,8 @@ window.toggleMiniPlanDay = function(planId, dayNum) {
     }
   }
   renderMiniPlansPane();
+  if (typeof renderHomeMiniPlansCard === "function") renderHomeMiniPlansCard();
+  if (typeof renderMilestones === "function") renderMilestones();
 };
 
 window.resetSingleMiniPlan = function(planId) {
@@ -8334,6 +8656,8 @@ window.resetSingleMiniPlan = function(planId) {
   if (isPlainObject(state.miniPlans)) delete state.miniPlans[planId];
   saveState("Plan corto reiniciado");
   renderMiniPlansPane();
+  if (typeof renderHomeMiniPlansCard === "function") renderHomeMiniPlansCard();
+  if (typeof renderMilestones === "function") renderMilestones();
 };
 
 window.openMiniPlanReading = function(bookIdx, chapter, focusVerse) {
@@ -8669,7 +8993,7 @@ async function checkForAppUpdate() {
     return;
   }
   if (!navigator.onLine) {
-    if (msgEl) msgEl.textContent = "Sin internet · Usando caché v12";
+    if (msgEl) msgEl.textContent = "Sin internet · Usando caché v13";
     showToast("Conéctate a internet para buscar actualizaciones");
     return;
   }
@@ -8703,7 +9027,7 @@ async function checkForAppUpdate() {
       });
       return;
     }
-    if (msgEl) msgEl.textContent = "Estás al día (caché v12)";
+    if (msgEl) msgEl.textContent = "Estás al día (caché v13)";
     showToast("✅ Ya tienes la versión más reciente");
   } catch (err) {
     if (msgEl) msgEl.textContent = "No se pudo comprobar ahora";
@@ -8771,6 +9095,456 @@ document.getElementById("pwaBannerDismissBtn").addEventListener("click", () => {
   updatePwaUI();
 });
 document.getElementById("pwaCheckUpdateBtn").addEventListener("click", checkForAppUpdate);
+
+// ---------- ETAPA 7: AUDIO TTS OFFLINE, RESUMEN PLANES CORTOS, CSV & HITOS ----------
+let homeActiveMiniPlanId = null;
+
+function renderHomeMiniPlansCard() {
+  const badgeEl = document.getElementById("homeMpPlansBadge");
+  const daysEl = document.getElementById("homeMpDaysCount");
+  const doneEl = document.getElementById("homeMpDoneCount");
+  const boxEl = document.getElementById("homeMpActiveBox");
+  const btnEl = document.getElementById("homeOpenMiniPlansBtn");
+  if (!badgeEl || !boxEl || !btnEl) return;
+
+  const totalPlans = MINI_PLANS.length;
+  const totalDays = MINI_PLANS.reduce((s, p) => s + p.days.length, 0);
+  const doneDays = countMiniPlansDays(state.miniPlans);
+  const donePlans = MINI_PLANS.filter(p => getMiniPlanDoneCount(p.id) >= p.days.length).length;
+
+  badgeEl.textContent = `${donePlans} / ${totalPlans} listos`;
+  badgeEl.classList.toggle("done", donePlans >= totalPlans);
+  if (daysEl) daysEl.textContent = doneDays;
+  if (doneEl) doneEl.textContent = donePlans;
+  const daysSub = daysEl && daysEl.nextElementSibling;
+  if (daysSub) daysSub.textContent = `de ${totalDays} lecturas`;
+
+  let activePlan = null;
+  let activeLastDate = "";
+  MINI_PLANS.forEach(p => {
+    const dc = getMiniPlanDoneCount(p.id);
+    if (dc > 0 && dc < p.days.length) {
+      const pMap = state.miniPlans[p.id] || {};
+      const latest = Object.values(pMap).reduce((mx, e) => (e && e.date && e.date > mx ? e.date : mx), "");
+      if (!activePlan || latest > activeLastDate) {
+        activePlan = p;
+        activeLastDate = latest;
+      }
+    }
+  });
+
+  if (activePlan) {
+    homeActiveMiniPlanId = activePlan.id;
+    const dc = getMiniPlanDoneCount(activePlan.id);
+    const pct = Math.round((dc / activePlan.days.length) * 100);
+    boxEl.innerHTML = `
+      <div class="home-mp-active">
+        <div class="home-mp-active-head">
+          <span>${activePlan.icon} ${escapeHtml(activePlan.title)}</span>
+          <span style="font-size:11px; color:var(--gold); white-space:nowrap;">${dc}/${activePlan.days.length} (${pct}%)</span>
+        </div>
+        <div class="mp-prog-bar"><div class="mp-prog-fill" style="width:${pct}%;"></div></div>
+      </div>
+    `;
+    btnEl.textContent = `✨ Continuar «${activePlan.title}» →`;
+  } else {
+    homeActiveMiniPlanId = null;
+    if (donePlans >= totalPlans) {
+      boxEl.innerHTML = `<div style="font-size:12px; color:var(--green-txt); background:var(--green-bg); border-radius:9px; padding:7px 10px; margin-bottom:9px; font-weight:700;">🎉 ¡Completaste los ${totalPlans} planes cortos temáticos!</div>`;
+      btnEl.textContent = "✨ Repasar planes cortos →";
+    } else {
+      boxEl.innerHTML = `<p style="font-size:12px; color:var(--text-muted); margin:0 0 9px; line-height:1.4;">Devocionales breves de 7 y 14 días con progreso propio (no alteran tu avance del Plan 365).</p>`;
+      btnEl.textContent = "✨ Explorar planes cortos →";
+    }
+  }
+}
+
+function exportMiniPlansCsv() {
+  const rows = [["Plan", "PlanID", "Dia", "Titulo", "Pasaje", "Estado", "Fecha", "NotaDevocional"].map(csvCell)];
+  MINI_PLANS.forEach(plan => {
+    plan.days.forEach(([dayN, title, refLabel, , , , note]) => {
+      const done = isMiniPlanDayDone(plan.id, dayN);
+      const dt = (done && state.miniPlans[plan.id] && state.miniPlans[plan.id][dayN].date) ? state.miniPlans[plan.id][dayN].date : "";
+      rows.push([
+        plan.title,
+        plan.id,
+        dayN,
+        title,
+        refLabel,
+        done ? "Completado" : "Pendiente",
+        dt,
+        note
+      ].map(csvCell));
+    });
+  });
+  const blob = new Blob(["\uFEFF" + rows.map(r => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+  triggerBlobDownload(blob, "Mi_Plan_Biblico_Planes_Cortos.csv");
+  showToast("📥 CSV de Planes cortos exportado");
+}
+
+function computeMilestones() {
+  let readDays = 0, otRead = 0, ntRead = 0;
+  PLAN_DATA.forEach(item => {
+    const [day, , test, caps] = item;
+    if (getStatus(day) === "Leído") {
+      readDays += 1;
+      if (test === 0) otRead += caps;
+      else ntRead += caps;
+    }
+  });
+  const streaks = computeStreaks(computeReadingStatsByDate());
+  const reflCount = Object.keys(state.reflections || {}).filter(k => {
+    const r = state.reflections[k];
+    return r && (r.god || r.apply || r.verse);
+  }).length;
+  const savedCount = buildMergedSavedItems().length;
+  const doneMiniPlans = MINI_PLANS.filter(p => getMiniPlanDoneCount(p.id) >= p.days.length).length;
+
+  const defs = [
+    ["🌱", "Primer paso", "Completa tu primer día del Plan 365", readDays, 1],
+    ["📘", "Primera semana", "Marca 7 días leídos del Plan 365", readDays, 7],
+    ["🗓️", "Primer mes", "Marca 30 días leídos del Plan 365", readDays, 30],
+    ["🔥", "Racha de 7 días", "Alcanza una racha de 7 días seguidos", streaks.best, 7],
+    ["⚡", "Racha de 30 días", "Alcanza una racha de 30 días seguidos", streaks.best, 30],
+    ["⛰️", "Mitad del camino", "Llega a 183 días del Plan 365", readDays, 183],
+    ["📜", "Antiguo Testamento", "Lee los 929 capítulos del AT", otRead, 929],
+    ["✝️", "Nuevo Testamento", "Lee los 260 capítulos del NT", ntRead, 260],
+    ["👑", "Plan 365 completo", "Termina los 365 días (1.189 cap.)", readDays, 365],
+    ["✍️", "Diario fiel", "Guarda 10 reflexiones personales", reflCount, 10],
+    ["⭐", "Versículos guardados", "Suma 15 fav., resaltados o notas", savedCount, 15],
+    ["✨", "Plan corto listo", "Completa 1 de los 6 planes cortos", doneMiniPlans, 1]
+  ];
+  return defs.map(([icon, title, desc, curRaw, target]) => {
+    const cur = Math.min(target, curRaw);
+    const unlocked = curRaw >= target;
+    const pct = target ? Math.min(100, Math.round((cur / target) * 100)) : 0;
+    return { icon, title, desc, cur, target, pct, unlocked };
+  });
+}
+
+function renderMilestones() {
+  const list = computeMilestones();
+  const unlocked = list.filter(m => m.unlocked).length;
+  const chip = document.getElementById("homeMilestonesChip");
+  const lbl = document.getElementById("milestonesCountLbl");
+  const sum = document.getElementById("milestonesSummaryLine");
+  const grid = document.getElementById("milestonesGrid");
+
+  if (chip) {
+    chip.innerHTML = `<span>🏆 ${unlocked} / ${list.length} hitos de lectura</span><span>Ver ›</span>`;
+  }
+  if (lbl) lbl.textContent = `${unlocked} / ${list.length}`;
+  if (sum) {
+    if (unlocked >= list.length) {
+      sum.textContent = "🎉 ¡Desbloqueaste todos los hitos! Gloria a Dios por tu perseverancia en la Palabra.";
+    } else if (unlocked === 0) {
+      sum.textContent = "Marca tu primera lectura, reflexión o versículo guardado para desbloquear tu primer hito.";
+    } else {
+      sum.textContent = `Llevas ${unlocked} de ${list.length} hitos logrados. Cada día constante suma en tu recorrido.`;
+    }
+  }
+  if (grid) {
+    grid.innerHTML = list.map(m => `
+      <div class="ms-card${m.unlocked ? " unlocked" : ""}">
+        <div class="ms-head">
+          <span class="ms-ico">${m.icon}</span>
+          <span class="ms-state">${m.unlocked ? "✓ Logrado" : `${m.cur}/${m.target}`}</span>
+        </div>
+        <div class="ms-title">${escapeHtml(m.title)}</div>
+        <div class="ms-desc">${escapeHtml(m.desc)}</div>
+        <div class="ms-bar"><div style="width:${m.pct}%"></div></div>
+      </div>
+    `).join("");
+  }
+}
+
+// ---------- AUDIO / LECTURA EN VOZ ALTA (WEB SPEECH API, 100% OFFLINE) ----------
+let ttsState = "idle"; // "idle" | "playing" | "paused"
+let ttsBarOpen = false;
+let ttsCurrentIdx = 0;
+let ttsRunToken = 0;
+let ttsVoicesCache = [];
+let ttsLastAnnouncedChapterKey = "";
+let ttsSpeakTimer = null;
+
+function isTtsSupported() {
+  return Boolean(typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance !== "undefined");
+}
+
+function populateTtsVoices() {
+  const sel = document.getElementById("ttsVoiceSelect");
+  if (!sel) return;
+  if (!isTtsSupported()) {
+    sel.innerHTML = `<option value="">Audio no soportado</option>`;
+    sel.disabled = true;
+    return;
+  }
+  let all = [];
+  try { all = window.speechSynthesis.getVoices() || []; } catch (e) { all = []; }
+  const esVoices = all.filter(v => /^es([-_]|$)/i.test(v.lang || ""));
+  const preferredOrder = (lang) => {
+    const l = String(lang || "").toLowerCase();
+    if (l.startsWith("es-cl")) return 0;
+    if (l.startsWith("es-419")) return 1;
+    if (l.startsWith("es-mx")) return 2;
+    if (l.startsWith("es-us")) return 3;
+    if (l.startsWith("es-es")) return 4;
+    if (l.startsWith("es")) return 5;
+    return 9;
+  };
+  const pool = (esVoices.length ? esVoices : all).slice().sort((a, b) => {
+    const d = preferredOrder(a.lang) - preferredOrder(b.lang);
+    return d !== 0 ? d : String(a.name || "").localeCompare(String(b.name || ""));
+  });
+  ttsVoicesCache = pool;
+  if (!pool.length) {
+    sel.innerHTML = `<option value="">Voz del sistema (es)</option>`;
+    return;
+  }
+  const savedName = readerPrefs.ttsVoiceName || "";
+  const matchSaved = savedName && pool.some(v => v.name === savedName);
+  sel.innerHTML = pool.map((v, idx) => {
+    const label = `${v.name} (${v.lang})`;
+    const isSel = matchSaved ? v.name === savedName : idx === 0;
+    return `<option value="${escapeHtml(v.name)}"${isSel ? " selected" : ""}>${escapeHtml(label)}</option>`;
+  }).join("");
+  if (!matchSaved && pool[0]) {
+    readerPrefs.ttsVoiceName = pool[0].name;
+  }
+}
+
+function getSelectedTtsVoice() {
+  if (!ttsVoicesCache.length) return null;
+  if (readerPrefs.ttsVoiceName) {
+    const found = ttsVoicesCache.find(v => v.name === readerPrefs.ttsVoiceName);
+    if (found) return found;
+  }
+  return ttsVoicesCache[0] || null;
+}
+
+function syncTtsVerseHighlight(shouldScroll) {
+  document.querySelectorAll(".verse-line.tts-active").forEach(el => el.classList.remove("tts-active"));
+  if (ttsState === "idle" || !currentReaderVerses || !currentReaderVerses[ttsCurrentIdx]) return;
+  const v = currentReaderVerses[ttsCurrentIdx];
+  const el = document.querySelector(`.verse-line[data-vkey="${v.key}"]`);
+  if (el) {
+    el.classList.add("tts-active");
+    if (shouldScroll) {
+      try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    }
+  }
+}
+
+function updateTtsControlsUI(customStatus) {
+  const bar = document.getElementById("readerTtsBar");
+  const toggleBtn = document.getElementById("readerTtsToggleBtn");
+  const playBtn = document.getElementById("ttsPlayPauseBtn");
+  const statusEl = document.getElementById("ttsStatusLbl");
+  const rateSel = document.getElementById("ttsRateSelect");
+
+  if (bar) bar.style.display = ttsBarOpen ? "flex" : "none";
+  if (toggleBtn) toggleBtn.classList.toggle("tts-on", ttsBarOpen || ttsState === "playing");
+  if (playBtn) playBtn.textContent = ttsState === "playing" ? "⏸ Pausa" : (ttsState === "paused" ? "▶ Seguir" : "▶ Leer");
+  if (rateSel) rateSel.value = String(readerPrefs.ttsRate || 1);
+
+  if (statusEl) {
+    if (typeof customStatus === "string" && customStatus) {
+      statusEl.textContent = customStatus;
+    } else if (!isTtsSupported()) {
+      statusEl.textContent = "Navegador sin voz";
+    } else if (!loadedBible || !currentReaderVerses.length) {
+      statusEl.textContent = "Carga biblia.json para escuchar";
+    } else if (ttsState === "playing") {
+      const v = currentReaderVerses[ttsCurrentIdx];
+      statusEl.textContent = v ? `🔊 ${v.ref} (${ttsCurrentIdx + 1}/${currentReaderVerses.length})` : "Leyendo…";
+    } else if (ttsState === "paused") {
+      const v = currentReaderVerses[ttsCurrentIdx];
+      statusEl.textContent = v ? `⏸ ${v.ref} (${ttsCurrentIdx + 1}/${currentReaderVerses.length})` : "En pausa";
+    } else {
+      statusEl.textContent = `${currentReaderVerses.length} versículos listos`;
+    }
+  }
+}
+
+function ttsStop(opts) {
+  const resetIdx = Boolean(opts && opts.resetIdx);
+  const closeBar = Boolean(opts && opts.closeBar);
+  const customStatus = opts && opts.statusText ? opts.statusText : "";
+  ttsRunToken += 1;
+  if (ttsSpeakTimer) { clearTimeout(ttsSpeakTimer); ttsSpeakTimer = null; }
+  if (isTtsSupported()) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  ttsState = "idle";
+  if (resetIdx) {
+    ttsCurrentIdx = 0;
+    ttsLastAnnouncedChapterKey = "";
+  }
+  if (closeBar) ttsBarOpen = false;
+  syncTtsVerseHighlight(false);
+  updateTtsControlsUI(customStatus);
+}
+
+function ttsPause() {
+  ttsRunToken += 1;
+  if (ttsSpeakTimer) { clearTimeout(ttsSpeakTimer); ttsSpeakTimer = null; }
+  if (isTtsSupported()) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  ttsState = "paused";
+  syncTtsVerseHighlight(false);
+  updateTtsControlsUI();
+}
+
+function ttsSpeakCurrent() {
+  if (!isTtsSupported()) {
+    showToast("Tu navegador no soporta lectura en voz alta");
+    updateTtsControlsUI("Navegador sin voz");
+    return;
+  }
+  if (!loadedBible || !currentReaderVerses.length) {
+    showToast("Carga biblia.json para escuchar el pasaje");
+    updateTtsControlsUI("Carga biblia.json para escuchar");
+    return;
+  }
+  if (ttsCurrentIdx < 0) ttsCurrentIdx = 0;
+  if (ttsCurrentIdx >= currentReaderVerses.length) {
+    ttsStop({ resetIdx: true, statusText: "✔ Lectura finalizada" });
+    showToast("✔ Audio del pasaje finalizado");
+    return;
+  }
+
+  ttsRunToken += 1;
+  const myToken = ttsRunToken;
+  if (ttsSpeakTimer) { clearTimeout(ttsSpeakTimer); ttsSpeakTimer = null; }
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+
+  ttsState = "playing";
+  ttsBarOpen = true;
+  const v = currentReaderVerses[ttsCurrentIdx];
+  syncTtsVerseHighlight(true);
+  updateTtsControlsUI();
+
+  const chKey = `${v.bookIdx}:${v.chapter}`;
+  const prefix = chKey !== ttsLastAnnouncedChapterKey ? `${v.bookName}, capítulo ${v.chapter}. ` : "";
+  ttsLastAnnouncedChapterKey = chKey;
+
+  const u = new SpeechSynthesisUtterance(prefix + String(v.text || ""));
+  const voice = getSelectedTtsVoice();
+  if (voice) {
+    u.voice = voice;
+    u.lang = voice.lang || "es-ES";
+  } else {
+    u.lang = "es-ES";
+  }
+  u.rate = Number(readerPrefs.ttsRate) || 1;
+  u.onend = () => {
+    if (myToken !== ttsRunToken || ttsState !== "playing") return;
+    if (ttsCurrentIdx + 1 < currentReaderVerses.length) {
+      ttsCurrentIdx += 1;
+      ttsSpeakCurrent();
+    } else {
+      ttsStop({ resetIdx: true, statusText: "✔ Lectura finalizada" });
+      showToast("✔ Audio del pasaje finalizado");
+    }
+  };
+  u.onerror = (ev) => {
+    if (myToken !== ttsRunToken) return;
+    const err = ev && ev.error ? String(ev.error) : "";
+    if (err === "canceled" || err === "interrupted") return;
+    ttsPause();
+    updateTtsControlsUI("Audio interrumpido");
+  };
+
+  ttsSpeakTimer = setTimeout(() => {
+    if (myToken !== ttsRunToken || ttsState !== "playing") return;
+    try { window.speechSynthesis.speak(u); } catch (e) {
+      ttsStop({ resetIdx: false, statusText: "No se pudo reproducir" });
+    }
+  }, 45);
+}
+
+function ttsStep(dir) {
+  if (!currentReaderVerses.length) return;
+  const next = Math.min(currentReaderVerses.length - 1, Math.max(0, ttsCurrentIdx + dir));
+  ttsCurrentIdx = next;
+  if (ttsState === "playing") {
+    ttsLastAnnouncedChapterKey = `${currentReaderVerses[next].bookIdx}:${currentReaderVerses[next].chapter}`;
+    ttsSpeakCurrent();
+  } else {
+    ttsState = "paused";
+    syncTtsVerseHighlight(true);
+    updateTtsControlsUI();
+  }
+}
+
+if (isTtsSupported()) {
+  populateTtsVoices();
+  if ("onvoiceschanged" in window.speechSynthesis) {
+    try { window.speechSynthesis.addEventListener("voiceschanged", populateTtsVoices); } catch (e) {
+      window.speechSynthesis.onvoiceschanged = populateTtsVoices;
+    }
+  }
+} else {
+  populateTtsVoices();
+}
+
+// Etapa 7 Event Listeners
+document.getElementById("homeOpenMiniPlansBtn").addEventListener("click", () => {
+  switchTab("plan");
+  setPlanSubTab("mini");
+  if (homeActiveMiniPlanId) {
+    openMiniPlanDetail(homeActiveMiniPlanId);
+  }
+});
+document.getElementById("homeMilestonesChip").addEventListener("click", () => {
+  switchTab("chrono");
+  const mc = document.getElementById("milestonesCard");
+  if (mc) setTimeout(() => mc.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+});
+document.getElementById("exportMiniPlansCsvBtn").addEventListener("click", exportMiniPlansCsv);
+
+document.getElementById("readerTtsToggleBtn").addEventListener("click", () => {
+  ttsBarOpen = !ttsBarOpen;
+  if (ttsBarOpen) {
+    populateTtsVoices();
+    if (!loadedBible || !currentReaderVerses.length) {
+      showToast("Carga biblia.json para escuchar en voz alta");
+    }
+  } else if (ttsState === "playing") {
+    ttsPause();
+  }
+  updateTtsControlsUI();
+});
+document.getElementById("ttsCloseBarBtn").addEventListener("click", () => {
+  if (ttsState === "playing") ttsPause();
+  ttsBarOpen = false;
+  updateTtsControlsUI();
+});
+document.getElementById("ttsPlayPauseBtn").addEventListener("click", () => {
+  if (ttsState === "playing") ttsPause();
+  else ttsSpeakCurrent();
+});
+document.getElementById("ttsStopBtn").addEventListener("click", () => ttsStop({ resetIdx: true }));
+document.getElementById("ttsPrevBtn").addEventListener("click", () => ttsStep(-1));
+document.getElementById("ttsNextBtn").addEventListener("click", () => ttsStep(1));
+document.getElementById("ttsRateSelect").addEventListener("change", (e) => {
+  const val = Number(e.target.value);
+  readerPrefs.ttsRate = Number.isFinite(val) ? Math.min(1.5, Math.max(0.8, val)) : 1;
+  savePrefs();
+  if (ttsState === "playing") ttsSpeakCurrent();
+});
+document.getElementById("ttsVoiceSelect").addEventListener("change", (e) => {
+  readerPrefs.ttsVoiceName = String(e.target.value || "");
+  savePrefs();
+  if (ttsState === "playing") ttsSpeakCurrent();
+});
+window.addEventListener("pagehide", () => {
+  if (ttsState !== "idle") ttsStop({ resetIdx: false });
+});
+window.addEventListener("beforeunload", () => {
+  if (ttsState !== "idle") ttsStop({ resetIdx: false });
+});
 
 loadReflectionForm(1);
 renderAll();
