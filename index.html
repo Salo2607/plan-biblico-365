@@ -2332,6 +2332,326 @@
   }
   .e5-modal-actions > button { flex: 1 1 115px; }
 
+  /* ---------- ETAPA 6: BOOK GUIDE, MINI-PLANS & PWA INSTALL ---------- */
+  .reader-ctrl-group { flex-wrap: wrap; }
+
+  .plan-mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--navy-dark);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1.5px solid var(--gold);
+  }
+  .plan-mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--gold-light);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .plan-mode-btn.active {
+    background: var(--gold);
+    color: var(--navy-dark);
+  }
+
+  .mp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .mp-card {
+    background: var(--white);
+    border: 1.5px solid rgba(201,151,44,0.48);
+    border-radius: 13px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(15,39,68,0.06);
+  }
+  .mp-card.mp-complete {
+    border-color: var(--green);
+    background: linear-gradient(135deg, #F6FCF7, #FFFFFF);
+  }
+  .mp-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mp-card-title {
+    font-family: Georgia, serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    line-height: 1.25;
+  }
+  .mp-card-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .mp-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    background: var(--gold-soft);
+    color: var(--navy-dark);
+    border: 1px solid rgba(201,151,44,0.5);
+    border-radius: 999px;
+    padding: 3px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .mp-badge.done {
+    background: var(--green-bg);
+    color: var(--green-txt);
+    border-color: rgba(46,125,50,0.45);
+  }
+  .mp-prog-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: #EFE7D4;
+    overflow: hidden;
+  }
+  .mp-prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #D4AC0D);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .mp-card.mp-complete .mp-prog-fill {
+    background: linear-gradient(90deg, #2E7D32, #52BE80);
+  }
+  .mp-day-card {
+    background: var(--white);
+    border: 1.5px solid rgba(201,151,44,0.42);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mp-day-card.done {
+    border-color: #7DCEA0;
+    background: #F4FBF6;
+  }
+  .mp-day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .mp-day-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--navy);
+    background: var(--beige);
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .mp-day-card.done .mp-day-num {
+    background: var(--green-bg);
+    color: var(--green-txt);
+  }
+  .mp-day-ref {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .mp-day-title {
+    font-family: Georgia, serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--navy-dark);
+  }
+  .mp-day-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .mp-day-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 2px;
+  }
+  .mp-day-actions > button { flex: 1; }
+
+  /* Book Guide modal & directory */
+  .bg-switch-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bg-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .bg-meta-pill {
+    background: var(--white);
+    border: 1px solid rgba(201,151,44,0.42);
+    border-radius: 10px;
+    padding: 7px 9px;
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+  .bg-meta-pill .lbl {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .bg-summary {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .bg-keyverse {
+    background: var(--white);
+    border-left: 3.5px solid var(--gold);
+    border-top: 1px solid rgba(201,151,44,0.35);
+    border-right: 1px solid rgba(201,151,44,0.35);
+    border-bottom: 1px solid rgba(201,151,44,0.35);
+    border-radius: 10px;
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .bg-keyverse-ref {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .bg-keyverse-txt {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    line-height: 1.48;
+    font-style: italic;
+    margin: 0;
+  }
+  .bg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  @media (min-width: 480px) {
+    .bg-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .bg-book-btn {
+    border: 1.2px solid rgba(201,151,44,0.45);
+    background: var(--white);
+    color: var(--navy-dark);
+    border-radius: 10px;
+    padding: 8px 8px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .bg-book-btn strong { font-size: 12.5px; line-height: 1.2; }
+  .bg-book-btn span { font-size: 10px; color: var(--text-muted); }
+
+  .e5-modal-sheet.dark .bg-meta-pill,
+  .e5-modal-sheet.dark .bg-keyverse,
+  .e5-modal-sheet.dark .bg-book-btn {
+    background: #121821;
+    border-color: rgba(201,151,44,0.42);
+    color: #EAECEE;
+  }
+  .e5-modal-sheet.dark .bg-keyverse-ref,
+  .e5-modal-sheet.dark .bg-book-btn strong { color: var(--gold-light); }
+  .e5-modal-sheet.dark .bg-book-btn span { color: #AEB6BF; }
+
+  /* PWA Install banner & card */
+  .pwa-banner {
+    background: linear-gradient(135deg, #0F2744, #1E4673);
+    color: #FFFFFF;
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .pwa-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--beige);
+    color: var(--navy-dark);
+    border: 1px solid rgba(201,151,44,0.5);
+  }
+  .pwa-status-pill.installed {
+    background: var(--green-bg);
+    color: var(--green-txt);
+    border-color: rgba(46,125,50,0.45);
+  }
+  .pwa-status-pill.ready {
+    background: #FEF9E7;
+    color: #9A7D0A;
+    border-color: #D4AC0D;
+  }
+  .pwa-guide-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  .pwa-guide-tab {
+    border: 1.2px solid rgba(201,151,44,0.45);
+    background: var(--white);
+    color: var(--navy-dark);
+    border-radius: 9px;
+    padding: 6px 4px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+  }
+  .pwa-guide-tab.active {
+    background: var(--navy);
+    color: var(--gold-light);
+    border-color: var(--navy);
+  }
+  .pwa-steps-box {
+    background: var(--white);
+    border: 1px solid rgba(201,151,44,0.38);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.48;
+    color: var(--text-dark);
+  }
+  .pwa-steps-box ol {
+    margin: 4px 0 0;
+    padding-left: 18px;
+  }
+  .pwa-steps-box li { margin-bottom: 4px; }
+
 </style>
 </head>
 <body>
@@ -2355,6 +2675,13 @@
       <div class="reminder-banner-btns">
         <button type="button" class="read-chip-btn" id="reminderReadNowBtn">📖 Leer</button>
         <button type="button" class="sv-act-btn" id="reminderDismissBtn" title="Ocultar por hoy">✕</button>
+      </div>
+    </div>
+    <div class="pwa-banner" id="pwaInstallBanner" style="display:none;">
+      <div style="line-height:1.3;"><strong>📲 Instala Plan Bíblico 365</strong><br><span style="font-size:11px; color:var(--gold-light);">Ábrelo desde tu pantalla de inicio y úsalo sin internet.</span></div>
+      <div style="display:flex; gap:5px; flex-shrink:0;">
+        <button type="button" class="btn-gold" id="pwaBannerInstallBtn" style="padding:6px 10px; font-size:11.5px;">Instalar</button>
+        <button type="button" class="sv-act-btn" id="pwaBannerDismissBtn" title="Ocultar por hoy" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.3);">✕</button>
       </div>
     </div>
 
@@ -2565,6 +2892,11 @@
 
   <!-- TAB 2: PLAN 365 -->
   <main class="content" id="tab-plan" style="display:none;">
+    <div class="plan-mode-tabs" role="tablist" aria-label="Tipo de plan de lectura">
+      <button type="button" class="plan-mode-btn active" id="planMode365Btn" data-pm="365" role="tab">📅 Plan 365</button>
+      <button type="button" class="plan-mode-btn" id="planModeMiniBtn" data-pm="mini" role="tab">✨ Planes cortos (6)</button>
+    </div>
+    <div id="plan365Pane" style="display:flex; flex-direction:column; gap:12px;">
     <section class="card card-cream filter-bar">
       <div class="section-title" style="margin-bottom:2px;">
         <span>📅 Plan Cronológico (365 Días)</span>
@@ -2593,6 +2925,8 @@
       </div>
     </section>
     <div id="daysContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+    <div id="miniPlansPane" style="display:none; flex-direction:column; gap:12px;"></div>
   </main>
 
   <!-- TAB 3: REFLEXIONES -->
@@ -2711,6 +3045,41 @@
       </div>
       <button type="button" class="btn-danger-outline" id="openResetModalBtn">🗑️ Reiniciar progreso del plan…</button>
     </section>
+
+    <section class="card card-cream" id="bookGuidePromoCard">
+      <div class="section-title">
+        <span>📘 Guía de los 66 Libros</span>
+        <span style="font-size:11px; color:var(--text-muted); font-family:sans-serif;">100 % Offline</span>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-dark); margin:0 0 9px; line-height:1.45;">
+        Consulta autor tradicional, época aproximada, tema central, resumen breve y versículo clave de cada libro de la Biblia (funciona incluso sin <span class="inline-code">biblia.json</span>).
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-read" id="chronoOpenGuideBtn" style="flex:1;">📘 Explorar los 66 libros</button>
+        <button type="button" class="btn-outline" id="chronoOpenMiniPlansBtn" style="flex:1;">✨ Planes cortos (6)</button>
+      </div>
+    </section>
+
+    <section class="card card-cream" id="pwaInstallCard">
+      <div class="section-title">
+        <span>📲 Instalar como App</span>
+        <span class="pwa-status-pill" id="pwaStatusPill">Guía disponible</span>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-dark); margin:0 0 9px; line-height:1.44;">
+        Añade <strong>Mi Plan Bíblico 365</strong> a tu pantalla de inicio para abrirlo a pantalla completa, más rápido y sin conexión.
+      </p>
+      <button type="button" class="btn-gold" id="pwaInstallNowBtn" style="display:none; width:100%; margin-bottom:9px;">📲 Instalar en este dispositivo</button>
+      <div class="pwa-guide-tabs" role="tablist">
+        <button type="button" class="pwa-guide-tab active" data-pg="ios">iPhone / iPad</button>
+        <button type="button" class="pwa-guide-tab" data-pg="android">Android</button>
+        <button type="button" class="pwa-guide-tab" data-pg="desktop">Computador</button>
+      </div>
+      <div class="pwa-steps-box" id="pwaStepsBox" style="margin-top:8px;"></div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding-top:9px; border-top:1px dashed rgba(201,151,44,0.45); flex-wrap:wrap;">
+        <button type="button" class="btn-outline" id="pwaCheckUpdateBtn" style="font-size:12px; padding:7px 11px;">🔄 Buscar actualización</button>
+        <span id="pwaUpdateMsg" style="font-size:11px; color:var(--text-muted); flex:1; text-align:right; min-width:140px;">Versión de caché: v12</span>
+      </div>
+    </section>
   </main>
 
   <!-- TAB 5: MI CAMINO (Favoritos, Resaltados y Notas por versículo) -->
@@ -2770,6 +3139,7 @@
           <button class="rctrl-btn" id="fontDecBtn" title="Reducir letra">A−</button>
           <button class="rctrl-btn" id="fontIncBtn" title="Aumentar letra">A+</button>
           <button class="rctrl-btn" id="themeCycleBtn" title="Cambiar fondo">Sepia</button>
+          <button type="button" class="reader-fav-jump" id="readerOpenGuideBtn" title="Guía del libro actual">📘</button>
           <button type="button" class="reader-fav-jump" id="readerOpenExplorerBtn" title="Buscar o ir a cualquier libro y capítulo">🔎</button>
           <button type="button" class="reader-fav-jump" id="readerOpenCaminoBtn" title="Ver favoritos, resaltados y notas">★</button>
         </div>
@@ -2973,6 +3343,10 @@
       <input type="checkbox" id="rstNotesChk" />
       <span><strong>Mis notas personales</strong> de Inicio</span>
     </label>
+    <label class="e5-check-row">
+      <input type="checkbox" id="rstMiniPlansChk" />
+      <span><strong>Planes cortos temáticos</strong> (progreso de los 6 planes)</span>
+    </label>
     <button type="button" class="btn-gold" id="rstBackupFirstBtn" style="width:100%;">💾 Descargar respaldo JSON antes</button>
     <label class="e5-check-row confirm-row">
       <input type="checkbox" id="rstConfirmChk" />
@@ -2982,6 +3356,17 @@
       <button type="button" class="btn-outline" id="rstCancelBtn">Cancelar</button>
       <button type="button" class="btn-danger-solid" id="rstApplyBtn" disabled>🗑️ Borrar seleccionados</button>
     </div>
+  </div>
+</div>
+
+<!-- BOOK GUIDE MODAL (66 LIBROS OFFLINE) -->
+<div class="e5-modal-overlay is-top" id="bookGuideModal" role="dialog" aria-modal="true" aria-label="Guía de los 66 libros de la Biblia">
+  <div class="e5-modal-sheet" id="bookGuideSheet">
+    <div class="vnote-modal-head">
+      <h3 id="bgModalTitle">📘 Guía de los 66 Libros</h3>
+      <button type="button" class="btn-outline" id="bgCloseBtn" style="padding:4px 9px; font-size:12px;">✕</button>
+    </div>
+    <div id="bgModalBody" style="display:flex; flex-direction:column; gap:10px;"></div>
   </div>
 </div>
 
@@ -3841,7 +4226,8 @@ let state = {
   favorites: {},
   highlights: {},
   verseNotes: {},
-  planStartDate: ""
+  planStartDate: "",
+  miniPlans: {}
 };
 
 let readerPrefs = {
@@ -3860,7 +4246,8 @@ let readerPrefs = {
   lastBackupAt: "",
   cardStyle: "navy",
   cardFormat: "square",
-  cardShowBrand: true
+  cardShowBrand: true,
+  installDismissedDate: ""
 };
 
 function isPlainObject(v) {
@@ -3897,6 +4284,7 @@ try {
     if (!isPlainObject(state.highlights)) state.highlights = {};
     if (!isPlainObject(state.verseNotes)) state.verseNotes = {};
     if (typeof state.planStartDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(state.planStartDate)) state.planStartDate = "";
+    if (!isPlainObject(state.miniPlans)) state.miniPlans = {};
   }
 } catch (e) {}
 
@@ -3929,6 +4317,7 @@ try {
     if (!["navy", "cream", "night", "olive"].includes(readerPrefs.cardStyle)) readerPrefs.cardStyle = "navy";
     if (!["square", "story"].includes(readerPrefs.cardFormat)) readerPrefs.cardFormat = "square";
     if (typeof readerPrefs.cardShowBrand !== "boolean") readerPrefs.cardShowBrand = true;
+    if (typeof readerPrefs.installDismissedDate !== "string") readerPrefs.installDismissedDate = "";
   }
 } catch (e) {}
 
@@ -3956,7 +4345,7 @@ function renderOfflineDiag() {
   if (!el) return;
   const onlineTxt = navigator.onLine ? "🟢 En línea" : "📴 Modo sin internet";
   const swActive = ("serviceWorker" in navigator && Boolean(navigator.serviceWorker.controller));
-  const swTxt = swActive ? "Caché offline activa (v11)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
+  const swTxt = swActive ? "Caché offline activa (v12)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
   const persistTxt = storagePersistStatus === true ? "Almacenamiento protegido" : "Guardado local activo";
   el.innerHTML = `<span>${onlineTxt} · ${swTxt}</span><span>${persistTxt}</span>`;
 }
@@ -5730,6 +6119,8 @@ function renderAll() {
   renderSavedSummaryAndCamino();
   renderSavedReflections();
   renderChrono();
+  if (typeof renderMiniPlansPane === "function") renderMiniPlansPane();
+  if (typeof updatePwaUI === "function") updatePwaUI();
 }
 
 
@@ -6189,7 +6580,10 @@ function renderExplorerBooksPane() {
     pane.innerHTML = `
       <div class="explorer-search-card">
         <div class="exp-chap-head">
-          <button type="button" class="sv-act-btn" onclick="selectExplorerBook(null)">← Todos los libros</button>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="sv-act-btn" onclick="selectExplorerBook(null)">← Todos los libros</button>
+            <button type="button" class="sv-act-btn" onclick="openBookGuide(${bIdx})" title="Autor, época, tema y versículo clave">📘 Guía</button>
+          </div>
           <span style="font-size:11.5px; font-weight:700; color:var(--text-muted);">${chList.length} ${chList.length === 1 ? "capítulo" : "capítulos"}${bookSaved ? ` · ★ ${bookSaved}` : ""}</span>
         </div>
         <div style="font-family:Georgia,serif; font-size:19px; font-weight:700; color:inherit;">${escapeHtml(bName)}</div>
@@ -6450,7 +6844,7 @@ function getBackupTimestampNow() {
 
 function buildFullBackupPayload() {
   return Object.assign({}, state, {
-    backupVersion: 2,
+    backupVersion: 3,
     appName: "Mi Plan Bíblico 365",
     exportedAt: new Date().toISOString(),
     prefs: {
@@ -6745,7 +7139,7 @@ function sanitizeImportedBackup(rawObj) {
   if ("books" in rawObj && !("progress" in rawObj)) {
     throw new Error("Ese parece ser un archivo de Biblia (biblia.json). Para cargarla usa «Cargar biblia.json» arriba.");
   }
-  const hasKnownKey = ["progress", "reflections", "notes", "favorites", "highlights", "verseNotes", "planStartDate"].some(k => k in rawObj);
+  const hasKnownKey = ["progress", "reflections", "notes", "favorites", "highlights", "verseNotes", "planStartDate", "miniPlans"].some(k => k in rawObj);
   if (!hasKnownKey) throw new Error("Este JSON no parece ser un respaldo de Mi Plan Bíblico 365.");
 
   const cleanProgress = {};
@@ -6803,6 +7197,8 @@ function sanitizeImportedBackup(rawObj) {
     ? rawObj.planStartDate
     : "";
 
+  const cleanMiniPlans = sanitizeMiniPlansMap(rawObj.miniPlans);
+
   let cleanPrefs = null;
   if (isPlainObject(rawObj.prefs)) {
     cleanPrefs = rawObj.prefs;
@@ -6816,6 +7212,7 @@ function sanitizeImportedBackup(rawObj) {
     highlights: cleanHls,
     verseNotes: cleanVNotes,
     planStartDate: cleanStart,
+    miniPlans: cleanMiniPlans,
     prefs: cleanPrefs,
     exportedAt: typeof rawObj.exportedAt === "string" ? rawObj.exportedAt : "",
     backupVersion: Number(rawObj.backupVersion) || 1
@@ -6846,6 +7243,7 @@ function openImportBackupModal(cleanData, fileName) {
     ["🖍 Resaltados", Object.keys(cleanData.highlights).length, Object.keys(state.highlights || {}).length],
     ["📝 Notas por vers.", Object.keys(cleanData.verseNotes).length, Object.keys(state.verseNotes || {}).length],
     ["Notas personales", cleanData.notes.trim() ? `${cleanData.notes.length} car.` : "Vacío", (state.notes || "").trim() ? `${state.notes.length} car.` : "Vacío"],
+    ["Planes cortos", `${countMiniPlansDays(cleanData.miniPlans)} días`, `${countMiniPlansDays(state.miniPlans)} días`],
     ["Fecha de inicio", cleanData.planStartDate ? formatDateLongEs(cleanData.planStartDate) : "—", state.planStartDate ? formatDateLongEs(state.planStartDate) : "—"]
   ];
   tbody.innerHTML = rows.map(([lbl, a, b]) => `<tr><td>${lbl}</td><td class="num">${a}</td><td class="num">${b}</td></tr>`).join("");
@@ -6890,7 +7288,8 @@ function applyImportBackup(mode) {
       favorites: inc.favorites,
       highlights: inc.highlights,
       verseNotes: inc.verseNotes,
-      planStartDate: inc.planStartDate
+      planStartDate: inc.planStartDate,
+      miniPlans: inc.miniPlans || {}
     };
   } else {
     const rank = { "Pendiente": 0, "En progreso": 1, "Leído": 2 };
@@ -6936,6 +7335,19 @@ function applyImportBackup(mode) {
       if (!en || iTime > eTime) state.verseNotes[k] = inN;
     });
     if (!state.planStartDate && inc.planStartDate) state.planStartDate = inc.planStartDate;
+    if (!isPlainObject(state.miniPlans)) state.miniPlans = {};
+    Object.keys(inc.miniPlans || {}).forEach(pid => {
+      if (!isPlainObject(state.miniPlans[pid])) state.miniPlans[pid] = {};
+      Object.keys(inc.miniPlans[pid]).forEach(dk => {
+        const incD = inc.miniPlans[pid][dk];
+        const exD = state.miniPlans[pid][dk];
+        if (!exD || !exD.done) {
+          state.miniPlans[pid][dk] = Object.assign({}, incD);
+        } else if (incD.date && (!exD.date || incD.date < exD.date)) {
+          exD.date = incD.date;
+        }
+      });
+    });
   }
 
   if (wantPrefs) applyImportedPrefs(inc.prefs);
@@ -6956,6 +7368,8 @@ function openResetPlanModal() {
   document.getElementById("rstReflChk").checked = false;
   document.getElementById("rstSavedChk").checked = false;
   document.getElementById("rstNotesChk").checked = false;
+  const rstMiniEl = document.getElementById("rstMiniPlansChk");
+  if (rstMiniEl) rstMiniEl.checked = false;
   document.getElementById("rstConfirmChk").checked = false;
   syncResetApplyBtn();
   modal.classList.add("open");
@@ -6967,7 +7381,7 @@ function closeResetPlanModal() {
 }
 
 function syncResetApplyBtn() {
-  const any = ["rstProgressChk", "rstReflChk", "rstSavedChk", "rstNotesChk"].some(id => {
+  const any = ["rstProgressChk", "rstReflChk", "rstSavedChk", "rstNotesChk", "rstMiniPlansChk"].some(id => {
     const el = document.getElementById(id);
     return el && el.checked;
   });
@@ -6981,7 +7395,9 @@ function applyResetPlan() {
   const rRefl = document.getElementById("rstReflChk").checked;
   const rSaved = document.getElementById("rstSavedChk").checked;
   const rNotes = document.getElementById("rstNotesChk").checked;
-  if (!rProg && !rRefl && !rSaved && !rNotes) return;
+  const rMiniEl = document.getElementById("rstMiniPlansChk");
+  const rMini = Boolean(rMiniEl && rMiniEl.checked);
+  if (!rProg && !rRefl && !rSaved && !rNotes && !rMini) return;
 
   if (rProg) {
     state.progress = {};
@@ -6997,6 +7413,7 @@ function applyResetPlan() {
     state.verseNotes = {};
   }
   if (rNotes) state.notes = "";
+  if (rMini) state.miniPlans = {};
 
   saveState("Progreso seleccionado reiniciado");
   closeResetPlanModal();
@@ -7276,6 +7693,8 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
   const vcM = document.getElementById("verseCardModal");
   if (vcM && vcM.classList.contains("open")) { closeVerseCardModal(); return; }
+  const bgM = document.getElementById("bookGuideModal");
+  if (bgM && bgM.classList.contains("open")) { closeBookGuideModal(); return; }
   const impM = document.getElementById("importBackupModal");
   if (impM && impM.classList.contains("open")) { closeImportBackupModal(); return; }
   const rstM = document.getElementById("resetPlanModal");
@@ -7810,6 +8229,548 @@ document.getElementById("vcCopyTextBtn").addEventListener("click", () => {
 });
 document.getElementById("vcDownloadBtn").addEventListener("click", downloadVerseCardPng);
 document.getElementById("vcShareBtn").addEventListener("click", shareVerseCardPng);
+
+
+// ---------- ETAPA 6: GUÍA DE LOS 66 LIBROS, PLANES CORTOS TEMÁTICOS & PWA ----------
+const BOOK_GUIDES = [[0, "Pentateuco", "Moisés (tradicional)", "c. 1445–1405 a. C.", "Orígenes y pacto de Dios", "Relata la creación del mundo, la entrada del pecado y el diluvio. Luego sigue la historia de Abraham, Isaac, Jacob y José, mostrando cómo Dios inicia su plan de redención con una familia.", 1, 1, "Dios es el creador soberano de todo lo que existe."], [1, "Pentateuco", "Moisés (tradicional)", "c. 1445–1405 a. C.", "Liberación y presencia de Dios", "Narra la salida de Israel de la esclavitud en Egipto, el cruce del mar Rojo y la entrega de la ley en el Sinaí. Culmina con la construcción del tabernáculo para que Dios habite en medio de su pueblo.", 14, 14, "Dios pelea por su pueblo y lo llama a confiar con calma."], [2, "Pentateuco", "Moisés (tradicional)", "c. 1445–1405 a. C.", "Santidad y adoración", "Presenta instrucciones sobre los sacrificios, el sacerdocio y la vida diaria de Israel. Su mensaje central es que un Dios santo invita a su pueblo a vivir apartado y amar al prójimo.", 19, 18, "La santidad se refleja en el amor práctico al prójimo."], [3, "Pentateuco", "Moisés (tradicional)", "c. 1445–1405 a. C.", "Fidelidad en el desierto", "Documenta los censos y el peregrinar de Israel durante casi cuarenta años en el desierto. Aunque la incredulidad retrasa la entrada a la tierra prometida, Dios mantiene sus promesas y guía a una nueva generación.", 6, 24, "La bendición y el cuidado fiel de Dios acompañan a su pueblo."], [4, "Pentateuco", "Moisés (tradicional)", "c. 1405 a. C.", "Renovación del pacto", "Reúne los últimos discursos de Moisés en las llanuras de Moab antes de cruzar el Jordán. Llama a Israel a recordar la fidelidad pasada de Dios y obedecerlo de corazón en la tierra prometida.", 31, 6, "Valor y firmeza porque Dios nunca deja ni desampara a los suyos."], [5, "Histórico", "Josué (tradicional)", "c. 1405–1375 a. C.", "Conquista y cumplimiento de promesas", "Describe la entrada en Canaán, la conquista de la tierra y su reparto entre las doce tribus. Subraya que Dios cumple cada palabra que promete cuando su pueblo camina en obediencia.", 1, 9, "Dios manda esforzarse y ser valientes porque Él está presente en todo lugar."], [6, "Histórico", "Samuel (tradicional)", "c. 1050–1000 a. C.", "Ciclos de infidelidad y rescate", "Muestra el período entre Josué y la monarquía, marcado por un ciclo repetitivo de desobediencia, opresión, clamor y liberación. Dios levanta jueces imperfectos para rescatar a un pueblo necesitado de un verdadero Rey.", 21, 25, "Retrato de una época de caos moral cuando faltaba liderazgo fiel a Dios."], [7, "Histórico", "Samuel / anónimo", "c. 1010 a. C. (ambientado en Jueces)", "Redención y lealtad", "Cuenta la historia de Noemí, la lealtad de Rut la moabita y la bondad de Booz como pariente redentor. En medio de tiempos oscuros, prepara el linaje del rey David y del Mesías.", 1, 16, "Fidelidad incondicional de Rut al unirse al pueblo y al Dios de Israel."], [8, "Histórico", "Samuel, Natán y Gad (trad.)", "c. 1050–930 a. C.", "El paso a la monarquía", "Acompaña el ministerio del profeta Samuel, el reinado fallido de Saúl y la unción del joven David. Enseña que Dios no juzga por la apariencia externa, sino que busca corazones obedientes.", 16, 7, "Dios mira el corazón y no solo lo que ven los ojos humanos."], [9, "Histórico", "Natán y Gad (trad.)", "c. 1010–970 a. C.", "El pacto eterno con David", "Relata el reinado de David en Jerusalén, sus victorias, su caída moral y su arrepentimiento sincero. Recoge la promesa de un reino eterno establecido en su descendencia.", 22, 31, "Los caminos de Dios son perfectos y Él es escudo para quienes confían en Él."], [10, "Histórico", "Jeremías (tradicional)", "c. 970–853 a. C.", "Sabiduría y división del reino", "Comienza con la gloria de Salomón y la construcción del templo, pero pronto registra la división en Israel y Judá. Destaca la fidelidad de Dios frente a los reyes idólatras y el ministerio de Elías.", 8, 56, "Ninguna palabra buena de las promesas de Dios ha dejado de cumplirse."], [11, "Histórico", "Jeremías (tradicional)", "c. 853–586 a. C.", "Profetas, decadencia y exilio", "Continúa la historia paralela de los dos reinos y el ministerio de Eliseo hasta las caídas de Samaria y Jerusalén. Advierte con claridad sobre las consecuencias de ignorar repetidamente la voz de Dios.", 19, 15, "La oración de Ezequías que reconoce a Dios como único soberano de todos los reinos."], [12, "Histórico", "Esdras (tradicional)", "c. 450–425 a. C.", "Linaje, adoración y reino", "Repasa las genealogías desde Adán y vuelve a contar el reinado de David con énfasis en el templo y la alabanza. Busca animar a la comunidad que regresó del exilio recordándole su identidad espiritual.", 16, 11, "Llamado a buscar continuamente a Dios y su fortaleza."], [13, "Histórico", "Esdras (tradicional)", "c. 450–425 a. C.", "El templo y la renovación", "Enfoca el reinado de Salomón y la historia de Judá resaltando los avivamientos liderados por reyes fieles. Concluye con el decreto que abre el camino para volver del exilio y reconstruir el templo.", 7, 14, "La humildad, la oración y el arrepentimiento abren paso a la restauración de Dios."], [14, "Histórico", "Esdras (tradicional)", "c. 450–430 a. C.", "Retorno y reconstrucción espiritual", "Narra el regreso de los exiliados desde Babilonia, la reconstrucción del templo y la reforma moral impulsada por Esdras. Subraya la importancia de volver a centrar la vida comunitaria en las Escrituras.", 7, 10, "Ejemplo de estudio diligente, obediencia personal y enseñanza fiel de la Palabra."], [15, "Histórico", "Nehemías y Esdras", "c. 445–425 a. C.", "Reconstrucción de muros y fe", "Relata cómo Nehemías lidera en oración y acción la reconstrucción de los muros de Jerusalén en 52 días pese a la oposición. Después muestra la renovación espiritual del pueblo al escuchar la ley.", 8, 10, "El gozo que proviene de Dios es la verdadera fortaleza de su pueblo."], [16, "Histórico", "Mardoqueo / anónimo", "c. 470–450 a. C.", "Providencia silenciosa de Dios", "Ambientado en el imperio persa, cuenta cómo Dios preserva al pueblo judío del exterminio mediante la valentía de Ester y Mardoqueo. Aunque no menciona el nombre de Dios, su mano soberana guía cada detalle.", 4, 14, "Dios coloca a las personas en el lugar y momento justos para sus propósitos."], [17, "Poético / Sapiencial", "Anónimo (tradición patriarcal)", "Época patriarcal (datación debatida)", "Sufrimiento y soberanía divina", "Explora la difícil pregunta de por qué sufren los justos a través de la prueba de Job y los diálogos con sus amigos. El libro no ofrece respuestas fáciles, sino un encuentro transformador con la sabiduría de Dios.", 42, 2, "Reconocimiento humilde de que Dios todo lo puede y ningún propósito suyo se frustra."], [18, "Poético / Sapiencial", "David, Asaf, hijos de Coré y otros", "c. 1400–450 a. C.", "Alabanza, lamento y confianza", "Es el himnario y libro de oraciones de Israel, compuesto por 150 poemas para cada estación del alma. Expresa adoración, gratitud, dolor honesto, arrepentimiento y esperanza en el Dios fiel.", 23, 1, "Dios es el pastor cercano que guía, cuida y suple cada necesidad."], [19, "Poético / Sapiencial", "Salomón, Agur y Lemuel", "c. 970–700 a. C.", "Sabiduría para la vida diaria", "Reúne dichos breves y consejos prácticos sobre decisiones, palabras, familia, trabajo e integridad. Enseña que la verdadera sabiduría comienza con el respeto reverente hacia Dios.", 3, 5, "Invitación a confiar plenamente en Dios por encima del propio entendimiento."], [20, "Poético / Sapiencial", "Salomón / el Predicador", "c. 935 a. C.", "Sentido real de la vida", "Examina con sinceridad la brevedad de la vida, los logros, el placer y las riquezas «debajo del sol». Concluye que solo una relación reverente con el Creador da propósito duradero a cada etapa.", 12, 13, "La conclusión sabia de la vida: reverenciar a Dios y obedecer sus mandamientos."], [21, "Poético / Sapiencial", "Salomón (tradicional)", "c. 965 a. C.", "Belleza y fidelidad del amor", "Canta en lenguaje poético la alegría, el deseo y la entrega mutua del amor dentro del matrimonio. A lo largo de la historia también ha inspirado reflexiones sobre el amor fiel de Dios por su pueblo.", 8, 7, "El amor verdadero resiste pruebas y no puede comprarse ni apagarse."], [22, "Profeta mayor", "Isaías, hijo de Amoz", "c. 740–680 a. C.", "Juicio, consuelo y el Mesías", "Denuncia la injusticia de Judá y anuncia la disciplina del exilio, pero rebosa de esperanza en la restauración venidera. Contiene claras profecías sobre el Siervo sufriente y el reino glorioso de Dios.", 40, 31, "Quienes esperan en Dios reciben nuevas fuerzas para seguir caminando."], [23, "Profeta mayor", "Jeremías", "c. 627–585 a. C.", "Fidelidad en tiempos de crisis", "Llama a Judá al arrepentimiento durante sus últimas décadas antes de la caída de Jerusalén. Aun en medio del rechazo y las lágrimas, promete un nuevo pacto escrito en el corazón.", 29, 11, "Promesa de pensamientos de paz y un futuro con esperanza para su pueblo."], [24, "Profeta mayor", "Jeremías (tradicional)", "c. 586 a. C.", "Duelo y misericordia renovada", "Son cinco poemas de lamento por la destrucción de Jerusalén y el sufrimiento de sus habitantes. En el mismísimo centro del dolor resplandece la certeza de que la misericordia de Dios se renueva cada mañana.", 3, 22, "La misericordia fiel de Dios es la razón por la que su pueblo no es consumido."], [25, "Profeta mayor", "Ezequiel", "c. 593–571 a. C.", "Gloria de Dios y corazón nuevo", "Desde el exilio en Babilonia, Ezequiel comunica visiones impactantes sobre la partida de la gloria divina por el pecado y su futura restauración. Promete un nuevo espíritu y vida para los huesos secos.", 36, 26, "Dios promete dar un corazón nuevo y transformar lo endurecido."], [26, "Profeta mayor", "Daniel", "c. 605–536 a. C.", "Soberanía de Dios en los imperios", "Combina relatos de jóvenes fieles en Babilonia y Persia con visiones apocalípticas del futuro de las naciones. Afirma que ningún imperio humano escapa al control eterno del Dios Altísimo.", 2, 21, "Dios gobierna el tiempo, la historia y el destino de todos los gobernantes."], [27, "Profeta menor", "Oseas", "c. 755–715 a. C.", "Amor fiel ante la infidelidad", "A través del matrimonio de Oseas con Gomer, ilustra el dolor de Dios por la idolatría de Israel y su amor persistente. Exhorta al pueblo a volver al conocimiento verdadero y a la misericordia.", 6, 6, "Dios valora más la misericordia y el amor leal que los rituales vacíos."], [28, "Profeta menor", "Joel", "Datación debatida (c. 835 o 500 a. C.)", "El día del Señor y el Espíritu", "Usa una devastadora plaga de langostas como llamado urgente al arrepentimiento genuino. Promete restauración completa y el derramamiento del Espíritu de Dios sobre todas las generaciones.", 2, 28, "Promesa profética del derramamiento del Espíritu Santo sobre toda carne."], [29, "Profeta menor", "Amós", "c. 760–750 a. C.", "Justicia social y rectitud", "Un pastor llamado a profetizar contra la prosperidad injusta del reino del norte. Recuerda que Dios rechaza las ceremonias religiosas cuando se oprime al pobre y se ignora la equidad.", 5, 24, "Llamado a que la justicia y la rectitud fluyan de manera constante."], [30, "Profeta menor", "Abdías", "Datación debatida (c. 845 o 586 a. C.)", "Humildad frente al orgullo", "Es el libro más breve del Antiguo Testamento. Pronuncia juicio contra Edom por su soberbia y crueldad hacia Judá, y reafirma que el reino final pertenece al Señor.", 1, 15, "Certeza de la justicia divina y de que cada nación responde por sus actos."], [31, "Profeta menor", "Jonás", "c. 760 a. C.", "Compasión por las naciones", "Relata la huida del profeta Jonás ante el encargo de predicar en Nínive y la misericordia de Dios al perdonar la ciudad arrepentida. Confronta los prejuicios del profeta con el alcance universal de la gracia.", 2, 9, "La salvación pertenece por completo a Dios y no a méritos propios."], [32, "Profeta menor", "Miqueas", "c. 735–700 a. C.", "Justicia, misericordia y el Mesías", "Denuncia la corrupción de líderes y falsos profetas tanto en Samaria como en Jerusalén. Resume lo que Dios desea de su pueblo y anuncia que el libertador nacerá en Belén.", 6, 8, "Lo esencial que Dios pide: actuar con justicia, amar la misericordia y caminar con humildad."], [33, "Profeta menor", "Nahúm", "c. 663–612 a. C.", "Justicia contra la opresión", "Anuncia la caída definitiva de Nínive más de un siglo después del tiempo de Jonás. Recuerda a Judá que la paciencia de Dios nunca significa indiferencia ante la maldad.", 1, 7, "Dios es refugio seguro en el día de angustia para quienes confían en Él."], [34, "Profeta menor", "Habacuc", "c. 609–605 a. C.", "De la duda a la confianza", "Presenta un diálogo honesto entre el profeta y Dios sobre la injusticia y el uso de Babilonia. Termina con un cántico de gozo confiado incluso cuando todo alrededor parece escasear.", 3, 18, "El profeta decide alegrarse en el Dios de su salvación pese a las circunstancias."], [35, "Profeta menor", "Sofonías", "c. 640–625 a. C.", "Día de juicio y canto de gozo", "Advierte sobre el día de juicio venidero contra la complacencia espiritual y las naciones vecinas. Luego pinta la ternura de un Dios que guarda a un remanente humilde y se goza sobre él.", 3, 17, "Dios habita como poderoso salvador que se regocija con amor sobre su pueblo."], [36, "Profeta menor", "Hageo", "520 a. C.", "Prioridades y ánimo para reedificar", "Tras el regreso del exilio, el pueblo había descuidado la obra del templo por sus propios intereses. En cuatro mensajes breves, Hageo los anima a poner a Dios primero con la promesa de su presencia.", 2, 9, "Promesa de que la gloria venidera del templo superará a la anterior."], [37, "Profeta menor", "Zacarías", "520–480 a. C.", "Visión del Rey venidero", "Acompaña a Hageo animando la reconstrucción del templo mediante visiones nocturnas y profecías mesiánicas. Anticipa al Rey humilde que entrará en Jerusalén y traerá limpieza y paz.", 4, 6, "La obra de Dios no avanza por poder humano, sino por su Espíritu."], [38, "Profeta menor", "Malaquías", "c. 435–420 a. C.", "Fidelidad antes del silencio", "Cierra el Antiguo Testamento confrontando el cansancio espiritual, la apatía en las ofrendas y la infidelidad en los pactos familiares. Promete un mensajero que preparará el camino del Señor.", 3, 6, "La inmutabilidad de Dios sostiene la esperanza de su pueblo."], [39, "Evangelio", "Mateo (tradicional)", "c. 55–65 d. C.", "Jesús, el Rey y Mesías prometido", "Dirigido especialmente a lectores de trasfondo judío, muestra cómo Jesús cumple las promesas del Antiguo Testamento. Organiza sus enseñanzas en cinco grandes discursos, empezando por el Sermón del Monte.", 28, 19, "La Gran Comisión de hacer discípulos a todas las naciones."], [40, "Evangelio", "Juan Marcos (tradicional)", "c. 55–65 d. C.", "Jesús, el Siervo poderoso", "El evangelio más breve y dinámico, centrado en las acciones, milagros y autoridad de Jesús. Enfatiza que el camino del Mesías es la entrega humilde en la cruz como rescate para muchos.", 10, 45, "Jesús no vino para ser servido, sino para servir y dar su vida."], [41, "Evangelio", "Lucas", "c. 60–62 d. C.", "Salvación para todos", "Un relato ordenado y cuidadoso que resalta la compasión de Jesús por los marginados, las mujeres, los pobres y los gentiles. Incluye parábolas inolvidables como el buen samaritano y el hijo pródigo.", 19, 10, "La misión del Hijo del Hombre: buscar y salvar lo perdido."], [42, "Evangelio", "Juan (tradicional)", "c. 85–95 d. C.", "Creer en el Hijo de Dios", "Mediante siete señales y profundas conversaciones, revela que Jesús es el Verbo eterno hecho carne. Fue escrito con el claro propósito de que el lector crea en Cristo y tenga vida en su nombre.", 3, 16, "Resumen del evangelio: el amor de Dios al dar a su Hijo único."], [43, "Historia apostólica", "Lucas", "c. 62–64 d. C.", "Expansión del evangelio por el Espíritu", "Continúa el evangelio de Lucas contando el nacimiento de la iglesia en Pentecostés y la difusión de la fe desde Jerusalén hasta Roma. Destaca la obra del Espíritu Santo a través de Pedro, Esteban y Pablo.", 1, 8, "El Espíritu Santo capacita a los creyentes para ser testigos hasta lo último de la tierra."], [44, "Epístola paulina", "Pablo", "c. 57 d. C.", "La justicia de Dios por la fe", "Es la exposición más amplia de Pablo sobre el evangelio: la necesidad universal de salvación, la justificación por gracia mediante la fe, la vida en el Espíritu y la ética práctica del amor cristiano.", 1, 16, "El evangelio es poder de Dios para salvación a todo aquel que cree."], [45, "Epístola paulina", "Pablo", "c. 55 d. C.", "Unidad, santidad y amor en la iglesia", "Responde a divisiones internas, desafíos éticos y preguntas sobre el culto, los dones espirituales y la resurrección en Corinto. En el corazón de la carta define el amor como el camino más excelente.", 13, 13, "Permanecen la fe, la esperanza y el amor, siendo el mayor de ellos el amor."], [46, "Epístola paulina", "Pablo", "c. 55–56 d. C.", "Fuerza en medio de la debilidad", "Es la carta más personal de Pablo, escrita para consolar, reconciliar y defender su ministerio frente a opositores. Enseña que el poder de Cristo se perfecciona en la debilidad humana.", 5, 17, "En Cristo toda persona es hecha nueva creación."], [47, "Epístola paulina", "Pablo", "c. 48–55 d. C. (datación debatida)", "Libertad en la gracia", "Defiende con firmeza que la salvación no depende de obras de la ley, sino únicamente de la fe en Cristo. Muestra que la verdadera libertad cristiana se expresa en amor y el fruto del Espíritu.", 2, 20, "Una vida nueva vivida por la fe en el Hijo de Dios."], [48, "Epístola paulina", "Pablo", "c. 60–62 d. C.", "Identidad en Cristo y unidad", "Despliega la grandeza del plan eterno de Dios de unir todas las cosas en Cristo y formar una sola familia. Luego traduce esas verdades a la humildad, la familia y la armadura espiritual.", 2, 8, "La salvación es un regalo por gracia mediante la fe, no por méritos humanos."], [49, "Epístola paulina", "Pablo", "c. 61–62 d. C.", "Gozo y firmeza en Cristo", "Escrita desde prisión, rebosa de gratitud, ánimo y gozo profundo. Presenta el ejemplo de humildad de Jesús y enseña a descansar en la paz de Dios ante cualquier circunstancia.", 4, 13, "Fortaleza suficiente en Cristo para afrontar tanto escasez como abundancia."], [50, "Epístola paulina", "Pablo", "c. 60–62 d. C.", "Supremacía y suficiencia de Cristo", "Responde a enseñanzas que mezclaban la fe con filosofías y ritos humanos. Exalta a Cristo como Creador y cabeza de la iglesia, en quien habita toda la plenitud de Dios.", 3, 16, "Llamado a que la palabra de Cristo habite ricamente en la comunidad."], [51, "Epístola paulina", "Pablo", "c. 50–51 d. C.", "Esperanza ante el regreso de Cristo", "Una de las primeras cartas de Pablo, llena de afecto para una iglesia joven que sufría persecución. Anima a vivir en santidad, trabajo honrado y esperanza por la venida del Señor.", 5, 16, "Exhortación breve a mantener el gozo en el Señor."], [52, "Epístola paulina", "Pablo", "c. 51 d. C.", "Perseverancia y claridad", "Corrige confusiones sobre el día del Señor y fortalece a creyentes que seguían enfrentando pruebas. Llama a mantenerse firmes en la enseñanza recibida y a trabajar con responsabilidad.", 3, 3, "Confianza en la fidelidad del Señor para afirmar y guardar a los suyos."], [53, "Epístola paulina", "Pablo", "c. 63–65 d. C.", "Liderazgo y sana doctrina", "Instruye al joven Timoteo sobre cómo cuidar la iglesia en Éfeso, refutar enseñanzas erróneas y fomentar una vida de piedad. Presenta principios duraderos para el carácter de los líderes.", 4, 12, "Estímulo a ser ejemplo de fe, pureza y palabra aun siendo joven."], [54, "Epístola paulina", "Pablo", "c. 66–67 d. C.", "Fidelidad hasta el final", "Es la última carta conocida de Pablo, escrita desde su encarcelamiento final en Roma. Exhorta a Timoteo a avivar su llamado, predicar la Palabra a tiempo y soportar dificultades por el evangelio.", 3, 16, "Afirmación de la inspiración y utilidad práctica de toda la Escritura."], [55, "Epístola paulina", "Pablo", "c. 63–65 d. C.", "Gracia que transforma la conducta", "Encarga a Tito organizar las iglesias de Creta y nombrar líderes íntegros. Enlaza continuamente la sana doctrina con una vida de buenas obras que adorne el evangelio.", 3, 5, "La salvación nace de la misericordia y la renovación del Espíritu."], [56, "Epístola paulina", "Pablo", "c. 60–62 d. C.", "Reconciliación y hermandad", "Carta breve y delicada en la que Pablo intercede por Onésimo ante su amo Filemón. Muestra cómo el evangelio transforma las relaciones sociales convirtiendo a las personas en hermanos amados.", 1, 16, "El evangelio dignifica y reconcilia las relaciones como verdadera hermandad."], [57, "Epístola general", "Anónimo (autoría debatida)", "c. 64–69 d. C.", "La superioridad de Cristo", "Exalta a Jesús como superior a los ángeles, a Moisés y al antiguo sacerdocio, pues su sacrificio abrió acceso definitivo a Dios. Anima a los creyentes tentados a retroceder a perseverar con fe.", 11, 1, "Definición clásica de la fe como certeza y convicción en las promesas de Dios."], [58, "Epístola general", "Santiago, hermano del Señor", "c. 45–49 d. C. (datación debatida)", "Fe visible en la práctica", "Con estilo cercano a la sabiduría del Antiguo Testamento, trata temas muy concretos: pruebas, dominio de la lengua, trato imparcial, humildad y oración. Insiste en que la fe viva se demuestra con obras.", 1, 22, "Exhortación a no solo oír la Palabra, sino llevarla a la práctica."], [59, "Epístola general", "Pedro", "c. 62–64 d. C.", "Esperanza viva en el sufrimiento", "Dirigida a cristianos dispersos y presionados por su fe, les recuerda su identidad como pueblo elegido y su herencia incorruptible. Los llama a responder al sufrimiento con santidad y esperanza.", 5, 7, "Invitación a entregar toda ansiedad a Dios porque Él cuida personalmente de cada creyente."], [60, "Epístola general", "Pedro", "c. 65–68 d. C.", "Crecer en verdad frente al error", "Advierte contra falsos maestros que distorsionaban la gracia y negaban el regreso de Cristo. Anima a recordar las Escrituras y crecer constantemente en el conocimiento del Salvador.", 3, 18, "Llamado final a madurar continuamente en gracia y conocimiento de Jesús."], [61, "Epístola general", "Juan (tradicional)", "c. 85–95 d. C.", "Caminar en luz, verdad y amor", "Escribe para asegurar a los creyentes que tienen vida eterna y protegerlos de doctrinas engañosas sobre la persona de Jesús. Señala la obediencia y el amor fraterno como marcas reales de la fe.", 1, 9, "Promesa de perdón y limpieza al confesar los pecados con sinceridad."], [62, "Epístola general", "Juan, el anciano (trad.)", "c. 85–95 d. C.", "Verdad y discernimiento en amor", "Una carta muy breve que celebra a quienes caminan en la verdad y el amor. A la vez advierte con firmeza contra apoyar a quienes niegan la venida real de Jesucristo.", 1, 6, "El amor verdadero se expresa caminando en los mandamientos de Dios."], [63, "Epístola general", "Juan, el anciano (trad.)", "c. 85–95 d. C.", "Hospitalidad y servicio fiel", "Felicita a Gayo por su generosa hospitalidad con los misioneros, reprende el orgullo controlador de Diótrefes y recomienda el buen testimonio de Demetrio.", 1, 2, "Oración afectuosa de bienestar integral y salud espiritual."], [64, "Epístola general", "Judas, hermano de Jacobo", "c. 65–80 d. C.", "Defender la fe entregada", "Usa ejemplos del Antiguo Testamento para desenmascarar a personas que convertían la gracia en excusa para el pecado. Cierra con una de las bendiciones más hermosas del Nuevo Testamento.", 1, 3, "Llamado firme a cuidar y defender la fe cristiana recibida."], [65, "Profético / Apocalíptico", "Juan (tradicional)", "c. 95 d. C.", "Victoria final de Cristo", "Dirigido a siete iglesias de Asia Menor en tiempos de presión, abre una ventana simbólica al trono celestial. Asegura que Cristo vence todo mal y culminará la historia con cielos nuevos y tierra nueva.", 21, 4, "Promesa de consuelo eterno donde Dios enjugará toda lágrima."]];
+const MINI_PLANS = [{"id": "paz-tormenta", "icon": "🕊️", "title": "Paz en medio de la tormenta", "desc": "7 lecturas para soltar la ansiedad y descansar en la cercanía de Dios.", "days": [[1, "El Pastor que me sostiene", "Salmos 23", 18, 23, "", "Lee despacio y destaca la frase que más necesitas recordar hoy."], [2, "Dios como refugio seguro", "Salmos 46", 18, 46, "", "Aun si todo cambia alrededor, Dios sigue siendo pronto auxilio."], [3, "Bajo las alas del Altísimo", "Salmos 91", 18, 91, "", "Entrega en oración los temores que hoy ocupan tu mente."], [4, "Fuerzas renovadas", "Isaías 40", 22, 40, "31", "Cuando las fuerzas propias se agotan, esperar en Dios renueva el ánimo."], [5, "Descanso sin afán", "Mateo 6", 39, 6, "33", "Observa cómo Jesús invita a cambiar la preocupación por confianza."], [6, "La paz que Jesús deja", "Juan 14", 42, 14, "27", "Su paz no depende de que todo esté perfecto, sino de su presencia."], [7, "Oración y gratitud", "Filipenses 4", 49, 4, "6", "Convierte hoy cada inquietud en una oración agradecida."]]}, {"id": "vida-jesus", "icon": "✝️", "title": "Vida y enseñanzas de Jesús", "desc": "14 días recorriendo los momentos y mensajes esenciales de los evangelios.", "days": [[1, "El Verbo hecho carne", "Juan 1", 42, 1, "1", "Contempla quién es Jesús desde el principio de toda la historia."], [2, "Nacimiento y anuncio", "Lucas 2", 41, 2, "10", "Dios eligió la humildad para traer buenas noticias de gran gozo."], [3, "El bautismo y llamado", "Mateo 3", 39, 3, "17", "Antes de su primer milagro, Jesús recibe la afirmación del Padre."], [4, "El Sermón del Monte", "Mateo 5", 39, 5, "3", "El corazón del reino: humildad, misericordia, pureza y paz."], [5, "La casa sobre la roca", "Mateo 7", 39, 7, "24", "Oír a Jesús es valioso; poner en práctica sus palabras sostiene."], [6, "Nuevo nacimiento y amor", "Juan 3", 42, 3, "16", "La conversación con Nicodemo revela el corazón salvador de Dios."], [7, "Autoridad y compasión", "Marcos 4", 40, 4, "39", "Incluso los vientos y el mar obedecen la voz del Señor."], [8, "Parábolas de gracia", "Lucas 15", 41, 15, "20", "Tres historias que retratan la alegría del Padre al encontrar al perdido."], [9, "El buen pastor", "Juan 10", 42, 10, "11", "Jesús conoce a sus ovejas por nombre y da su vida por ellas."], [10, "Fe y restauración", "Juan 11", 42, 11, "25", "Jesús llora con los que sufren y se revela como resurrección y vida."], [11, "Servicio humilde", "Juan 13", 42, 13, "34", "El distintivo del discípulo es amar como Él nos amó."], [12, "La cruz y el rescate", "Lucas 23", 41, 23, "34", "Aun en el dolor extremo, Jesús responde con perdón y compasión."], [13, "La tumba vacía", "Juan 20", 42, 20, "31", "La resurrección confirma la esperanza viva de todo creyente."], [14, "La misión continúa", "Mateo 28", 39, 28, "19", "No vamos solos: Jesús promete estar con nosotros todos los días."]]}, {"id": "sabiduria", "icon": "💡", "title": "Sabiduría para cada día", "desc": "7 lecturas prácticas sobre decisiones, carácter, palabras y propósito.", "days": [[1, "El principio de la sabiduría", "Proverbios 1", 19, 1, "7", "La sabiduría real comienza con respeto humilde hacia Dios."], [2, "Confianza en las decisiones", "Proverbios 3", 19, 3, "5", "Reconocer a Dios en cada paso endereza el camino."], [3, "Cuidar el corazón", "Proverbios 4", 19, 4, "23", "Lo que guardas en tu corazón moldea el rumbo de tu vida."], [4, "Valor de las palabras", "Proverbios 15", 19, 15, "1", "Una respuesta apacible apaga tensiones y construye puentes."], [5, "Tiempo para todo", "Eclesiastés 3", 20, 3, "1", "Aprende a recibir con serenidad la estación que hoy vives."], [6, "Pedir sabiduría en fe", "Santiago 1", 58, 1, "5", "Dios da sabiduría generosamente cuando se la pedimos con fe."], [7, "Sabiduría de lo alto", "Santiago 3", 58, 3, "17", "Compara la sabiduría pura y pacífica con la ambición egoísta."]]}, {"id": "fe-esperanza", "icon": "🌟", "title": "Fe, esperanza y promesa", "desc": "7 pasajes clave para afirmar tu confianza en las promesas de Dios.", "days": [[1, "Valor para avanzar", "Josué 1", 5, 1, "9", "Da el siguiente paso apoyado en la compañía constante de Dios."], [2, "Misericordias cada mañana", "Lamentaciones 3", 24, 3, "22", "Aun en días difíciles, la fidelidad de Dios se renueva hoy."], [3, "Planes de esperanza", "Jeremías 29", 23, 29, "11", "Dios trabaja incluso en medio de las esperas largas."], [4, "Más que vencedores", "Romanos 8", 44, 8, "31", "Nada puede separarnos del amor de Dios en Cristo Jesús."], [5, "Fe que persevera", "Hebreos 11", 57, 11, "1", "Recuerda los testimonios de quienes creyeron antes de ver."], [6, "Esperanza viva", "1 Pedro 1", 59, 1, "3", "Nuestra esperanza se sostiene en la resurrección de Jesús."], [7, "Cielo nuevo y promesa final", "Apocalipsis 21", 65, 21, "4", "El final de la historia pertenece a Dios, quien hará nuevas todas las cosas."]]}, {"id": "oracion", "icon": "🙏", "title": "Oración y comunión con Dios", "desc": "7 días para profundizar en una conversación honesta y constante con el Padre.", "days": [[1, "Oración de arrepentimiento", "Salmos 51", 18, 51, "10", "Dios nunca desprecia un corazón humilde y sincero."], [2, "Sed de Dios", "Salmos 63", 18, 63, "1", "Haz de este momento de lectura una búsqueda afectuosa de su presencia."], [3, "Dios nos conoce íntimamente", "Salmos 139", 18, 139, "1", "Descansa sabiendo que Dios conoce tu mente y te guía con amor."], [4, "Jesús enseña a orar", "Lucas 11", 41, 11, "1", "Repite el Padrenuestro meditando cada petición con calma."], [5, "Orar sin desmayar", "Lucas 18", 41, 18, "1", "La perseverancia en oración fortalece nuestra confianza."], [6, "Acceso con confianza", "Hebreos 4", 57, 4, "16", "Acércate al trono de la gracia sabiendo que encontrarás misericordia."], [7, "Oración y servicio mutuo", "Santiago 5", 58, 5, "16", "Ora hoy por una persona concreta que necesite ánimo o sanidad."]]}, {"id": "espiritu-iglesia", "icon": "🔥", "title": "El Espíritu Santo y la iglesia", "desc": "7 lecturas sobre el poder del Espíritu, los dones y la vida en comunidad.", "days": [[1, "La promesa del Espíritu", "Hechos 1", 43, 1, "8", "La iglesia comienza esperando en oración el poder de lo alto."], [2, "Pentecostés y comunidad", "Hechos 2", 43, 2, "42", "Observa las cuatro prácticas que sostenían a los primeros creyentes."], [3, "Vida en el Espíritu", "Romanos 8", 44, 8, "14", "El Espíritu afirma que somos hijos amados y nos guía en paz."], [4, "El fruto del Espíritu", "Gálatas 5", 47, 5, "22", "Pide a Dios que haga crecer en ti una de las virtudes del fruto hoy."], [5, "Dones para edificar", "1 Corintios 12", 45, 12, "4", "Cada creyente aporta algo valioso al cuerpo de Cristo."], [6, "Unidad en la diversidad", "Efesios 4", 48, 4, "3", "La humildad y la paciencia son clave para cuidar la unidad."], [7, "Firmeza y amor fraterno", "1 Tesalonicenses 5", 51, 5, "11", "Anima hoy a alguien de tu familia o comunidad con gratitud."]]}];
+
+let planSubTab = "365"; // "365" | "mini"
+let activeMiniPlanId = null;
+let bgState = {
+  mode: "list", // "list" | "detail"
+  bookIdx: 0,
+  testFilter: "ALL", // "ALL" | "OT" | "NT"
+  query: "",
+  contextBooks: []
+};
+
+function sanitizeMiniPlansMap(rawMap) {
+  const out = {};
+  if (!isPlainObject(rawMap)) return out;
+  const validPlanMap = {};
+  MINI_PLANS.forEach(p => { validPlanMap[p.id] = p.days.length; });
+  Object.keys(rawMap).forEach(pid => {
+    if (!validPlanMap[pid] || !isPlainObject(rawMap[pid])) return;
+    const maxD = validPlanMap[pid];
+    const cleanDays = {};
+    Object.keys(rawMap[pid]).forEach(dk => {
+      const d = Number(dk);
+      const entry = rawMap[pid][dk];
+      if (Number.isInteger(d) && d >= 1 && d <= maxD && isPlainObject(entry) && entry.done) {
+        const dt = (typeof entry.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.date)) ? entry.date : "";
+        cleanDays[d] = { done: true, date: dt };
+      }
+    });
+    if (Object.keys(cleanDays).length) out[pid] = cleanDays;
+  });
+  return out;
+}
+
+function countMiniPlansDays(mpMap) {
+  if (!isPlainObject(mpMap)) return 0;
+  return Object.keys(mpMap).reduce((sum, pid) => {
+    const pObj = mpMap[pid];
+    if (!isPlainObject(pObj)) return sum;
+    return sum + Object.keys(pObj).filter(k => pObj[k] && pObj[k].done).length;
+  }, 0);
+}
+
+function getMiniPlanDoneCount(planId) {
+  const pObj = state.miniPlans && state.miniPlans[planId];
+  if (!isPlainObject(pObj)) return 0;
+  return Object.keys(pObj).filter(k => pObj[k] && pObj[k].done).length;
+}
+
+function isMiniPlanDayDone(planId, dayNum) {
+  return Boolean(state.miniPlans && state.miniPlans[planId] && state.miniPlans[planId][dayNum] && state.miniPlans[planId][dayNum].done);
+}
+
+window.setPlanSubTab = function(mode) {
+  planSubTab = mode === "mini" ? "mini" : "365";
+  const p365 = document.getElementById("plan365Pane");
+  const pMini = document.getElementById("miniPlansPane");
+  const b365 = document.getElementById("planMode365Btn");
+  const bMini = document.getElementById("planModeMiniBtn");
+  if (p365) p365.style.display = planSubTab === "365" ? "flex" : "none";
+  if (pMini) pMini.style.display = planSubTab === "mini" ? "flex" : "none";
+  if (b365) b365.classList.toggle("active", planSubTab === "365");
+  if (bMini) bMini.classList.toggle("active", planSubTab === "mini");
+  if (planSubTab === "mini") renderMiniPlansPane();
+};
+
+window.openMiniPlanDetail = function(planId) {
+  activeMiniPlanId = planId || null;
+  renderMiniPlansPane();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+window.toggleMiniPlanDay = function(planId, dayNum) {
+  const plan = MINI_PLANS.find(p => p.id === planId);
+  if (!plan) return;
+  if (!isPlainObject(state.miniPlans)) state.miniPlans = {};
+  if (!isPlainObject(state.miniPlans[planId])) state.miniPlans[planId] = {};
+  const cur = isMiniPlanDayDone(planId, dayNum);
+  if (cur) {
+    delete state.miniPlans[planId][dayNum];
+    if (!Object.keys(state.miniPlans[planId]).length) delete state.miniPlans[planId];
+    saveState("Lectura desmarcada");
+  } else {
+    state.miniPlans[planId][dayNum] = { done: true, date: getLocalDateStr() };
+    const doneCount = getMiniPlanDoneCount(planId);
+    if (doneCount >= plan.days.length) {
+      saveState(`🎉 ¡Completaste «${plan.title}»!`);
+    } else {
+      saveState(`✓ Día ${dayNum} completado (${doneCount}/${plan.days.length})`);
+    }
+  }
+  renderMiniPlansPane();
+};
+
+window.resetSingleMiniPlan = function(planId) {
+  const plan = MINI_PLANS.find(p => p.id === planId);
+  if (!plan) return;
+  if (!confirm(`¿Reiniciar el progreso del plan corto «${plan.title}»? (No afecta tu Plan 365).`)) return;
+  if (isPlainObject(state.miniPlans)) delete state.miniPlans[planId];
+  saveState("Plan corto reiniciado");
+  renderMiniPlansPane();
+};
+
+window.openMiniPlanReading = function(bookIdx, chapter, focusVerse) {
+  const fv = focusVerse ? `${bookIdx}:${chapter}:${focusVerse}` : "";
+  openFreeReader(bookIdx, chapter, fv);
+};
+
+function renderMiniPlansPane() {
+  const pane = document.getElementById("miniPlansPane");
+  if (!pane) return;
+
+  if (activeMiniPlanId) {
+    const plan = MINI_PLANS.find(p => p.id === activeMiniPlanId);
+    if (!plan) { activeMiniPlanId = null; }
+    else {
+      const done = getMiniPlanDoneCount(plan.id);
+      const total = plan.days.length;
+      const pct = Math.round((done / total) * 100);
+      const daysHtml = plan.days.map(([dayN, title, refLabel, bIdx, ch, fv, note]) => {
+        const isDone = isMiniPlanDayDone(plan.id, dayN);
+        const dt = isDone && state.miniPlans[plan.id][dayN].date ? ` · ${state.miniPlans[plan.id][dayN].date}` : "";
+        return `
+          <div class="mp-day-card${isDone ? " done" : ""}">
+            <div class="mp-day-head">
+              <span class="mp-day-num">${isDone ? "✓ " : ""}Día ${dayN}${dt}</span>
+              <span class="mp-day-ref">${escapeHtml(refLabel)}</span>
+            </div>
+            <div class="mp-day-title">${escapeHtml(title)}</div>
+            <div class="mp-day-note">${escapeHtml(note)}</div>
+            <div class="mp-day-actions">
+              <button type="button" class="btn-read" onclick="openMiniPlanReading(${bIdx}, ${ch}, '${escapeHtml(fv || "")}')" style="padding:8px 10px; font-size:12.5px;">📖 Leer</button>
+              <button type="button" class="${isDone ? "btn-outline" : "btn-gold"}" onclick="toggleMiniPlanDay('${plan.id}', ${dayN})" style="padding:8px 10px; font-size:12.5px;">${isDone ? "↺ Desmarcar" : "✔ Completar"}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      pane.innerHTML = `
+        <section class="card card-cream">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+            <button type="button" class="sv-act-btn" onclick="openMiniPlanDetail(null)">← Todos los planes</button>
+            <span class="mp-badge${done === total ? " done" : ""}">${done}/${total} días (${pct}%)</span>
+          </div>
+          <div style="font-family:Georgia,serif; font-size:18px; font-weight:700; color:var(--navy-dark);">${plan.icon} ${escapeHtml(plan.title)}</div>
+          <p style="font-size:12.5px; color:var(--text-muted); margin:4px 0 9px; line-height:1.42;">${escapeHtml(plan.desc)}</p>
+          <div class="mp-prog-bar"><div class="mp-prog-fill" style="width:${pct}%;"></div></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; font-size:11px; color:var(--text-muted);">
+            <span>Independiente del Plan 365</span>
+            ${done > 0 ? `<button type="button" class="sv-act-btn" onclick="resetSingleMiniPlan('${plan.id}')" style="font-size:11px;">↺ Reiniciar este plan</button>` : ""}
+          </div>
+        </section>
+        <div style="display:flex; flex-direction:column; gap:9px;">${daysHtml}</div>
+      `;
+      return;
+    }
+  }
+
+  const totalDoneAll = countMiniPlansDays(state.miniPlans);
+  const completedPlansCount = MINI_PLANS.filter(p => getMiniPlanDoneCount(p.id) >= p.days.length).length;
+  const cardsHtml = MINI_PLANS.map(plan => {
+    const done = getMiniPlanDoneCount(plan.id);
+    const total = plan.days.length;
+    const pct = Math.round((done / total) * 100);
+    const isComplete = done >= total;
+    const cta = isComplete ? "Repasar plan" : (done > 0 ? "Continuar plan" : "Empezar plan");
+    return `
+      <div class="mp-card${isComplete ? " mp-complete" : ""}">
+        <div class="mp-card-top">
+          <div>
+            <div class="mp-card-title">${plan.icon} ${escapeHtml(plan.title)}</div>
+            <div class="mp-card-desc">${escapeHtml(plan.desc)}</div>
+          </div>
+          <span class="mp-badge${isComplete ? " done" : ""}">${isComplete ? "✓ Listo" : `${total} días`}</span>
+        </div>
+        <div class="mp-prog-bar"><div class="mp-prog-fill" style="width:${pct}%;"></div></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11.5px; color:var(--text-muted);">
+          <span>${done} de ${total} completados (${pct}%)</span>
+          <button type="button" class="${done > 0 && !isComplete ? "btn-gold" : "btn-read"}" onclick="openMiniPlanDetail('${plan.id}')" style="width:auto; padding:7px 12px; font-size:12px;">${cta}</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  pane.innerHTML = `
+    <section class="card card-cream">
+      <div class="section-title" style="margin-bottom:4px;">
+        <span>✨ Planes Cortos Temáticos</span>
+        <span style="font-size:11.5px; color:var(--text-muted); font-family:sans-serif;">${completedPlansCount}/6 listos</span>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-dark); margin:0; line-height:1.45;">
+        Recorridos breves de 7 y 14 días para devocionales específicos. Tienen su <strong>propio progreso</strong> y no alteran tu avance en el Plan 365. ${totalDoneAll ? `Llevas <strong>${totalDoneAll}</strong> lecturas completadas.` : ""}
+      </p>
+    </section>
+    <div class="mp-grid">${cardsHtml}</div>
+  `;
+}
+
+// ---------- BOOK GUIDE MODAL CONTROLLER ----------
+window.openBookGuide = function(bookIdx, contextBooks) {
+  const modal = document.getElementById("bookGuideModal");
+  const sheet = document.getElementById("bookGuideSheet");
+  if (!modal) return;
+  if (sheet) sheet.classList.toggle("dark", readerPrefs.theme === "dark");
+
+  bgState.contextBooks = Array.isArray(contextBooks) ? contextBooks : [];
+  if (typeof bookIdx === "number" && bookIdx >= 0 && bookIdx < 66) {
+    bgState.mode = "detail";
+    bgState.bookIdx = bookIdx;
+  } else {
+    bgState.mode = "list";
+  }
+  renderBookGuideModal();
+  modal.classList.add("open");
+};
+
+function closeBookGuideModal() {
+  const modal = document.getElementById("bookGuideModal");
+  if (modal) modal.classList.remove("open");
+}
+
+window.selectBookGuideIdx = function(bookIdx) {
+  bgState.mode = "detail";
+  bgState.bookIdx = bookIdx;
+  renderBookGuideModal();
+  const sheet = document.getElementById("bookGuideSheet");
+  if (sheet) sheet.scrollTop = 0;
+};
+
+window.showBookGuideList = function() {
+  bgState.mode = "list";
+  renderBookGuideModal();
+};
+
+window.setBookGuideTestFilter = function(tf) {
+  bgState.testFilter = tf;
+  renderBookGuideModal();
+};
+
+window.openGuideVerseInReader = function(bIdx, ch, v) {
+  closeBookGuideModal();
+  if (typeof explorerState !== "undefined" && explorerState.isOpen) {
+    closeBibleExplorer({ skipHistoryBack: true });
+  }
+  openFreeReader(bIdx, ch, `${bIdx}:${ch}:${v}`);
+};
+
+window.openGuideVerseCard = function(bIdx, ch, v) {
+  const text = lookupVerseTextFallback(bIdx, ch, v);
+  if (!text) return;
+  const ref = `${BOOKS_ES[bIdx]} ${ch}:${v}`;
+  closeBookGuideModal();
+  openVerseCardModal({ text, ref, version: getReaderVersionLabel() });
+};
+
+function renderBookGuideModal() {
+  const titleEl = document.getElementById("bgModalTitle");
+  const bodyEl = document.getElementById("bgModalBody");
+  if (!bodyEl || !titleEl) return;
+
+  if (bgState.mode === "detail") {
+    const g = BOOK_GUIDES[bgState.bookIdx];
+    const [bIdx, cat, author, dateStr, theme, summary, keyCh, keyV, keyIdea] = g;
+    const bName = BOOKS_ES[bIdx];
+    const testStr = bIdx < 39 ? "Antiguo Testamento" : "Nuevo Testamento";
+    const keyRef = `${bName} ${keyCh}:${keyV}`;
+    const liveText = lookupVerseTextFallback(bIdx, keyCh, keyV);
+
+    titleEl.textContent = `📘 ${bName}`;
+
+    const switchChips = bgState.contextBooks.length > 1
+      ? `<div class="bg-switch-chips">${bgState.contextBooks.map(cb => `<button type="button" class="chip${cb === bIdx ? " active" : ""}" onclick="selectBookGuideIdx(${cb})">${escapeHtml(SHORT_BOOKS_ES[cb])}</button>`).join("")}</div>`
+      : "";
+
+    const keyVerseContent = liveText
+      ? `<p class="bg-keyverse-txt">“${escapeHtml(liveText)}”</p>`
+      : `<p style="font-size:12px; color:var(--text-muted); margin:0; line-height:1.42;">${escapeHtml(keyIdea)} <em style="font-size:11px;">(Carga biblia.json para ver el texto RVR1960 literal).</em></p>`;
+
+    bodyEl.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="sv-act-btn" onclick="showBookGuideList()">← Todos los libros (66)</button>
+        <span style="font-size:11px; font-weight:700; color:var(--text-muted);">${testStr}</span>
+      </div>
+      ${switchChips}
+      <div class="bg-meta-grid">
+        <div class="bg-meta-pill"><span class="lbl">Categoría</span>${escapeHtml(cat)}</div>
+        <div class="bg-meta-pill"><span class="lbl">Época aprox.</span>${escapeHtml(dateStr)}</div>
+        <div class="bg-meta-pill"><span class="lbl">Autor</span>${escapeHtml(author)}</div>
+        <div class="bg-meta-pill"><span class="lbl">Tema central</span>${escapeHtml(theme)}</div>
+      </div>
+      <p class="bg-summary">${escapeHtml(summary)}</p>
+      <div class="bg-keyverse">
+        <span class="bg-keyverse-ref">✨ Versículo clave: ${escapeHtml(keyRef)}</span>
+        ${keyVerseContent}
+        <div style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;">
+          <button type="button" class="btn-read" onclick="openGuideVerseInReader(${bIdx}, ${keyCh}, ${keyV})" style="flex:1; padding:7px 10px; font-size:12px;">📖 Leer ${escapeHtml(SHORT_BOOKS_ES[bIdx])} ${keyCh}</button>
+          ${liveText ? `<button type="button" class="btn-gold" onclick="openGuideVerseCard(${bIdx}, ${keyCh}, ${keyV})" style="padding:7px 10px; font-size:12px;">🖼️ Tarjeta</button>` : ""}
+          <button type="button" class="btn-outline" onclick="closeBookGuideModal(); openBibleExplorer('books', ${bIdx});" style="padding:7px 10px; font-size:12px;">📚 Capítulos</button>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:8px;">
+        <button type="button" class="btn-outline" onclick="selectBookGuideIdx(${(bIdx + 65) % 66})" style="flex:1; font-size:12px; padding:7px;">‹ ${escapeHtml(SHORT_BOOKS_ES[(bIdx + 65) % 66])}</button>
+        <button type="button" class="btn-outline" onclick="selectBookGuideIdx(${(bIdx + 1) % 66})" style="flex:1; font-size:12px; padding:7px;">${escapeHtml(SHORT_BOOKS_ES[(bIdx + 1) % 66])} ›</button>
+      </div>
+    `;
+    return;
+  }
+
+  // List directory view
+  titleEl.textContent = "📘 Guía de los 66 Libros";
+  const qNorm = normSearchStr(bgState.query || "");
+  const items = BOOK_GUIDES.filter(g => {
+    const [bIdx, cat, author, , theme] = g;
+    if (bgState.testFilter === "OT" && bIdx >= 39) return false;
+    if (bgState.testFilter === "NT" && bIdx < 39) return false;
+    if (qNorm) {
+      const hay = normSearchStr(`${BOOKS_ES[bIdx]} ${SHORT_BOOKS_ES[bIdx]} ${cat} ${author} ${theme}`);
+      if (!hay.includes(qNorm)) return false;
+    }
+    return true;
+  });
+
+  bodyEl.innerHTML = `
+    <input type="search" id="bgSearchInput" class="mobile-input" value="${escapeHtml(bgState.query)}" placeholder="Buscar libro, autor o tema (ej. Pablo, Salmos)..." />
+    <div class="chip-row">
+      <button type="button" class="chip${bgState.testFilter === "ALL" ? " active" : ""}" onclick="setBookGuideTestFilter('ALL')">Todos (66)</button>
+      <button type="button" class="chip${bgState.testFilter === "OT" ? " active" : ""}" onclick="setBookGuideTestFilter('OT')">Antiguo Test. (39)</button>
+      <button type="button" class="chip${bgState.testFilter === "NT" ? " active" : ""}" onclick="setBookGuideTestFilter('NT')">Nuevo Test. (27)</button>
+    </div>
+    <div class="bg-grid" id="bgBookGrid">
+      ${items.length ? items.map(g => `<button type="button" class="bg-book-btn" onclick="selectBookGuideIdx(${g[0]})"><strong>${escapeHtml(BOOKS_ES[g[0]])}</strong><span>${escapeHtml(g[1])}</span></button>`).join("") : `<div style="grid-column:1/-1; font-size:12.5px; color:var(--text-muted); text-align:center; padding:14px;">Sin coincidencias para esa búsqueda.</div>`}
+    </div>
+  `;
+
+  const sInp = document.getElementById("bgSearchInput");
+  if (sInp) {
+    sInp.addEventListener("input", () => {
+      bgState.query = sInp.value;
+      const grid = document.getElementById("bgBookGrid");
+      if (!grid) return;
+      const qn = normSearchStr(bgState.query || "");
+      const filt = BOOK_GUIDES.filter(g => {
+        const [bIdx, cat, author, , theme] = g;
+        if (bgState.testFilter === "OT" && bIdx >= 39) return false;
+        if (bgState.testFilter === "NT" && bIdx < 39) return false;
+        if (qn && !normSearchStr(`${BOOKS_ES[bIdx]} ${SHORT_BOOKS_ES[bIdx]} ${cat} ${author} ${theme}`).includes(qn)) return false;
+        return true;
+      });
+      grid.innerHTML = filt.length
+        ? filt.map(g => `<button type="button" class="bg-book-btn" onclick="selectBookGuideIdx(${g[0]})"><strong>${escapeHtml(BOOKS_ES[g[0]])}</strong><span>${escapeHtml(g[1])}</span></button>`).join("")
+        : `<div style="grid-column:1/-1; font-size:12.5px; color:var(--text-muted); text-align:center; padding:14px;">Sin coincidencias para esa búsqueda.</div>`;
+    });
+  }
+}
+
+// ---------- PWA INSTALL GUIDE & UPDATE CHECKER ----------
+let deferredInstallPrompt = null;
+let pwaGuidePlatform = "ios";
+
+function detectStandaloneMode() {
+  try {
+    return Boolean((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true);
+  } catch (e) {
+    return false;
+  }
+}
+
+const PWA_STEPS_HTML = {
+  ios: `<ol><li>Abre esta página en <strong>Safari</strong>.</li><li>Toca el botón <strong>Compartir</strong> (cuadro con flecha hacia arriba).</li><li>Elige <strong>«Agregar a pantalla de inicio»</strong> y pulsa <strong>Agregar</strong>.</li></ol>`,
+  android: `<ol><li>Abre esta página en <strong>Chrome</strong> (o Edge).</li><li>Si aparece el botón dorado <strong>Instalar en este dispositivo</strong> arriba, tócalo directo.</li><li>Si no aparece, abre el menú <strong>⋮</strong> y selecciona <strong>«Instalar aplicación»</strong> o <strong>«Agregar a pantalla principal»</strong>.</li></ol>`,
+  desktop: `<ol><li>En <strong>Chrome</strong> o <strong>Edge</strong>, busca el ícono de instalación al final de la barra de direcciones.</li><li>Haz clic en <strong>Instalar</strong> para abrir el plan en su propia ventana sin distracciones.</li></ol>`
+};
+
+function renderPwaStepsBox() {
+  const box = document.getElementById("pwaStepsBox");
+  if (!box) return;
+  box.innerHTML = PWA_STEPS_HTML[pwaGuidePlatform] || PWA_STEPS_HTML.ios;
+  document.querySelectorAll(".pwa-guide-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.pg === pwaGuidePlatform);
+  });
+}
+
+function updatePwaUI() {
+  const standalone = detectStandaloneMode();
+  const pill = document.getElementById("pwaStatusPill");
+  const installBtn = document.getElementById("pwaInstallNowBtn");
+  const banner = document.getElementById("pwaInstallBanner");
+  const dismissedToday = readerPrefs.installDismissedDate === getLocalDateStr();
+
+  if (pill) {
+    pill.classList.remove("installed", "ready");
+    if (standalone) {
+      pill.textContent = "✅ Ya instalada como app";
+      pill.classList.add("installed");
+    } else if (deferredInstallPrompt) {
+      pill.textContent = "📲 Lista para instalar";
+      pill.classList.add("ready");
+    } else {
+      pill.textContent = "Guía manual disponible";
+    }
+  }
+  if (installBtn) {
+    installBtn.style.display = (!standalone && deferredInstallPrompt) ? "block" : "none";
+  }
+  if (banner) {
+    banner.style.display = (!standalone && deferredInstallPrompt && !dismissedToday) ? "flex" : "none";
+  }
+  renderPwaStepsBox();
+}
+
+async function triggerPwaInstall() {
+  if (!deferredInstallPrompt) {
+    showToast("Usa los pasos de la guía para instalarla");
+    return;
+  }
+  try {
+    deferredInstallPrompt.prompt();
+    const res = await deferredInstallPrompt.userChoice;
+    if (res && res.outcome === "accepted") {
+      deferredInstallPrompt = null;
+      showToast("✅ Instalación iniciada");
+    }
+  } catch (e) {
+    showToast("No se pudo abrir el aviso de instalación");
+  }
+  updatePwaUI();
+}
+
+async function checkForAppUpdate() {
+  const msgEl = document.getElementById("pwaUpdateMsg");
+  if (location.protocol === "file:") {
+    if (msgEl) msgEl.textContent = "Modo archivo local (sin caché web)";
+    showToast("Archivo local abierto sin servidor");
+    return;
+  }
+  if (!navigator.onLine) {
+    if (msgEl) msgEl.textContent = "Sin internet · Usando caché v12";
+    showToast("Conéctate a internet para buscar actualizaciones");
+    return;
+  }
+  if (!("serviceWorker" in navigator)) {
+    if (msgEl) msgEl.textContent = "Navegador sin soporte de Service Worker";
+    return;
+  }
+  if (msgEl) msgEl.textContent = "Buscando actualización…";
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg) {
+      if (msgEl) msgEl.textContent = "Caché no registrada todavía";
+      return;
+    }
+    await reg.update();
+    if (reg.waiting) {
+      reg.waiting.postMessage({ type: "SKIP_WAITING" });
+      if (msgEl) msgEl.textContent = "¡Nueva versión lista! Recargando…";
+      showToast("✨ Actualizando a la última versión…");
+      setTimeout(() => location.reload(), 900);
+      return;
+    }
+    if (reg.installing) {
+      if (msgEl) msgEl.textContent = "Descargando nueva versión…";
+      reg.installing.addEventListener("statechange", () => {
+        if (reg.waiting) {
+          reg.waiting.postMessage({ type: "SKIP_WAITING" });
+          showToast("✨ Nueva versión instalada, recargando…");
+          setTimeout(() => location.reload(), 900);
+        }
+      });
+      return;
+    }
+    if (msgEl) msgEl.textContent = "Estás al día (caché v12)";
+    showToast("✅ Ya tienes la versión más reciente");
+  } catch (err) {
+    if (msgEl) msgEl.textContent = "No se pudo comprobar ahora";
+    showToast("⚠️ No se pudo comprobar actualización");
+  }
+}
+
+// Auto-detect likely platform for default tab
+try {
+  const ua = (navigator.userAgent || "").toLowerCase();
+  if (/android/.test(ua)) pwaGuidePlatform = "android";
+  else if (/iphone|ipad|ipod/.test(ua)) pwaGuidePlatform = "ios";
+  else pwaGuidePlatform = "desktop";
+} catch (e) {}
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  updatePwaUI();
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  updatePwaUI();
+  showToast("✅ ¡Mi Plan Bíblico 365 instalado!");
+});
+
+// Etapa 6 Event Listeners
+document.getElementById("planMode365Btn").addEventListener("click", () => setPlanSubTab("365"));
+document.getElementById("planModeMiniBtn").addEventListener("click", () => setPlanSubTab("mini"));
+document.getElementById("chronoOpenGuideBtn").addEventListener("click", () => openBookGuide(null));
+document.getElementById("chronoOpenMiniPlansBtn").addEventListener("click", () => {
+  switchTab("plan");
+  setPlanSubTab("mini");
+});
+document.getElementById("readerOpenGuideBtn").addEventListener("click", () => {
+  if (readerState.mode === "free") {
+    openBookGuide(readerState.freeBookIdx, [readerState.freeBookIdx]);
+  } else {
+    const item = PLAN_DATA[readerState.day - 1];
+    const segs = item ? parseReadingSegments(item[1]) : [];
+    const uniqueBooks = Array.from(new Set(segs.map(s => s.bookIdx)));
+    let targetBook = uniqueBooks.length ? uniqueBooks[0] : 0;
+    if (typeof readerState.activeChapFilter === "number" && segs[readerState.activeChapFilter]) {
+      targetBook = segs[readerState.activeChapFilter].bookIdx;
+    }
+    openBookGuide(targetBook, uniqueBooks);
+  }
+});
+document.getElementById("bgCloseBtn").addEventListener("click", closeBookGuideModal);
+document.getElementById("bookGuideModal").addEventListener("click", (e) => {
+  if (e.target.id === "bookGuideModal") closeBookGuideModal();
+});
+document.getElementById("rstMiniPlansChk").addEventListener("change", syncResetApplyBtn);
+document.querySelectorAll(".pwa-guide-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    pwaGuidePlatform = btn.dataset.pg || "ios";
+    renderPwaStepsBox();
+  });
+});
+document.getElementById("pwaInstallNowBtn").addEventListener("click", triggerPwaInstall);
+document.getElementById("pwaBannerInstallBtn").addEventListener("click", triggerPwaInstall);
+document.getElementById("pwaBannerDismissBtn").addEventListener("click", () => {
+  readerPrefs.installDismissedDate = getLocalDateStr();
+  savePrefs();
+  updatePwaUI();
+});
+document.getElementById("pwaCheckUpdateBtn").addEventListener("click", checkForAppUpdate);
 
 loadReflectionForm(1);
 renderAll();
