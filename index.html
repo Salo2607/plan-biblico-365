@@ -11047,5 +11047,567 @@ renderOfflineDiag();
 requestPersistentStorage();
 initBible();
 </script>
+
+<!-- ============ ETAPA 14: PROFUNDIZA EN LA PALABRA (v19) ============ -->
+<style>
+  .est-btn-launch {
+    width: 100%;
+    margin-top: 7px;
+    background: linear-gradient(135deg, #16365C, #244F82);
+    color: var(--gold-light, #F7E3AF);
+    border: 1.5px solid var(--gold, #C9972C);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-family: inherit;
+    box-shadow: 0 4px 12px rgba(15, 39, 68, 0.18);
+  }
+  .est-btn-launch:active { transform: scale(0.98); }
+
+  .est-fab {
+    position: fixed;
+    right: 14px;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    z-index: 60;
+    background: linear-gradient(135deg, #0F2744, #16365C);
+    color: #F7E3AF;
+    border: 1.5px solid #C9972C;
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(15, 39, 68, 0.28);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+
+  .est-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 20, 35, 0.72);
+    z-index: 255;
+    display: none;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .est-overlay.open { display: flex; }
+  @media (min-width: 600px) {
+    .est-overlay { align-items: center; padding: 16px; }
+  }
+
+  .est-panel {
+    width: 100%;
+    max-width: 520px;
+    height: 92vh;
+    background: #F7F4EC;
+    color: #1C2833;
+    border-top: 2.5px solid #C9972C;
+    border-radius: 18px 18px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
+  }
+  @media (min-width: 600px) {
+    .est-panel {
+      height: 86vh;
+      border: 2px solid #C9972C;
+      border-radius: 16px;
+    }
+  }
+  body.app-dark .est-panel {
+    background: #121822;
+    color: #EAECEE;
+  }
+
+  .est-header {
+    background: linear-gradient(135deg, #0F2744, #16365C);
+    color: #FFFFFF;
+    padding: 12px 14px;
+    border-bottom: 2px solid #C9972C;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .est-header h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: #F7E3AF;
+  }
+  .est-header-sub {
+    font-size: 11px;
+    color: #D5DCE4;
+    margin-top: 2px;
+  }
+  .est-close-btn {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(247,227,175,0.5);
+    color: #F7E3AF;
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .est-toolbar {
+    padding: 10px 12px;
+    background: #FDF6E3;
+    border-bottom: 1px solid rgba(201,151,44,0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  body.app-dark .est-toolbar {
+    background: #1B2433;
+    border-bottom-color: rgba(201,151,44,0.35);
+  }
+  .est-nav-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .est-nav-row select {
+    flex: 1;
+    border: 1.5px solid rgba(201,151,44,0.65);
+    border-radius: 10px;
+    padding: 7px 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: #FFFFFF;
+    color: #1C2833;
+  }
+  body.app-dark .est-nav-row select {
+    background: #121822;
+    color: #EAECEE;
+  }
+  .est-mini-btn {
+    border: 1px solid #C9972C;
+    background: #FFFFFF;
+    color: #16365C;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .est-mini-btn.active {
+    background: #16365C;
+    color: #F7E3AF;
+  }
+  body.app-dark .est-mini-btn {
+    background: #233044;
+    color: #F7E3AF;
+  }
+  body.app-dark .est-mini-btn.active {
+    background: #C9972C;
+    color: #0F2744;
+  }
+
+  .est-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 13px 13px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .est-hero-card {
+    background: linear-gradient(135deg, #FDF6E3, #F4EAD5);
+    border: 1.5px solid #C9972C;
+    border-radius: 14px;
+    padding: 12px;
+  }
+  body.app-dark .est-hero-card {
+    background: linear-gradient(135deg, #1E293B, #17202E);
+  }
+  .est-pasaje-pill {
+    display: inline-block;
+    background: #16365C;
+    color: #F7E3AF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .est-title {
+    margin: 0 0 8px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: #0F2744;
+    line-height: 1.3;
+  }
+  body.app-dark .est-title { color: #F7E3AF; }
+
+  .est-actions-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .est-act-btn {
+    flex: 1 1 90px;
+    border: 1px solid #C9972C;
+    background: #FFFFFF;
+    color: #16365C;
+    border-radius: 9px;
+    padding: 7px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .est-act-btn.is-done {
+    background: #D4EFDF;
+    color: #196F3D;
+    border-color: #2E7D32;
+  }
+  .est-act-btn.is-fav {
+    background: #FCF3CF;
+    color: #9A7D0A;
+    border-color: #D4AC0D;
+  }
+  body.app-dark .est-act-btn {
+    background: #233044;
+    color: #EAECEE;
+  }
+
+  .est-sec-card {
+    background: #FFFFFF;
+    border: 1.2px solid rgba(201,151,44,0.45);
+    border-left: 4px solid #16365C;
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  body.app-dark .est-sec-card {
+    background: #1B2433;
+    border-left-color: #C9972C;
+  }
+  .est-sec-card h4 {
+    margin: 0 0 5px;
+    font-family: Georgia, serif;
+    font-size: 13.5px;
+    color: #16365C;
+  }
+  body.app-dark .est-sec-card h4 { color: #F7E3AF; }
+  .est-sec-card p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.52;
+  }
+  .est-sec-card ol {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .est-sec-card li { margin-bottom: 5px; }
+
+  .est-note-area {
+    width: 100%;
+    min-height: 82px;
+    border: 1.5px solid rgba(201,151,44,0.6);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #FFFFFF;
+    color: #1C2833;
+    resize: vertical;
+  }
+  body.app-dark .est-note-area {
+    background: #121822;
+    color: #EAECEE;
+  }
+  .est-status-msg {
+    font-size: 11px;
+    color: #2E7D32;
+    font-weight: 700;
+    margin-top: 4px;
+    min-height: 14px;
+  }
+</style>
+
+<!-- Botón flotante de acceso rápido -->
+<button type="button" class="est-fab" id="estFabBtn" title="Abrir Profundiza en la Palabra">📘 Estudios</button>
+
+<!-- Modal principal de Profundiza en la Palabra -->
+<div class="est-overlay" id="estOverlay" role="dialog" aria-modal="true" aria-label="Profundiza en la Palabra">
+  <div class="est-panel">
+    <div class="est-header">
+      <div>
+        <h2>📘 Profundiza en la Palabra</h2>
+        <div class="est-header-sub" id="estHeaderSub">Estudios diarios offline · Local</div>
+      </div>
+      <button type="button" class="est-close-btn" id="estCloseBtn" aria-label="Cerrar">✕</button>
+    </div>
+
+    <div class="est-toolbar">
+      <div class="est-nav-row">
+        <button type="button" class="est-mini-btn" id="estPrevBtn" title="Día anterior">‹</button>
+        <select id="estDaySelect" aria-label="Seleccionar día de estudio"></select>
+        <button type="button" class="est-mini-btn" id="estNextBtn" title="Día siguiente">›</button>
+      </div>
+      <div class="est-nav-row" style="justify-content:space-between;">
+        <button type="button" class="est-mini-btn active" id="estFilterAllBtn">Todos</button>
+        <button type="button" class="est-mini-btn" id="estFilterFavBtn">★ Favoritos</button>
+        <button type="button" class="est-mini-btn" id="estFilterDoneBtn">✔ Completados</button>
+      </div>
+    </div>
+
+    <div class="est-body" id="estBody">
+      <div class="est-sec-card"><p>Cargando estudios locales...</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const K_FAVS  = 'pb365_estudios_favs_v1';
+  const K_DONE  = 'pb365_estudios_done_v1';
+  const K_NOTES = 'pb365_estudios_notes_v1';
+
+  let estudiosData = [];
+  let currentDay = 1;
+  let currentFilter = 'all';
+  let isLoaded = false;
+
+  const readJson = (k, fallback) => {
+    try { return JSON.parse(localStorage.getItem(k)) || fallback; } catch { return fallback; }
+  };
+  const writeJson = (k, val) => {
+    try { localStorage.setItem(k, JSON.stringify(val)); } catch {}
+  };
+
+  let favs  = readJson(K_FAVS, {});
+  let done  = readJson(K_DONE, {});
+  let notes = readJson(K_NOTES, {});
+
+  const overlay     = document.getElementById('estOverlay');
+  const bodyEl      = document.getElementById('estBody');
+  const daySelect   = document.getElementById('estDaySelect');
+  const headerSub   = document.getElementById('estHeaderSub');
+  const fabBtn      = document.getElementById('estFabBtn');
+  const closeBtn    = document.getElementById('estCloseBtn');
+  const prevBtn     = document.getElementById('estPrevBtn');
+  const nextBtn     = document.getElementById('estNextBtn');
+  const fAllBtn     = document.getElementById('estFilterAllBtn');
+  const fFavBtn     = document.getElementById('estFilterFavBtn');
+  const fDoneBtn    = document.getElementById('estFilterDoneBtn');
+
+  function injectHomeButton() {
+    const readNextBtn = document.getElementById('readNextBtn');
+    if (readNextBtn && !document.getElementById('openEstudioHomeBtn')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'openEstudioHomeBtn';
+      btn.className = 'est-btn-launch';
+      btn.textContent = '📘 Profundiza en la Palabra';
+      btn.addEventListener('click', () => {
+        const lbl = document.getElementById('nextDayLabel');
+        const m = lbl && lbl.textContent ? lbl.textContent.match(/\d+/) : null;
+        openEstudios(m ? parseInt(m[0], 10) : currentDay);
+      });
+      readNextBtn.insertAdjacentElement('afterend', btn);
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getFilteredList() {
+    return estudiosData.filter(e => {
+      if (currentFilter === 'fav') return !!favs[e.dia];
+      if (currentFilter === 'done') return !!done[e.dia];
+      return true;
+    });
+  }
+
+  function populateSelect() {
+    const list = getFilteredList();
+    daySelect.innerHTML = '';
+    if (!list.length) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = currentFilter === 'fav' ? 'Sin favoritos guardados' : 'Sin estudios completados';
+      daySelect.appendChild(opt);
+      return;
+    }
+    list.forEach(e => {
+      const opt = document.createElement('option');
+      opt.value = e.dia;
+      const star = favs[e.dia] ? '★ ' : '';
+      const chk = done[e.dia] ? '✔ ' : '';
+      opt.textContent = `${chk}${star}Día ${e.dia} — ${e.pasaje}`;
+      daySelect.appendChild(opt);
+    });
+    if (!list.some(e => e.dia === currentDay)) {
+      currentDay = list[0].dia;
+    }
+    daySelect.value = String(currentDay);
+  }
+
+  function renderStudy() {
+    const totalDone = Object.values(done).filter(Boolean).length;
+    const totalFavs = Object.values(favs).filter(Boolean).length;
+    headerSub.textContent = `${estudiosData.length} estudios · ${totalDone} completados · ${totalFavs} favoritos`;
+
+    const list = getFilteredList();
+    if (!list.length) {
+      bodyEl.innerHTML = `<div class="est-sec-card"><p>No hay estudios en este filtro todavía.</p></div>`;
+      return;
+    }
+
+    const est = estudiosData.find(e => e.dia === currentDay) || list[0];
+    currentDay = est.dia;
+    daySelect.value = String(est.dia);
+
+    const isFav = !!favs[est.dia];
+    const isDone = !!done[est.dia];
+    const noteVal = notes[est.dia] || '';
+    const pregs = Array.isArray(est.preguntas) ? est.preguntas : [];
+
+    bodyEl.innerHTML = `
+      <div class="est-hero-card">
+        <span class="est-pasaje-pill">Día ${est.dia} · ${escapeHtml(est.pasaje)}</span>
+        <h3 class="est-title">${escapeHtml(est.titulo)}</h3>
+        <div class="est-actions-row">
+          <button type="button" class="est-act-btn ${isDone ? 'is-done' : ''}" id="estToggleDoneBtn">
+            ${isDone ? '✔ Completado' : '○ Marcar listo'}
+          </button>
+          <button type="button" class="est-act-btn ${isFav ? 'is-fav' : ''}" id="estToggleFavBtn">
+            ${isFav ? '★ Favorito' : '☆ Favorito'}
+          </button>
+        </div>
+      </div>
+
+      <div class="est-sec-card"><h4>1. Contexto histórico y bíblico</h4><p>${escapeHtml(est.contexto)}</p></div>
+      <div class="est-sec-card"><h4>2. Explicación del pasaje</h4><p>${escapeHtml(est.explicacion)}</p></div>
+      <div class="est-sec-card"><h4>3. Enseñanza principal</h4><p>${escapeHtml(est.ensenanza_principal)}</p></div>
+      <div class="est-sec-card"><h4>4. Personajes bíblicos</h4><p>${escapeHtml(est.personajes)}</p></div>
+      <div class="est-sec-card"><h4>5. Qué nos revela acerca de Dios</h4><p>${escapeHtml(est.sobre_dios)}</p></div>
+      <div class="est-sec-card"><h4>6. Enseñanza espiritual</h4><p>${escapeHtml(est.ensenanza_espiritual)}</p></div>
+      <div class="est-sec-card"><h4>7. Aplicación práctica</h4><p>${escapeHtml(est.aplicacion)}</p></div>
+      <div class="est-sec-card">
+        <h4>8. Tres preguntas para reflexionar</h4>
+        <ol>${pregs.map(q => `<li>${escapeHtml(q)}</li>`).join('')}</ol>
+      </div>
+
+      <div class="est-sec-card">
+        <h4>📝 Mis notas personales (Día ${est.dia})</h4>
+        <textarea class="est-note-area" id="estNoteInput" placeholder="Escribe aquí tus reflexiones y lo que Dios te habló hoy...">${escapeHtml(noteVal)}</textarea>
+        <div class="est-status-msg" id="estNoteStatus"></div>
+      </div>
+    `;
+
+    document.getElementById('estToggleDoneBtn').addEventListener('click', () => {
+      if (done[est.dia]) delete done[est.dia]; else done[est.dia] = true;
+      writeJson(K_DONE, done);
+      populateSelect();
+      renderStudy();
+    });
+
+    document.getElementById('estToggleFavBtn').addEventListener('click', () => {
+      if (favs[est.dia]) delete favs[est.dia]; else favs[est.dia] = true;
+      writeJson(K_FAVS, favs);
+      populateSelect();
+      renderStudy();
+    });
+
+    const noteInput = document.getElementById('estNoteInput');
+    const noteStatus = document.getElementById('estNoteStatus');
+    let saveTimer;
+    noteInput.addEventListener('input', () => {
+      clearTimeout(saveTimer);
+      noteStatus.textContent = 'Guardando...';
+      saveTimer = setTimeout(() => {
+        const txt = noteInput.value;
+        if (txt.trim()) notes[est.dia] = txt; else delete notes[est.dia];
+        writeJson(K_NOTES, notes);
+        noteStatus.textContent = '✔ Guardado localmente';
+      }, 300);
+    });
+  }
+
+  async function loadEstudios() {
+    if (isLoaded) return;
+    try {
+      const res = await fetch('./estudios.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      estudiosData = Array.isArray(data.estudios) ? data.estudios : [];
+      isLoaded = true;
+    } catch (e) {
+      bodyEl.innerHTML = `<div class="est-sec-card"><p>No se pudo cargar <strong>estudios.json</strong>. Verifica que el archivo esté en la misma carpeta que <code>index.html</code> y que hayas recargado con la versión v19.</p></div>`;
+    }
+  }
+
+  async function openEstudios(dia) {
+    overlay.classList.add('open');
+    await loadEstudios();
+    if (!isLoaded || !estudiosData.length) return;
+    if (dia && estudiosData.some(e => e.dia === dia)) currentDay = dia;
+    populateSelect();
+    renderStudy();
+  }
+
+  function setFilter(f) {
+    currentFilter = f;
+    fAllBtn.classList.toggle('active', f === 'all');
+    fFavBtn.classList.toggle('active', f === 'fav');
+    fDoneBtn.classList.toggle('active', f === 'done');
+    populateSelect();
+    renderStudy();
+  }
+
+  fabBtn.addEventListener('click', () => {
+    const lbl = document.getElementById('nextDayLabel');
+    const m = lbl && lbl.textContent ? lbl.textContent.match(/\d+/) : null;
+    openEstudios(m ? parseInt(m[0], 10) : currentDay);
+  });
+  closeBtn.addEventListener('click', () => overlay.classList.remove('open'));
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+  daySelect.addEventListener('change', () => {
+    const v = parseInt(daySelect.value, 10);
+    if (!isNaN(v)) { currentDay = v; renderStudy(); }
+  });
+  prevBtn.addEventListener('click', () => {
+    const list = getFilteredList();
+    const idx = list.findIndex(e => e.dia === currentDay);
+    if (idx > 0) { currentDay = list[idx - 1].dia; renderStudy(); }
+  });
+  nextBtn.addEventListener('click', () => {
+    const list = getFilteredList();
+    const idx = list.findIndex(e => e.dia === currentDay);
+    if (idx >= 0 && idx < list.length - 1) { currentDay = list[idx + 1].dia; renderStudy(); }
+  });
+  fAllBtn.addEventListener('click', () => setFilter('all'));
+  fFavBtn.addEventListener('click', () => setFilter('fav'));
+  fDoneBtn.addEventListener('click', () => setFilter('done'));
+
+  injectHomeButton();
+})();
+</script>
+<!-- ============ FIN ETAPA 14 ============ -->
 </body>
 </html>
