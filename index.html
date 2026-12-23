@@ -11125,7 +11125,7 @@ requestPersistentStorage();
 initBible();
 </script>
 
-<!-- ============ ETAPA 14: PROFUNDIZA EN LA PALABRA (v19) ============ -->
+<!-- ============ ETAPA 14: PROFUNDIZA EN LA PALABRA (v19.3) ============ -->
 <style>
   .est-btn-launch {
     width: 100%;
@@ -11573,7 +11573,7 @@ initBible();
     const s = loadStores();
     const totalDone = Object.values(s.done).filter(Boolean).length;
     const totalFavs = Object.values(s.favs).filter(Boolean).length;
-    headerSub.textContent = `${estudiosData.length} estudios · ${totalDone} listos · ${totalFavs} favs · v19`;
+    headerSub.textContent = `${estudiosData.length} estudios · ${totalDone} listos · ${totalFavs} favs · v19.3`;
 
     const list = getFilteredList();
     if (!list.length) {
@@ -11676,7 +11676,7 @@ initBible();
       estudiosData = Array.isArray(data.estudios) ? data.estudios : [];
       isLoaded = true;
     } catch (e) {
-      bodyEl.innerHTML = `<div class="est-sec-card"><p>No se pudo cargar <strong>estudios.json</strong>. Verifica que esté en la misma carpeta que <code>index.html</code> y que la versión sea v19.</p></div>`;
+      bodyEl.innerHTML = `<div class="est-sec-card"><p>No se pudo cargar <strong>estudios.json</strong>. Verifica que esté en la misma carpeta que <code>index.html</code> y que la versión sea v19.3.</p></div>`;
     }
   }
 
