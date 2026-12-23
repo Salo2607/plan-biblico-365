@@ -1,6 +1,5 @@
 const CACHE_NAME = 'plan-biblico-365-v19';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
-const OPTIONAL_DATA = ['./biblia.json', './estudios.json'];
 
 function fetchWithTimeout(request, timeoutMs) {
   if (typeof AbortController === 'undefined') {
@@ -28,8 +27,8 @@ self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE_NAME).then(async cache => {
       await precacheResilient(cache, APP_SHELL);
-      // Optional non-blocking precache of local data files for instant offline reading
-      await precacheResilient(cache, OPTIONAL_DATA);
+      // Optional non-blocking precache of local biblia.json for instant offline reading
+      await precacheResilient(cache, ['./biblia.json', './estudios.json']);
     })
   );
 });

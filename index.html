@@ -4075,7 +4075,7 @@
       <div class="pwa-steps-box" id="pwaStepsBox" style="margin-top:8px;"></div>
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding-top:9px; border-top:1px dashed rgba(201,151,44,0.45); flex-wrap:wrap;">
         <button type="button" class="btn-outline" id="pwaCheckUpdateBtn" style="font-size:12px; padding:7px 11px;">🔄 Buscar actualización</button>
-        <span id="pwaUpdateMsg" style="font-size:11px; color:var(--text-muted); flex:1; text-align:right; min-width:140px;">Versión de caché: v18</span>
+        <span id="pwaUpdateMsg" style="font-size:11px; color:var(--text-muted); flex:1; text-align:right; min-width:140px;">Versión de caché: v19</span>
       </div>
     </section>
   </main>
@@ -5440,7 +5440,7 @@ function renderOfflineDiag() {
   if (!el) return;
   const onlineTxt = navigator.onLine ? "🟢 En línea" : "📴 Modo sin internet";
   const swActive = ("serviceWorker" in navigator && Boolean(navigator.serviceWorker.controller));
-  const swTxt = swActive ? "Caché offline activa (v18)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
+  const swTxt = swActive ? "Caché offline activa (v19)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
   const persistTxt = storagePersistStatus === true ? "Almacenamiento protegido" : "Guardado local activo";
   el.innerHTML = `<span>${onlineTxt} · ${swTxt}</span><span>${persistTxt}</span>`;
 }
@@ -7975,9 +7975,62 @@ function getBackupTimestampNow() {
   return `${getLocalDateStr(d)} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
 
+
+const ESTUDIOS_STORAGE_KEYS = {
+  favs: "pb365_estudios_favs_v1",
+  done: "pb365_estudios_done_v1",
+  notes: "pb365_estudios_notes_v1",
+  history: "pb365_estudios_history_v1"
+};
+function readEstudiosStore(k, fallback) {
+  try { return JSON.parse(localStorage.getItem(k)) || fallback; } catch (e) { return fallback; }
+}
+function writeEstudiosStore(k, val) {
+  try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
+}
+function getEstudiosBackupObj() {
+  return {
+    favs: readEstudiosStore(ESTUDIOS_STORAGE_KEYS.favs, {}),
+    done: readEstudiosStore(ESTUDIOS_STORAGE_KEYS.done, {}),
+    notes: readEstudiosStore(ESTUDIOS_STORAGE_KEYS.notes, {}),
+    history: readEstudiosStore(ESTUDIOS_STORAGE_KEYS.history, [])
+  };
+}
+function sanitizeEstudiosObj(raw) {
+  const out = { favs: {}, done: {}, notes: {}, history: [] };
+  if (!isPlainObject(raw)) return out;
+  if (isPlainObject(raw.favs)) {
+    Object.keys(raw.favs).forEach(k => {
+      const d = Number(k);
+      if (Number.isInteger(d) && d >= 1 && d <= 365 && raw.favs[k]) out.favs[d] = true;
+    });
+  }
+  if (isPlainObject(raw.done)) {
+    Object.keys(raw.done).forEach(k => {
+      const d = Number(k);
+      if (Number.isInteger(d) && d >= 1 && d <= 365 && raw.done[k]) out.done[d] = true;
+    });
+  }
+  if (isPlainObject(raw.notes)) {
+    Object.keys(raw.notes).forEach(k => {
+      const d = Number(k);
+      const t = String(raw.notes[k] || "").trim();
+      if (Number.isInteger(d) && d >= 1 && d <= 365 && t) out.notes[d] = t;
+    });
+  }
+  if (Array.isArray(raw.history)) {
+    out.history = raw.history
+      .map(x => Number(x))
+      .filter((d, i, arr) => Number.isInteger(d) && d >= 1 && d <= 365 && arr.indexOf(d) === i)
+      .slice(0, 100);
+  }
+  return out;
+}
+
 function buildFullBackupPayload() {
   return Object.assign({}, state, {
-    backupVersion: 4,
+    backupVersion: 5,
+    estudios: getEstudiosBackupObj(),
     appName: "Mi Plan Bíblico 365",
     exportedAt: new Date().toISOString(),
     prefs: {
@@ -8305,7 +8358,7 @@ function sanitizeImportedBackup(rawObj) {
   if ("books" in rawObj && !("progress" in rawObj)) {
     throw new Error("Ese parece ser un archivo de Biblia (biblia.json). Para cargarla usa «Cargar biblia.json» arriba.");
   }
-  const hasKnownKey = ["progress", "reflections", "notes", "favorites", "highlights", "verseNotes", "planStartDate", "miniPlans", "prayers"].some(k => k in rawObj);
+  const hasKnownKey = ["progress", "reflections", "notes", "favorites", "highlights", "verseNotes", "planStartDate", "miniPlans", "prayers", "estudios"].some(k => k in rawObj);
   if (!hasKnownKey) throw new Error("Este JSON no parece ser un respaldo de Mi Plan Bíblico 365.");
 
   const cleanProgress = {};
@@ -8365,6 +8418,7 @@ function sanitizeImportedBackup(rawObj) {
 
   const cleanMiniPlans = sanitizeMiniPlansMap(rawObj.miniPlans);
   const cleanPrayers = sanitizePrayersMap(rawObj.prayers);
+  const cleanEstudios = sanitizeEstudiosObj(rawObj.estudios);
 
   let cleanPrefs = null;
   if (isPlainObject(rawObj.prefs)) {
@@ -8381,6 +8435,7 @@ function sanitizeImportedBackup(rawObj) {
     planStartDate: cleanStart,
     miniPlans: cleanMiniPlans,
     prayers: cleanPrayers,
+    estudios: cleanEstudios,
     prefs: cleanPrefs,
     exportedAt: typeof rawObj.exportedAt === "string" ? rawObj.exportedAt : "",
     backupVersion: Number(rawObj.backupVersion) || 1
@@ -8413,6 +8468,7 @@ function openImportBackupModal(cleanData, fileName) {
     ["Notas personales", cleanData.notes.trim() ? `${cleanData.notes.length} car.` : "Vacío", (state.notes || "").trim() ? `${state.notes.length} car.` : "Vacío"],
     ["Planes cortos", `${countMiniPlansDays(cleanData.miniPlans)} días`, `${countMiniPlansDays(state.miniPlans)} días`],
     ["🙏 Oraciones", Object.keys(cleanData.prayers || {}).length, Object.keys(state.prayers || {}).length],
+    ["📘 Estudios comp.", Object.keys((cleanData.estudios && cleanData.estudios.done) || {}).length, Object.keys(getEstudiosBackupObj().done).length],
     ["Fecha de inicio", cleanData.planStartDate ? formatDateLongEs(cleanData.planStartDate) : "—", state.planStartDate ? formatDateLongEs(state.planStartDate) : "—"]
   ];
   tbody.innerHTML = rows.map(([lbl, a, b]) => `<tr><td>${lbl}</td><td class="num">${a}</td><td class="num">${b}</td></tr>`).join("");
@@ -8469,6 +8525,12 @@ function applyImportBackup(mode) {
       miniPlans: inc.miniPlans || {},
       prayers: inc.prayers || {}
     };
+    if (inc.estudios) {
+      writeEstudiosStore(ESTUDIOS_STORAGE_KEYS.favs, inc.estudios.favs || {});
+      writeEstudiosStore(ESTUDIOS_STORAGE_KEYS.done, inc.estudios.done || {});
+      writeEstudiosStore(ESTUDIOS_STORAGE_KEYS.notes, inc.estudios.notes || {});
+      writeEstudiosStore(ESTUDIOS_STORAGE_KEYS.history, inc.estudios.history || []);
+    }
   } else {
     const rank = { "Pendiente": 0, "En progreso": 1, "Leído": 2 };
     Object.keys(inc.progress).forEach(k => {
@@ -8854,6 +8916,21 @@ document.getElementById("eraFilter").addEventListener("change", renderPlanList);
 
 document.getElementById("personalNotes").addEventListener("input", (e) => {
   state.notes = e.target.value;
+    if (inc.estudios) {
+      const curE = getEstudiosBackupObj();
+      Object.assign(curE.favs, inc.estudios.favs || {});
+      Object.assign(curE.done, inc.estudios.done || {});
+      Object.keys(inc.estudios.notes || {}).forEach(k => {
+        if (!curE.notes[k]) curE.notes[k] = inc.estudios.notes[k];
+      });
+      const mergedHist = (inc.estudios.history || []).concat(curE.history || [])
+        .filter((d, i, arr) => arr.indexOf(d) === i).slice(0, 100);
+      curE.history = mergedHist;
+      writeEstudiosStore(ESTUDIOS_STORAGE_KEYS.favs, curE.favs);
+      writeEstudiosStore(ESTUDIOS_STORAGE_KEYS.done, curE.done);
+      writeEstudiosStore(ESTUDIOS_STORAGE_KEYS.notes, curE.notes);
+      writeEstudiosStore(ESTUDIOS_STORAGE_KEYS.history, curE.history);
+    }
   saveState();
 });
 
@@ -9864,7 +9941,7 @@ async function checkForAppUpdate() {
     return;
   }
   if (!navigator.onLine) {
-    if (msgEl) msgEl.textContent = "Sin internet · Usando caché v18";
+    if (msgEl) msgEl.textContent = "Sin internet · Usando caché v19";
     showToast("Conéctate a internet para buscar actualizaciones");
     return;
   }
@@ -9898,7 +9975,7 @@ async function checkForAppUpdate() {
       });
       return;
     }
-    if (msgEl) msgEl.textContent = "Estás al día (caché v18)";
+    if (msgEl) msgEl.textContent = "Estás al día (caché v19)";
     showToast("✅ Ya tienes la versión más reciente");
   } catch (err) {
     if (msgEl) msgEl.textContent = "No se pudo comprobar ahora";
@@ -11179,9 +11256,11 @@ initBible();
     display: flex;
     gap: 6px;
     align-items: center;
+    flex-wrap: wrap;
   }
   .est-nav-row select {
     flex: 1;
+    min-width: 160px;
     border: 1.5px solid rgba(201,151,44,0.65);
     border-radius: 10px;
     padding: 7px 9px;
@@ -11199,8 +11278,8 @@ initBible();
     background: #FFFFFF;
     color: #16365C;
     border-radius: 9px;
-    padding: 7px 10px;
-    font-size: 12px;
+    padding: 6px 9px;
+    font-size: 11.5px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
@@ -11282,6 +11361,11 @@ initBible();
     color: #9A7D0A;
     border-color: #D4AC0D;
   }
+  .est-act-btn.is-read {
+    background: #16365C;
+    color: #F7E3AF;
+    border-color: #C9972C;
+  }
   body.app-dark .est-act-btn {
     background: #233044;
     color: #EAECEE;
@@ -11343,16 +11427,14 @@ initBible();
   }
 </style>
 
-<!-- Botón flotante de acceso rápido -->
 <button type="button" class="est-fab" id="estFabBtn" title="Abrir Profundiza en la Palabra">📘 Estudios</button>
 
-<!-- Modal principal de Profundiza en la Palabra -->
 <div class="est-overlay" id="estOverlay" role="dialog" aria-modal="true" aria-label="Profundiza en la Palabra">
   <div class="est-panel">
     <div class="est-header">
       <div>
         <h2>📘 Profundiza en la Palabra</h2>
-        <div class="est-header-sub" id="estHeaderSub">Estudios diarios offline · Local</div>
+        <div class="est-header-sub" id="estHeaderSub">Estudios diarios offline · v19</div>
       </div>
       <button type="button" class="est-close-btn" id="estCloseBtn" aria-label="Cerrar">✕</button>
     </div>
@@ -11365,8 +11447,9 @@ initBible();
       </div>
       <div class="est-nav-row" style="justify-content:space-between;">
         <button type="button" class="est-mini-btn active" id="estFilterAllBtn">Todos</button>
-        <button type="button" class="est-mini-btn" id="estFilterFavBtn">★ Favoritos</button>
-        <button type="button" class="est-mini-btn" id="estFilterDoneBtn">✔ Completados</button>
+        <button type="button" class="est-mini-btn" id="estFilterFavBtn">★ Favs</button>
+        <button type="button" class="est-mini-btn" id="estFilterDoneBtn">✔ Listos</button>
+        <button type="button" class="est-mini-btn" id="estFilterHistBtn">🕘 Historial</button>
       </div>
     </div>
 
@@ -11378,9 +11461,10 @@ initBible();
 
 <script>
 (function () {
-  const K_FAVS  = 'pb365_estudios_favs_v1';
-  const K_DONE  = 'pb365_estudios_done_v1';
-  const K_NOTES = 'pb365_estudios_notes_v1';
+  const K_FAVS    = 'pb365_estudios_favs_v1';
+  const K_DONE    = 'pb365_estudios_done_v1';
+  const K_NOTES   = 'pb365_estudios_notes_v1';
+  const K_HISTORY = 'pb365_estudios_history_v1';
 
   let estudiosData = [];
   let currentDay = 1;
@@ -11394,21 +11478,27 @@ initBible();
     try { localStorage.setItem(k, JSON.stringify(val)); } catch {}
   };
 
-  let favs  = readJson(K_FAVS, {});
-  let done  = readJson(K_DONE, {});
-  let notes = readJson(K_NOTES, {});
+  function loadStores() {
+    return {
+      favs: readJson(K_FAVS, {}),
+      done: readJson(K_DONE, {}),
+      notes: readJson(K_NOTES, {}),
+      history: readJson(K_HISTORY, [])
+    };
+  }
 
-  const overlay     = document.getElementById('estOverlay');
-  const bodyEl      = document.getElementById('estBody');
-  const daySelect   = document.getElementById('estDaySelect');
-  const headerSub   = document.getElementById('estHeaderSub');
-  const fabBtn      = document.getElementById('estFabBtn');
-  const closeBtn    = document.getElementById('estCloseBtn');
-  const prevBtn     = document.getElementById('estPrevBtn');
-  const nextBtn     = document.getElementById('estNextBtn');
-  const fAllBtn     = document.getElementById('estFilterAllBtn');
-  const fFavBtn     = document.getElementById('estFilterFavBtn');
-  const fDoneBtn    = document.getElementById('estFilterDoneBtn');
+  const overlay   = document.getElementById('estOverlay');
+  const bodyEl    = document.getElementById('estBody');
+  const daySelect = document.getElementById('estDaySelect');
+  const headerSub = document.getElementById('estHeaderSub');
+  const fabBtn    = document.getElementById('estFabBtn');
+  const closeBtn  = document.getElementById('estCloseBtn');
+  const prevBtn   = document.getElementById('estPrevBtn');
+  const nextBtn   = document.getElementById('estNextBtn');
+  const fAllBtn   = document.getElementById('estFilterAllBtn');
+  const fFavBtn   = document.getElementById('estFilterFavBtn');
+  const fDoneBtn  = document.getElementById('estFilterDoneBtn');
+  const fHistBtn  = document.getElementById('estFilterHistBtn');
 
   function injectHomeButton() {
     const readNextBtn = document.getElementById('readNextBtn');
@@ -11435,29 +11525,41 @@ initBible();
       .replace(/"/g, '&quot;');
   }
 
+  function pushHistory(dia) {
+    const s = loadStores();
+    const h = [dia].concat((Array.isArray(s.history) ? s.history : []).filter(x => x !== dia)).slice(0, 100);
+    writeJson(K_HISTORY, h);
+  }
+
   function getFilteredList() {
+    const s = loadStores();
+    if (currentFilter === 'hist') {
+      const h = Array.isArray(s.history) ? s.history : [];
+      return h.map(d => estudiosData.find(e => e.dia === d)).filter(Boolean);
+    }
     return estudiosData.filter(e => {
-      if (currentFilter === 'fav') return !!favs[e.dia];
-      if (currentFilter === 'done') return !!done[e.dia];
+      if (currentFilter === 'fav') return !!s.favs[e.dia];
+      if (currentFilter === 'done') return !!s.done[e.dia];
       return true;
     });
   }
 
   function populateSelect() {
+    const s = loadStores();
     const list = getFilteredList();
     daySelect.innerHTML = '';
     if (!list.length) {
       const opt = document.createElement('option');
       opt.value = '';
-      opt.textContent = currentFilter === 'fav' ? 'Sin favoritos guardados' : 'Sin estudios completados';
+      opt.textContent = currentFilter === 'fav' ? 'Sin favoritos guardados' : (currentFilter === 'done' ? 'Sin estudios completados' : 'Sin historial aún');
       daySelect.appendChild(opt);
       return;
     }
     list.forEach(e => {
       const opt = document.createElement('option');
       opt.value = e.dia;
-      const star = favs[e.dia] ? '★ ' : '';
-      const chk = done[e.dia] ? '✔ ' : '';
+      const star = s.favs[e.dia] ? '★ ' : '';
+      const chk = s.done[e.dia] ? '✔ ' : '';
       opt.textContent = `${chk}${star}Día ${e.dia} — ${e.pasaje}`;
       daySelect.appendChild(opt);
     });
@@ -11468,9 +11570,10 @@ initBible();
   }
 
   function renderStudy() {
-    const totalDone = Object.values(done).filter(Boolean).length;
-    const totalFavs = Object.values(favs).filter(Boolean).length;
-    headerSub.textContent = `${estudiosData.length} estudios · ${totalDone} completados · ${totalFavs} favoritos`;
+    const s = loadStores();
+    const totalDone = Object.values(s.done).filter(Boolean).length;
+    const totalFavs = Object.values(s.favs).filter(Boolean).length;
+    headerSub.textContent = `${estudiosData.length} estudios · ${totalDone} listos · ${totalFavs} favs · v19`;
 
     const list = getFilteredList();
     if (!list.length) {
@@ -11481,10 +11584,11 @@ initBible();
     const est = estudiosData.find(e => e.dia === currentDay) || list[0];
     currentDay = est.dia;
     daySelect.value = String(est.dia);
+    pushHistory(est.dia);
 
-    const isFav = !!favs[est.dia];
-    const isDone = !!done[est.dia];
-    const noteVal = notes[est.dia] || '';
+    const isFav = !!s.favs[est.dia];
+    const isDone = !!s.done[est.dia];
+    const noteVal = s.notes[est.dia] || '';
     const pregs = Array.isArray(est.preguntas) ? est.preguntas : [];
 
     bodyEl.innerHTML = `
@@ -11492,6 +11596,7 @@ initBible();
         <span class="est-pasaje-pill">Día ${est.dia} · ${escapeHtml(est.pasaje)}</span>
         <h3 class="est-title">${escapeHtml(est.titulo)}</h3>
         <div class="est-actions-row">
+          <button type="button" class="est-act-btn is-read" id="estReadPassageBtn">📖 Leer pasaje</button>
           <button type="button" class="est-act-btn ${isDone ? 'is-done' : ''}" id="estToggleDoneBtn">
             ${isDone ? '✔ Completado' : '○ Marcar listo'}
           </button>
@@ -11520,16 +11625,28 @@ initBible();
       </div>
     `;
 
+    document.getElementById('estReadPassageBtn').addEventListener('click', () => {
+      overlay.classList.remove('open');
+      if (typeof openReaderForDay === 'function') {
+        openReaderForDay(est.dia);
+      } else {
+        const btn = document.getElementById('readNextBtn');
+        if (btn) btn.click();
+      }
+    });
+
     document.getElementById('estToggleDoneBtn').addEventListener('click', () => {
-      if (done[est.dia]) delete done[est.dia]; else done[est.dia] = true;
-      writeJson(K_DONE, done);
+      const cur = loadStores();
+      if (cur.done[est.dia]) delete cur.done[est.dia]; else cur.done[est.dia] = true;
+      writeJson(K_DONE, cur.done);
       populateSelect();
       renderStudy();
     });
 
     document.getElementById('estToggleFavBtn').addEventListener('click', () => {
-      if (favs[est.dia]) delete favs[est.dia]; else favs[est.dia] = true;
-      writeJson(K_FAVS, favs);
+      const cur = loadStores();
+      if (cur.favs[est.dia]) delete cur.favs[est.dia]; else cur.favs[est.dia] = true;
+      writeJson(K_FAVS, cur.favs);
       populateSelect();
       renderStudy();
     });
@@ -11541,9 +11658,10 @@ initBible();
       clearTimeout(saveTimer);
       noteStatus.textContent = 'Guardando...';
       saveTimer = setTimeout(() => {
+        const cur = loadStores();
         const txt = noteInput.value;
-        if (txt.trim()) notes[est.dia] = txt; else delete notes[est.dia];
-        writeJson(K_NOTES, notes);
+        if (txt.trim()) cur.notes[est.dia] = txt; else delete cur.notes[est.dia];
+        writeJson(K_NOTES, cur.notes);
         noteStatus.textContent = '✔ Guardado localmente';
       }, 300);
     });
@@ -11558,7 +11676,7 @@ initBible();
       estudiosData = Array.isArray(data.estudios) ? data.estudios : [];
       isLoaded = true;
     } catch (e) {
-      bodyEl.innerHTML = `<div class="est-sec-card"><p>No se pudo cargar <strong>estudios.json</strong>. Verifica que el archivo esté en la misma carpeta que <code>index.html</code> y que hayas recargado con la versión v19.</p></div>`;
+      bodyEl.innerHTML = `<div class="est-sec-card"><p>No se pudo cargar <strong>estudios.json</strong>. Verifica que esté en la misma carpeta que <code>index.html</code> y que la versión sea v19.</p></div>`;
     }
   }
 
@@ -11576,6 +11694,7 @@ initBible();
     fAllBtn.classList.toggle('active', f === 'all');
     fFavBtn.classList.toggle('active', f === 'fav');
     fDoneBtn.classList.toggle('active', f === 'done');
+    fHistBtn.classList.toggle('active', f === 'hist');
     populateSelect();
     renderStudy();
   }
@@ -11604,6 +11723,7 @@ initBible();
   fAllBtn.addEventListener('click', () => setFilter('all'));
   fFavBtn.addEventListener('click', () => setFilter('fav'));
   fDoneBtn.addEventListener('click', () => setFilter('done'));
+  fHistBtn.addEventListener('click', () => setFilter('hist'));
 
   injectHomeButton();
 })();
