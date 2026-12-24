@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plan-biblico-365-v19.6';
+const CACHE_NAME = 'plan-biblico-365-v19.7';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 function fetchWithTimeout(request, timeoutMs) {
