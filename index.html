@@ -4075,7 +4075,7 @@
       <div class="pwa-steps-box" id="pwaStepsBox" style="margin-top:8px;"></div>
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding-top:9px; border-top:1px dashed rgba(201,151,44,0.45); flex-wrap:wrap;">
         <button type="button" class="btn-outline" id="pwaCheckUpdateBtn" style="font-size:12px; padding:7px 11px;">🔄 Buscar actualización</button>
-        <span id="pwaUpdateMsg" style="font-size:11px; color:var(--text-muted); flex:1; text-align:right; min-width:140px;">Versión de caché: v19.6</span>
+        <span id="pwaUpdateMsg" style="font-size:11px; color:var(--text-muted); flex:1; text-align:right; min-width:140px;">Versión de caché: v19.8</span>
       </div>
     </section>
   </main>
@@ -5440,7 +5440,7 @@ function renderOfflineDiag() {
   if (!el) return;
   const onlineTxt = navigator.onLine ? "🟢 En línea" : "📴 Modo sin internet";
   const swActive = ("serviceWorker" in navigator && Boolean(navigator.serviceWorker.controller));
-  const swTxt = swActive ? "Caché offline activa (v19.6)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
+  const swTxt = swActive ? "Caché offline activa (v19.8)" : (location.protocol === "file:" ? "Archivo local" : "Caché preparándose");
   const persistTxt = storagePersistStatus === true ? "Almacenamiento protegido" : "Guardado local activo";
   el.innerHTML = `<span>${onlineTxt} · ${swTxt}</span><span>${persistTxt}</span>`;
 }
@@ -9941,7 +9941,7 @@ async function checkForAppUpdate() {
     return;
   }
   if (!navigator.onLine) {
-    if (msgEl) msgEl.textContent = "Sin internet · Usando caché v19.6";
+    if (msgEl) msgEl.textContent = "Sin internet · Usando caché v19.8";
     showToast("Conéctate a internet para buscar actualizaciones");
     return;
   }
@@ -9975,7 +9975,7 @@ async function checkForAppUpdate() {
       });
       return;
     }
-    if (msgEl) msgEl.textContent = "Estás al día (caché v19.6)";
+    if (msgEl) msgEl.textContent = "Estás al día (caché v19.8)";
     showToast("✅ Ya tienes la versión más reciente");
   } catch (err) {
     if (msgEl) msgEl.textContent = "No se pudo comprobar ahora";
@@ -11125,7 +11125,7 @@ requestPersistentStorage();
 initBible();
 </script>
 
-<!-- ============ ETAPA 14: PROFUNDIZA EN LA PALABRA (v19.6) ============ -->
+<!-- ============ ETAPA 14: PROFUNDIZA EN LA PALABRA (v19.8) ============ -->
 <style>
   .est-btn-launch {
     width: 100%;
@@ -11434,7 +11434,7 @@ initBible();
     <div class="est-header">
       <div>
         <h2>📘 Profundiza en la Palabra</h2>
-        <div class="est-header-sub" id="estHeaderSub">Estudios diarios offline · v19.6</div>
+        <div class="est-header-sub" id="estHeaderSub">Estudios diarios offline · v19.8</div>
       </div>
       <button type="button" class="est-close-btn" id="estCloseBtn" aria-label="Cerrar">✕</button>
     </div>
@@ -11573,7 +11573,7 @@ initBible();
     const s = loadStores();
     const totalDone = Object.values(s.done).filter(Boolean).length;
     const totalFavs = Object.values(s.favs).filter(Boolean).length;
-    headerSub.textContent = `${estudiosData.length} estudios · ${totalDone} listos · ${totalFavs} favs · v19.6`;
+    headerSub.textContent = `${estudiosData.length} estudios · ${totalDone} listos · ${totalFavs} favs · v19.8`;
 
     const list = getFilteredList();
     if (!list.length) {
@@ -11676,7 +11676,7 @@ initBible();
       estudiosData = Array.isArray(data.estudios) ? data.estudios : [];
       isLoaded = true;
     } catch (e) {
-      bodyEl.innerHTML = `<div class="est-sec-card"><p>No se pudo cargar <strong>estudios.json</strong>. Verifica que esté en la misma carpeta que <code>index.html</code> y que la versión sea v19.6.</p></div>`;
+      bodyEl.innerHTML = `<div class="est-sec-card"><p>No se pudo cargar <strong>estudios.json</strong>. Verifica que esté en la misma carpeta que <code>index.html</code> y que la versión sea v19.8.</p></div>`;
     }
   }
 
