@@ -11425,6 +11425,33 @@ initBible();
     margin-top: 4px;
     min-height: 14px;
   }
+
+  /* === v20.0: Conectando las Escrituras === */
+  .est-conex-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .est-conex-item {
+    border: 1px solid rgba(120, 120, 120, 0.22);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: rgba(128, 128, 128, 0.04);
+  }
+  .est-conex-ref-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 6px;
+  }
+  .est-conex-ref-btn:hover { background: #1d4ed8; }
+  .est-conex-ref-btn:active { transform: scale(0.98); }
+  .est-conex-tema { font-weight: 700; font-size: 0.92rem; margin-bottom: 4px; }
+  .est-conex-exp { margin: 0; font-size: 0.9rem; line-height: 1.48; }
 </style>
 
 <button type="button" class="est-fab" id="estFabBtn" title="Abrir Profundiza en la Palabra">📘 Estudios</button>
@@ -11470,6 +11497,9 @@ initBible();
   let currentDay = 1;
   let currentFilter = 'all';
   let isLoaded = false;
+  let conexionesByDay = {};
+  let conexLoaded = false;
+  let estReturnState = null;
 
   const readJson = (k, fallback) => {
     try { return JSON.parse(localStorage.getItem(k)) || fallback; } catch { return fallback; }
@@ -11573,7 +11603,7 @@ initBible();
     const s = loadStores();
     const totalDone = Object.values(s.done).filter(Boolean).length;
     const totalFavs = Object.values(s.favs).filter(Boolean).length;
-    headerSub.textContent = `${estudiosData.length} estudios · ${totalDone} listos · ${totalFavs} favs · v19.9`;
+    headerSub.textContent = `${estudiosData.length} estudios · ${totalDone} listos · ${totalFavs} favs · v20.0`;
 
     const list = getFilteredList();
     if (!list.length) {
@@ -11616,6 +11646,11 @@ initBible();
       <div class="est-sec-card">
         <h4>8. Tres preguntas para reflexionar</h4>
         <ol>${pregs.map(q => `<li>${escapeHtml(q)}</li>`).join('')}</ol>
+      </div>
+
+      <div class="est-sec-card" id="estConexSection">
+        <h4>🔗 Conectando las Escrituras</h4>
+        ${buildConexHtml(est.dia)}
       </div>
 
       <div class="est-sec-card">
@@ -11665,6 +11700,75 @@ initBible();
         noteStatus.textContent = '✔ Guardado localmente';
       }, 300);
     });
+
+    const conexBtns = bodyEl.querySelectorAll('.est-conex-ref-btn');
+    conexBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ref = btn.getAttribute('data-ref') || '';
+        const target = parseBibleRefForConex(ref);
+        if (!target) return;
+        estReturnState = { day: est.dia, scrollTop: bodyEl.scrollTop || 0 };
+        overlay.classList.remove('open');
+        const closeReaderBtn = document.getElementById('readerCloseBtn');
+        if (closeReaderBtn) {
+          if (!closeReaderBtn.dataset.origLabel) closeReaderBtn.dataset.origLabel = closeReaderBtn.textContent;
+          closeReaderBtn.textContent = `← Estudio Día ${est.dia}`;
+        }
+        if (typeof window.openFreeReader === 'function') {
+          window.openFreeReader(target.bookIdx, target.chapter, target.focusVKey);
+        }
+      });
+    });
+  }
+
+  function stripAccentsConex(s) {
+    return String(s || '').toLowerCase()
+      .replace(/á/g, 'a').replace(/é/g, 'e').replace(/í/g, 'i')
+      .replace(/ó/g, 'o').replace(/ú/g, 'u').replace(/ü/g, 'u');
+  }
+
+  function parseBibleRefForConex(refStr) {
+    if (typeof BOOKS_ES === 'undefined' || !Array.isArray(BOOKS_ES)) return null;
+    const m = String(refStr || '').trim().match(/^([1-3]?\s*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)\s+(\d+)(?::(\d+)(?:[–-](\d+))?)?$/);
+    if (!m) return null;
+    const targetNorm = stripAccentsConex(m[1].trim());
+    const bookIdx = BOOKS_ES.findIndex(b => stripAccentsConex(b) === targetNorm);
+    if (bookIdx < 0) return null;
+    const chapter = parseInt(m[2], 10);
+    const verse = m[3] ? parseInt(m[3], 10) : 0;
+    const focusVKey = verse > 0 ? `${bookIdx}:${chapter}:${verse}` : '';
+    return { bookIdx, chapter, focusVKey };
+  }
+
+  function buildConexHtml(dia) {
+    if (!conexLoaded) return '<p>Cargando conexiones bíblicas...</p>';
+    const items = conexionesByDay[dia] || [];
+    if (!items.length) return '<p>No hay conexiones disponibles para este día.</p>';
+    return `<div class="est-conex-list">${items.map(c => `
+      <div class="est-conex-item">
+        <button type="button" class="est-conex-ref-btn" data-ref="${escapeHtml(c.referencia)}">📖 ${escapeHtml(c.referencia)}</button>
+        <div class="est-conex-tema">${escapeHtml(c.tema)}</div>
+        <p class="est-conex-exp">${escapeHtml(c.explicacion)}</p>
+      </div>`).join('')}</div>`;
+  }
+
+  async function loadConexiones() {
+    if (conexLoaded) return;
+    try {
+      const res = await fetch('./conexiones.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const map = {};
+      if (data && Array.isArray(data.dias)) {
+        data.dias.forEach(d => {
+          if (d && typeof d.dia === 'number' && Array.isArray(d.conexiones)) map[d.dia] = d.conexiones;
+        });
+      }
+      conexionesByDay = map;
+      conexLoaded = true;
+    } catch (e) {
+      conexLoaded = false;
+    }
   }
 
   async function loadEstudios() {
@@ -11682,11 +11786,30 @@ initBible();
 
   async function openEstudios(dia) {
     overlay.classList.add('open');
-    await loadEstudios();
+    await Promise.all([loadEstudios(), loadConexiones()]);
     if (!isLoaded || !estudiosData.length) return;
     if (dia && estudiosData.some(e => e.dia === dia)) currentDay = dia;
     populateSelect();
     renderStudy();
+  }
+
+  const readerCloseBtnHook = document.getElementById('readerCloseBtn');
+  if (readerCloseBtnHook) {
+    readerCloseBtnHook.addEventListener('click', () => {
+      if (!estReturnState) return;
+      const ret = estReturnState;
+      estReturnState = null;
+      if (readerCloseBtnHook.dataset.origLabel) {
+        readerCloseBtnHook.textContent = readerCloseBtnHook.dataset.origLabel;
+      }
+      setTimeout(() => {
+        currentDay = ret.day;
+        overlay.classList.add('open');
+        populateSelect();
+        renderStudy();
+        bodyEl.scrollTop = ret.scrollTop || 0;
+      }, 60);
+    });
   }
 
   function setFilter(f) {
